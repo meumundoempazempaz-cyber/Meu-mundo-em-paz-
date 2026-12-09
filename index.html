@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Mundo em Paz - Completo</title>
+<style>
+body{font-family:Arial;text-align:center;background:#fff8e7;padding:15px;margin:0}
+h1{color:#ff6b00}
+.botao{display:block;background:#ff6b00;color:#fff;padding:14px;margin:8px auto;max-width:420px;border-radius:12px;text-decoration:none;font-weight:bold;border:none;width:100%;font-size:16px}
+.verde{background:#25D366}.azul{background:#1e88e5}.roxo{background:#7b1fa2}.preto{background:#333}.ligado{background:#25D366}.desligado{background:#333}
+.pasta{background:#fff;max-width:420px;margin:15px auto;padding:15px;border-radius:12px;box-shadow:0 2px 8px #ccc;text-align:left}
+.pasta h2{margin:5px 0;color:#ff6b00}
+.chat{background:#fff;max-width:420px;margin:10px auto;padding:15px;border-radius:12px;text-align:left;min-height:120px}
+.msg{margin:8px 0;padding:8px;border-radius:8px}.msg-bot{background:#e8f5e9}.msg-voce{background:#fff3e0}
+input{width:68%;padding:12px;border-radius:8px;border:1px solid #ccc}
+.btn-enviar{padding:12px;background:#ff6b00;color:#fff;border:none;border-radius:8px}
+iframe{width:100%;height:220px;border-radius:10px;border:0}
+audio{width:100%}
+</style>
+</head>
+<body>
+<h1>🌍 Meu Mundo em Paz</h1>
+<p>Tudo completo - 100% funcional</p>
+
+<!-- LINKS PRINCIPAIS - NADA APAGADO -->
+<a class="botao" href="https://meudiaempaz.blogspot.com" target="_blank">📖 BLOGGER</a>
+<a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 ITCH.IO - JOGOS</a>
+<a class="botao azul" href="https://script.google.com/macros/s/AKfycbwGC320f3aRXxAn8v1w9rf4DMVKBhCt-YHWF2QOTXHenTaCa4DOroOasj4nmprHhkx1MA/exec" target="_blank">⚙️ APPS JAVASCRIPT</a>
+<a class="botao verde" href="https://meudiaempaz.blogspot.com/search/label/Receitas" target="_blank">🍲 RECEITAS</a>
+
+<!-- LIGAR / DESLIGAR TUDO AUTOMÁTICO -->
+<p id="msgDono" style="font-weight:bold"></p>
+<button id="btnAuto" class="botao ligado" onclick="mudarAuto()">🤖 AUTOMÁTICO: LIGADO ✅ - Toca para Desligar</button>
+<button id="btnNoti" class="botao desligado" onclick="mudarNoti()">🔕 NOTIFICAÇÃO: DESLIGADA - Toca para Ligar</button>
+<p id="msgNoti"></p>
+
+<!-- RESPOSTA AUTOMÁTICA -->
+<h2>💬 Fala comigo - Resposta Automática</h2>
+<div class="chat" id="chat">
+<div class="msg msg-bot">🤖 Olá! Bem-vindo ao Meu Mundo em Paz! Escreve: <b>orar, relaxar, motivar, livro, receita, bíblia, música</b></div>
+</div>
+<input id="pergunta" placeholder="Escreve aqui...">
+<button class="btn-enviar" onclick="responder()">Enviar</button>
+
+<!-- 1 TEXTOS -->
+<div class="pasta"><h2>📝 1. TEXTOS</h2><p>Textos de paz, motivação e fé. Lê todos os dias!</p><p><b>Hoje:</b> “Tudo posso naquele que me fortalece.” - Filipenses 4:13</p><a href="https://meudiaempaz.blogspot.com" target="_blank">➡️ Ler todos os textos</a></div>
+
+<!-- 2 MÚSICAS -->
+<div class="pasta"><h2>🎵 2. MÚSICAS</h2><p>Músicas de paz para ouvir e relaxar.</p><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio><p><a href="https://www.youtube.com/results?search_query=musica+gospel+paz" target="_blank">➡️ Ouvir mais músicas no YouTube</a></p></div>
+
+<!-- 3 VÍDEOS -->
+<div class="pasta"><h2>🎬 3. VÍDEOS</h2><p>Vídeos de fé e paz.</p><iframe src="https://www.youtube.com/embed/5qap5aO4i9A" allowfullscreen></iframe></div>
+
+<!-- 4 YOUTUBE -->
+<div class="pasta"><h2>▶️ 4. YOUTUBE</h2><p>Canal e vídeos do YouTube.</p><a class="botao azul" href="https://www.youtube.com/results?search_query=Meu+Mundo+em+Paz" target="_blank">▶️ Abrir YouTube</a></div>
+
+<!-- 5 JOGOS -->
+<div class="pasta"><h2>🎮 5. JOGOS</h2><p>Jogos de paz para divertir e aprender.</p><a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 Jogar no itch.io</a></div>
+
+<!-- 6 ORAÇÕES -->
+<div class="pasta"><h2>🙏 6. ORAÇÕES</h2><p><b>Oração da manhã:</b> Senhor, obrigado por este dia. Dá-me paz, força e alegria. Amém.</p><p><b>Oração da noite:</b> Senhor, obrigado por hoje. Guarda a minha família. Amém.</p><p>⏰ Lembrete: 06:00, 12:00, 18:00</p></div>
+
+<!-- 7 PREGAÇÕES -->
+<div class="pasta"><h2>📖 7. PREGAÇÕES</h2><p>Pregações para fortalecer a fé.</p><p><b>Hoje:</b> Deus nunca te abandona. Mesmo no deserto, Ele está contigo.</p><a href="https://meudiaempaz.blogspot.com/search/label/Prega%C3%A7%C3%A3o" target="_blank">➡️ Ver todas as pregações</a></div>
+
+<!-- 8 BIBLIOTECA / LIVROS DA PLANILHA -->
+<div class="pasta"><h2>📚 8. BIBLIOTECA</h2><p>Livros automáticos da Planilha. Tu escreves na Planilha e aparece aqui!</p><div id="lista">A carregar livros...</div></div>
+
+<!-- 9 BÍBLIAS -->
+<div class="pasta"><h2>📖 9. BÍBLIAS</h2><p><b>Escolhe:</b></p>
+<select id="bibliaSel" onchange="mostrarBiblia()" style="width:100%;padding:10px">
+<option value="genesis">Génesis - Capítulo 1</option>
+<option value="salmos">Salmos - Capítulo 23</option>
+<option value="joao">João - Capítulo 3</option>
+<option value="mateus">Mateus - Capítulo 5</option>
+</select>
+<div id="bibliaTexto" style="margin-top:10px"></div>
+<p><a href="https://www.bible.com/pt" target="_blank">➡️ Abrir Bíblia completa</a></p></div>
+
+<!-- 10 TÍTULOS / CAPÍTULOS / VERSÍCULOS / PÁGINAS -->
+<div class="pasta"><h2>📑 10. TÍTULOS, CAPÍTULOS, VERSÍCULOS, PÁGINAS</h2>
+<p><b>Título:</b> Meu Mundo em Paz</p>
+<p><b>Capítulo 1:</b> Começar o dia com Deus</p>
+<p><b>Versículo:</b> Salmos 23:1 - “O Senhor é o meu pastor, nada me faltará.”</p>
+<p><b>Página 1:</b> Oração da manhã | <b>Página 2:</b> Música | <b>Página 3:</b> Leitura</p>
+</div>
+
+<script>
+let globalON = true;
+const CSV_URL = "https://docs.google.com/spreadsheets/d/11POnYFSaBdWscJiz0FUh-NIyncy8M0Io48TrfW2cWAs/export?format=csv";
+fetch(CSV_URL).then(r=>r.text()).then(text=>{
+  if(text.includes("NOTI_OFF") || text.includes("AUTO_OFF")) globalON=false;
+  let linhas=text.split("\n").slice(1); let html="";
+  linhas.forEach(l=>{ if(!l.trim()||l.includes("NOTI_OFF")||l.includes("AUTO_OFF"))return; let c=l.split(","); html+=`<div><b>${c[0]}</b><br>${c[1]||""}<br><a href="${(c[2]||"#").trim()}" target="_blank">➡️ Abrir Livro</a><hr></div>`;});
+  document.getElementById("lista").innerHTML=html||"Ainda sem livros na planilha";
+  atualizarTudo();
+});
+let btnAuto=document.getElementById("btnAuto");
+let btnNoti=document.getElementById("btnNoti");
+let msgNoti=document.getElementById("msgNoti");
+let msgDono=document.getElementById("msgDono");
+function atualizarTudo(){
+  if(!globalON){
+    msgDono.innerHTML="⚠️ DONO DESLIGOU O AUTOMÁTICO PARA TODOS";
+    btnAuto.className="botao bloqueado"; btnAuto.innerHTML="🤖 AUTOMÁTICO DESLIGADO PELO DONO";
+    btnNoti.className="botao bloqueado"; btnNoti.innerHTML="🔕 NOTIFICAÇÃO DESLIGADA PELO DONO";
+    return;
+  }
+  msgDono.innerHTML="✅ Dono ligou para todos - Tu podes escolher";
+  let auto=localStorage.getItem("auto_meudia")||"on";
+  if(auto==="on"){ btnAuto.className="botao ligado"; btnAuto.innerHTML="🤖 AUTOMÁTICO: LIGADO ✅ - Toca para Desligar"; }
+  else { btnAuto.className="botao desligado"; btnAuto.innerHTML="🤖 AUTOMÁTICO: DESLIGADO - Toca para Ligar"; }
+  let noti=localStorage.getItem("noti_meudia")||"off";
+  if(noti==="on"){ btnNoti.className="botao ligado"; btnNoti.innerHTML="🔔 NOTIFICAÇÃO: LIGADA ✅ - Toca para Desligar"; msgNoti.innerHTML="✅ Tua notificação LIGADA"; }
+  else { btnNoti.className="botao desligado"; btnNoti.innerHTML="🔕 NOTIFICAÇÃO: DESLIGADA - Toca para Ligar"; msgNoti.innerHTML="Tua notificação desligada"; }
+}
+function mudarAuto(){
+  if(!globalON){ alert("Dono desligou para todos!"); return; }
+  let a=localStorage.getItem("auto_meudia")||"on";
+  localStorage.setItem("auto_meudia", a==="on"?"off":"on");
+  atualizarTudo();
+}
+function mudarNoti(){
+  if(!globalON){ alert("Dono desligou para todos!"); return; }
+  let n=localStorage.getItem("noti_meudia")||"off";
+  if(n==="off"){
+    Notification.requestPermission().then(p=>{
+      if(p==="granted"){ localStorage.setItem("noti_meudia","on"); atualizarTudo(); new Notification("Meu Mundo em Paz 🌍",{body:"Notificação LIGADA! Obrigado!"}); }
+      else msgNoti.innerHTML="Toca em Permitir para ligar!";
+    });
+  } else { localStorage.setItem("noti_meudia","off"); atualizarTudo(); }
+}
+function mostrarBiblia(){
+  let v=document.getElementById("bibliaSel").value;
+  let textos={
+    genesis:"<b>Génesis 1:1</b> - No princípio, Deus criou os céus e a terra.<br><b>Título:</b> A Criação | <b>Capítulo:</b> 1 | <b>Versículo:</b> 1 | <b>Página:</b> 1",
+    salmos:"<b>Salmos 23:1-3</b> - O Senhor é o meu pastor, nada me faltará. Ele me faz deitar em pastos verdes.<br><b>Título:</b> O Bom Pastor | <b>Capítulo:</b> 23 | <b>Versículo:</b> 1 | <b>Página:</b> 1",
+    joao:"<b>João 3:16</b> - Porque Deus amou o mundo de tal maneira que deu o seu Filho único.<br><b>Título:</b> O Amor de Deus | <b>Capítulo:</b> 3 | <b>Versículo:</b> 16 | <b>Página:</b> 1",
+    mateus:"<b>Mateus 5:3</b> - Bem-aventurados os pobres em espírito, porque deles é o Reino dos céus.<br><b>Título:</b> Bem-aventuranças | <b>Capítulo:</b> 5 | <b>Versículo:</b> 3 | <b>Página:</b> 1"
+  };
+  document.getElementById("bibliaTexto").innerHTML=textos[v];
+}
+mostrarBiblia();
+function responder(){
+  let auto=localStorage.getItem("auto_meudia")||"on";
+  if(!globalON || auto==="off"){ alert("Automático desligado! Liga primeiro!"); return; }
+  let input=document.getElementById("pergunta");
+  let texto=input.value.toLowerCase(); if(!texto) return;
+  let chat=document.getElementById("chat");
+  chat.innerHTML+=`<div class="msg msg-voce">👤 ${input.value}</div>`;
+  let resposta="Entendi! Fica em paz 🌍 Escreve: orar, relaxar, motivar, livro ou receita que eu ajudo!";
+  if(texto.includes("orar")||texto.includes("oração")||texto.includes("rezar")) resposta="🙏 Hora de orar! Para, respira, fecha os olhos 1 minuto. Deus está contigo. Ora com fé, tudo vai ficar bem!";
+  else if(texto.includes("relax")) resposta="😌 Hora de relaxar! Respira fundo 3 vezes... Solta o corpo... Bebe água... Fica em paz 5 minutos sem telefone!";
+  else if(texto.includes("motiv")) resposta="💪 Tu consegues! Um passo de cada vez! Hoje já és mais forte que ontem! Não desistas! Deus está contigo!";
+  else if(texto.includes("livro")) resposta="📚 Os livros estão aqui em baixo na pasta 8. Biblioteca! Escolhe um e toca em Abrir! Se queres um livro novo, fala com o dono!";
+  else if(texto.includes("receit")) resposta="🍲 As receitas estão no botão verde RECEITAS! Toca lá e vais ver todas!";
+  else if(texto.includes("triste")||texto.includes("cansad")) resposta="❤️ Eu entendo. Respira... Está tudo bem sentir isso. Descansa um pouco, ora, bebe água. Amanhã será melhor!";
+  else if(texto.includes("olá")||texto.includes("oi")) resposta="Olá! Que bom te ver aqui! 🌍 Como estás? Queres orar, relaxar ou motivar?";
+  else if(texto.includes("bíb")||texto.includes("biblia")||texto.includes("vers")) resposta="📖 Salmos 23:1 - O Senhor é o meu pastor, nada me faltará! Vai na pasta 9. Bíblias!";
+  else if(texto.includes("mús")||texto.includes("musica")) resposta="🎵 Vai na pasta 2. Músicas e toca no play!";
+  else if(texto.includes("jogo")) resposta="🎮 Vai na pasta 5. Jogos ou no itch.io!";
+  else if(texto.includes("video")||texto.includes("youtube")) resposta="▶️ Vai na pasta 3. Vídeos e 4. YouTube!";
+  else if(texto.includes("preg")) resposta="📖 Vai na pasta 7. Pregações!";
+  chat.innerHTML+=`<div class="msg msg-bot">🤖 ${resposta}</div>`;
+  input.value="";
+  if((localStorage.getItem("noti_meudia")||"off")==="on" && Notification.permission==="granted"){ new Notification("Meu Mundo em Paz 🤖",{body:resposta}); }
+}
+setInterval(()=>{
+  let auto=localStorage.getItem("auto_meudia")||"on";
+  if(!globalON || auto==="off") return;
+  let agora=new Date(); let h=agora.getHours(); let m=agora.getMinutes();
+  if((h===6||h===12||h===18) && m===0){
+    let txt="🙏 Hora de orar! Para um minuto e ora!";
+    document.getElementById("chat").innerHTML+=`<div class="msg msg-bot">🤖 ${txt}</div>`;
+    if((localStorage.getItem("noti_meudia")||"off")==="on" && Notification.permission==="granted") new Notification("Meu Mundo em Paz 🙏",{body:txt});
+  }
+  if(h===15 && m===0){
+    let txt="😌 Hora de relaxar! Respira e bebe água!";
+    document.getElementById("chat").innerHTML+=`<div class="msg msg-bot">🤖 ${txt}</div>`;
+    if((localStorage.getItem("noti_meudia")||"off")==="on" && Notification.permission==="granted") new Notification("Meu Mundo em Paz 😌",{body:txt});
+  }
+},60000);
+atualizarTudo();
+</script>
+</body>
+</html>
