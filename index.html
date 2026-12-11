@@ -29,12 +29,23 @@
     };
   </script>
   <style>
+    :root {
+      --paz-primary: #155882;
+      --paz-dark: #092840;
+    }
     * { -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Inter', sans-serif;
       background-color: #f4f8fb;
       color: #1e293b;
-      transition: background-color 0.25s, color 0.25s;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    body.font-large { font-size: 1.08rem; }
+    body.compact-cards .program-card { padding: 1rem !important; }
+    body.blog-layout-mode #programs-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      max-width: 52rem;
+      margin-inline: auto;
     }
     body.theme-dark { background-color: #0b1320; color: #e2e8f0; }
     body.theme-dark .glass-card,
@@ -57,103 +68,331 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade { animation: fadeIn 0.22s ease-out forwards; }
+    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
     .glass-card {
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
       border: 1px solid rgba(226, 232, 240, 0.9);
     }
   </style>
+  <style id="blogger-custom-theme-style"></style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-paz-200 selection:text-paz-800">
 
-  <!-- Cabeçalho -->
-  <header class="bg-gradient-to-r from-paz-800 via-paz-700 to-paz-600 text-white shadow-lg sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 select-none">
-        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shadow-inner border border-white/20">
-          🕊️
+  <!-- ==================== ÁREA PÚBLICA ==================== -->
+  <div id="public-view" class="flex-1 flex flex-col">
+    <header id="public-main-header" class="bg-gradient-to-r from-paz-800 via-paz-700 to-paz-600 text-white shadow-lg sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 select-none">
+          <div onclick="handleLogoTap()" class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-2xl border border-white/20 cursor-pointer">
+            🕊️
+          </div>
+          <div>
+            <h1 id="public-site-title" class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Meu mundo em paz</h1>
+            <p id="public-site-subtitle" class="text-xs text-sky-100/90">Biblioteca, estudo, música, perguntas e paz diária</p>
+          </div>
         </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+          <button type="button" onclick="openStoreModal()" class="bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold px-3 py-2 rounded-xl shadow transition cursor-pointer">
+            🛍️ Loja
+          </button>
+          <button type="button" onclick="openGPSModal()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/20 transition cursor-pointer">
+            📍 GPS
+          </button>
+          <button type="button" onclick="openPrayerModal()" class="bg-amber-400 hover:bg-amber-300 text-paz-800 text-xs font-bold px-3 py-2 rounded-xl shadow transition cursor-pointer">
+            🙏 Oração
+          </button>
+          <button type="button" onclick="openPublicSettingsModal()" title="Definições" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-2.5 py-2 rounded-xl border border-white/20 transition cursor-pointer">
+            ⚙️
+          </button>
+          <button type="button" onclick="openPinPrompt()" class="bg-slate-900/45 hover:bg-slate-900/65 text-sky-100 text-xs font-semibold px-2.5 py-2 rounded-xl border border-white/15 transition cursor-pointer">
+            🔒 Privado
+          </button>
+        </div>
+      </div>
+
+      <!-- Pesquisa e Pastas/Categorias -->
+      <div class="max-w-6xl mx-auto px-4 pb-3 space-y-2.5">
+        <div class="relative">
+          <input id="public-search" type="text" oninput="renderPublicPrograms()" placeholder="Pesquisar pastas, livros, capítulos, músicas, receitas, ferramentas..."
+            class="w-full bg-white/15 text-white placeholder-sky-100/80 text-xs sm:text-sm rounded-xl pl-9 pr-4 py-2.5 border border-white/20 focus:outline-none focus:bg-white focus:text-slate-800 focus:placeholder-slate-400 transition" />
+          <span class="absolute left-3 top-2.5 text-sm opacity-80">🔍</span>
+        </div>
+        <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+    </header>
+
+    <!-- Espaço de Divulgação / Gadgets / Links Ativos no Topo -->
+    <div id="public-ads-top" class="max-w-6xl mx-auto w-full px-4 pt-4 space-y-3 empty:hidden"></div>
+
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-5 space-y-6">
+      <!-- Acesso Rápido: Vídeos YouTube, Bíblias, jw.org, Blogger, itch.io e Tudo online aprenda mais -->
+      <section class="glass-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-paz-700">Vídeos, Bíblias & Aprendizagem</span>
+            <h2 class="text-sm sm:text-base font-bold text-slate-800">Acesso Rápido</h2>
+          </div>
+          <span class="text-xs text-slate-500">Escolha o que deseja ver ou estudar</span>
+        </div>
+
+        <div id="public-quick-buttons" class="flex flex-wrap gap-2">
+          <button type="button" onclick="openCalmVideosModal()"
+            class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm cursor-pointer">
+            ▶️ Vídeos Calmos / Fé (YouTube)
+          </button>
+          <button type="button" onclick="openOnlineBiblesModal()"
+            class="bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm cursor-pointer">
+            📖 Bíblias Online
+          </button>
+          <button type="button" onclick="openJWModal()"
+            class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm cursor-pointer">
+            📘 Bíblia JW / jw.org
+          </button>
+          <button type="button" onclick="openLearnMoreOnlineModal()"
+            class="bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm cursor-pointer">
+            🌐 Tudo online aprenda mais
+          </button>
+          <span id="public-channel-buttons" class="contents"></span>
+        </div>
+      </section>
+
+      <!-- Leitor de Música / Áudio + Voz Rápida -->
+      <section class="glass-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-paz-700">Leitor de Áudio & Voz</span>
+            <h2 id="track-title" class="text-sm sm:text-base font-bold text-slate-800">Faixa 1: Melodia Calma em Ré</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs text-slate-600">Vol:</label>
+            <input id="master-volume" type="range" min="0" max="1" step="0.05" value="0.7" onchange="applyVolume()" class="w-24 accent-paz-600" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="prevTrack()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">⏮ Voltar</button>
+          <button type="button" onclick="playCurrentTrack()" class="bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">▶ Tocar</button>
+          <button type="button" onclick="pauseAllAudio()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">⏸ Pausar</button>
+          <button type="button" onclick="nextTrack()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">⏭ Saltar</button>
+          <button type="button" onclick="downloadCurrentWav()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">⬇ Baixar (.wav)</button>
+          <button type="button" onclick="openQAHelperModal()" class="bg-paz-50 hover:bg-paz-100 text-paz-800 border border-paz-200 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">❓ Perguntas & Respostas</button>
+        </div>
+      </section>
+
+      <!-- Cartões / Pastas -->
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="programs-heading" class="text-base sm:text-lg font-bold text-slate-800">Todas as pastas e conteúdos</h2>
+          <span id="programs-count" class="text-xs font-medium text-slate-500"></span>
+        </div>
+        <div id="programs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- Espaço de Divulgação / Gadgets / Links Ativos no Rodapé -->
+    <div id="public-ads-bottom" class="max-w-6xl mx-auto w-full px-4 pb-4 space-y-3 empty:hidden"></div>
+
+    <footer class="bg-white border-t border-slate-200/80 py-4 px-4 text-center text-xs text-slate-500">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>🕊️ <strong>Meu mundo em paz</strong> — Espaço de fé, estudo e tranquilidade</span>
+        <span>Feito com paz e organização</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== ÁREA PRIVADA ==================== -->
+  <div id="private-view" class="hidden flex-1 flex-col">
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
         <div>
-          <h1 id="title-trigger" onclick="handleTitleTap()" class="text-lg sm:text-xl font-extrabold tracking-tight cursor-pointer leading-tight">
-            Meu mundo em paz
-          </h1>
-          <p class="text-xs text-sky-100/90">Fé, família, sabedoria e ferramentas diárias</p>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Área Privada do Criador</span>
+          <h1 class="text-lg font-extrabold leading-tight">Meu Mundo em Paz — Estúdio</h1>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="openBloggerStudioModal()" class="bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow cursor-pointer">
+            📝 Estúdio Blogger
+          </button>
+          <button type="button" onclick="openPrivateSettingsModal()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 cursor-pointer">
+            ⚙️ Definições Privadas
+          </button>
+          <button type="button" onclick="openChangePinModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 cursor-pointer">
+            🔑 PIN
+          </button>
+          <button type="button" onclick="exitPrivateStudio()" class="bg-paz-600 hover:bg-paz-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+            🌐 Ver Página Pública
+          </button>
         </div>
       </div>
+    </header>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
-        <button type="button" onclick="openStoreModal()" class="bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold px-3 py-2 rounded-xl shadow transition flex items-center gap-1 cursor-pointer">
-          <span>🛍️</span><span>Loja</span>
-        </button>
-        <button type="button" onclick="openGPSModal()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/20 transition flex items-center gap-1 cursor-pointer">
-          <span>📍</span><span>GPS</span>
-        </button>
-        <button type="button" onclick="openPrayerModal()" class="bg-amber-400 hover:bg-amber-300 text-paz-800 text-xs font-bold px-3 py-2 rounded-xl shadow transition cursor-pointer">
-          🙏 Oração
-        </button>
-        <button type="button" onclick="openManagerModal()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/20 transition cursor-pointer">
-          ✏️ Gerir
-        </button>
-        <button type="button" onclick="openSettingsModal()" title="Definições" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-2.5 py-2 rounded-xl border border-white/20 transition cursor-pointer">
-          ⚙️
-        </button>
-      </div>
-    </div>
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-5 space-y-6">
+      <section class="glass-card rounded-3xl p-5 shadow-sm space-y-3">
+        <h2 class="text-sm font-extrabold uppercase tracking-wide text-paz-700">Ferramentas & Atalhos do Estúdio</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-2.5">
+          <button type="button" onclick="openBloggerStudioModal()" class="bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold py-3 px-3 rounded-2xl shadow cursor-pointer">
+            📝 Blogger
+          </button>
+          <button type="button" onclick="openPublishItemModal()" class="bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold py-3 px-3 rounded-2xl shadow cursor-pointer">
+            ➕ Publicar
+          </button>
+          <button type="button" onclick="openQAManagerModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-3 px-3 rounded-2xl shadow cursor-pointer">
+            💬 P&R Auto
+          </button>
+          <button type="button" onclick="openFLStudioModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold py-3 px-3 rounded-2xl shadow cursor-pointer">
+            🎹 FL / Batida
+          </button>
+          <button type="button" onclick="openManageStoreModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-3 px-3 rounded-2xl shadow cursor-pointer">
+            🛍️ Vender
+          </button>
+          <button type="button" onclick="openGPSModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-3 px-3 rounded-2xl cursor-pointer">
+            📍 GPS
+          </button>
+          <a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-3 px-3 rounded-2xl text-center">
+            🎬 CapCut
+          </a>
+          <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-3 px-3 rounded-2xl text-center">
+            🎨 Canva
+          </a>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-3 px-3 rounded-2xl text-center">
+            🤖 GPT
+          </a>
+        </div>
+      </section>
 
-    <!-- Pesquisa e Categorias -->
-    <div class="max-w-6xl mx-auto px-4 pb-3 space-y-2.5">
-      <div class="relative">
-        <input id="public-search" type="text" oninput="renderPrograms()" placeholder="Pesquisar em todas as categorias: Bíblia, orações, receitas, jogos, música..."
-          class="w-full bg-white/15 text-white placeholder-sky-100/80 text-xs sm:text-sm rounded-xl pl-9 pr-4 py-2.5 border border-white/20 focus:outline-none focus:bg-white focus:text-slate-800 focus:placeholder-slate-400 transition" />
-        <span class="absolute left-3 top-2.5 text-sm opacity-80">🔍</span>
-      </div>
-      <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-    </div>
-  </header>
+      <!-- Controlo de Botões Públicos: Blogger e itch.io (Só Mensagens / Jogos de Fé) -->
+      <section class="glass-card rounded-3xl p-5 shadow-sm space-y-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-paz-700">Controlo de Visibilidade Pública</span>
+          <h2 class="text-base font-bold text-slate-800">Botões Blogger & itch.io (Ligar / Desligar para o Público)</h2>
+          <p class="text-xs text-slate-600">Quando ligados, mostram ao público apenas mensagens de fé ou jogo/reflexão de fé, sem expor conta nem painel de gestão.</p>
+        </div>
 
-  <!-- Conteúdo Principal -->
-  <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-5 space-y-6">
-    <!-- Banner de Reflexão -->
-    <section class="bg-gradient-to-r from-paz-700 to-paz-500 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <span class="inline-block bg-white/20 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Pensamento de Paz</span>
-        <p id="daily-thought-text" class="text-sm sm:text-base font-medium leading-relaxed text-white/95">
-          A verdadeira paz começa quando entregamos as preocupações do dia e escolhemos agir com calma e bondade.
-        </p>
-      </div>
-      <button type="button" onclick="cycleThought()" class="self-start sm:self-center shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/20 transition cursor-pointer">
-        ✨ Nova mensagem
-      </button>
-    </section>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-xs font-extrabold text-slate-800">📝 Botão Blogger</strong>
+              <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                <input id="toggle-blogger-public" type="checkbox" onchange="saveChannelSettings()" class="rounded accent-paz-600" />
+                <span id="label-blogger-status">Desligado</span>
+              </label>
+            </div>
+            <input id="channel-blogger-url" type="url" placeholder="https://meudiaempaz.blogspot.com"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+            <textarea id="channel-blogger-msg" rows="3" placeholder="Mensagens de fé para leitura direta..."
+              class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white text-slate-800"></textarea>
+            <button type="button" onclick="saveChannelSettings()" class="bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+              Guardar Blogger
+            </button>
+          </div>
 
-    <!-- Grelha de Conteúdos -->
-    <section>
-      <div class="flex items-center justify-between mb-3">
-        <h2 id="programs-heading" class="text-base sm:text-lg font-bold text-slate-800">Todos os conteúdos</h2>
-        <span id="programs-count" class="text-xs font-medium text-slate-500"></span>
-      </div>
-      <div id="programs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-  </main>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-xs font-extrabold text-slate-800">🎮 Botão itch.io</strong>
+              <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                <input id="toggle-itchio-public" type="checkbox" onchange="saveChannelSettings()" class="rounded accent-paz-600" />
+                <span id="label-itchio-status">Desligado</span>
+              </label>
+            </div>
+            <input id="channel-itchio-url" type="url" placeholder="https://meu-dia-em-paz.itch.io"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+            <textarea id="channel-itchio-game" rows="3" placeholder="Descrição ou notas do jogo de fé..."
+              class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white text-slate-800"></textarea>
+            <button type="button" onclick="saveChannelSettings()" class="bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+              Guardar itch.io
+            </button>
+          </div>
+        </div>
+      </section>
 
-  <!-- Rodapé -->
-  <footer class="bg-white border-t border-slate-200/80 py-4 px-4 text-center text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>🕊️ <strong>Meu mundo em paz</strong> — Espaço de fé, família e aprendizagem</span>
-      <span>Feito com serenidade e propósito</span>
-    </div>
-  </footer>
+      <!-- Espaço Grande para Códigos, Links e Afiliados no Privado -->
+      <section class="glass-card rounded-3xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Códigos, Links & Afiliados</span>
+            <h2 class="text-base font-bold text-slate-800">Espaço Grande Privado (Ativar / Desligar para o Público)</h2>
+            <p class="text-xs text-slate-600">Links de afiliados ativados aparecem dentro de "Tudo online aprenda mais"; outros links/códigos ativados aparecem na página pública sem revelar a origem.</p>
+          </div>
+          <span id="ads-links-count" class="text-xs text-slate-500"></span>
+        </div>
 
-  <!-- Modal -->
-  <div id="app-modal" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+        <form onsubmit="saveAdOrLink(event)" class="space-y-3 bg-slate-50/80 border border-slate-200 rounded-2xl p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo / Destino</label>
+              <select id="ad-source" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800">
+                <option value="Afiliado (Tudo online aprenda mais)">Afiliado (Tudo online aprenda mais)</option>
+                <option value="Anúncio / Código">Anúncio / Código</option>
+                <option value="Google Search Console">Google Search Console</option>
+                <option value="Google Sheets">Google Sheets</option>
+                <option value="Adsterra">Adsterra</option>
+                <option value="AdMob">AdMob</option>
+                <option value="Apps / Web Apps">Apps / Web Apps</option>
+                <option value="Apps JavaScript">Apps JavaScript</option>
+                <option value="Blogger">Blogger</option>
+                <option value="itch.io">itch.io</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Título / Plano</label>
+              <input id="ad-title" type="text" placeholder="Ex.: Plano de Estudo / Ferramenta"
+                class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Link (URL)</label>
+              <input id="ad-url" type="url" placeholder="https://..."
+                class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Posição (se fora do menu)</label>
+              <select id="ad-slot" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800">
+                <option value="top">Topo da página pública</option>
+                <option value="bottom">Rodapé da página pública</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">
+              Espaço grande para colar códigos, links de afiliados, descrições de planos ou scripts
+            </label>
+            <textarea id="ad-code" rows="9" placeholder="Cole aqui links, códigos de anúncio, detalhes do plano ou scripts..."
+              class="w-full border border-slate-300 rounded-2xl p-3 text-xs font-mono bg-white text-slate-800"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <input id="ad-render-html" type="checkbox" class="rounded accent-paz-600" />
+              <span>Interpretar código HTML na página pública (se desmarcado, exibe como cartão/texto seguro)</span>
+            </label>
+            <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow cursor-pointer">
+              💾 Guardar & Ativar
+            </button>
+          </div>
+        </form>
+
+        <div id="ads-links-list" class="space-y-2.5"></div>
+      </section>
+
+      <section class="glass-card rounded-3xl p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-slate-800">Itens Publicados na Página Pública</h2>
+          <span id="private-items-count" class="text-xs text-slate-500"></span>
+        </div>
+        <div id="private-items-list" class="space-y-2.5"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL GENÉRICO ==================== -->
+  <div id="app-modal" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-slate-900/60 items-center justify-center p-4">
     <div class="glass-card w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-fade">
       <div class="px-5 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
         <h3 id="modal-title" class="font-bold text-base sm:text-lg text-slate-800"></h3>
-        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition cursor-pointer">
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">
           ✕
         </button>
       </div>
@@ -162,68 +401,146 @@
   </div>
 
   <script>
-    const THOUGHTS = [
-      'A verdadeira paz começa quando entregamos as preocupações do dia e escolhemos agir com calma e bondade.',
-      'Um passo de cada vez, com paciência e gratidão, constrói uma rotina mais leve e equilibrada.',
-      'Cuidar da mente, da família e da fé fortalece o coração para os dias difíceis.',
-      'A simplicidade e a honestidade mantêm a consciência tranquila.'
-    ];
+    const LEARN_MORE_LABEL = 'Tudo online aprenda mais';
 
     const CATEGORIES = [
-      'Todos',
-      'Biblioteca',
-      'Bíblia',
-      'Estudar',
-      'Orações',
-      'Pregações',
-      'Família unida',
-      'Receitas',
-      'Jogos',
-      'Higiene',
-      'Riqueza natural',
-      'Música religiosa',
-      'Vídeos YouTube',
-      'Ferramentas',
-      'Afiliados'
+      'Todos', 'Biblioteca', 'Bíblia', 'Estudar', 'Orações', 'Pregações',
+      'Família unida', 'Receitas', 'Jogos', 'Higiene', 'Riqueza natural',
+      'Música religiosa', 'Vídeos YouTube', 'Ferramentas', LEARN_MORE_LABEL
     ];
 
     const DEFAULT_ITEMS = [
-      { id: '1', categoria: 'Biblioteca', titulo: 'Biblioteca de Leituras', descricao: 'Artigos, cadernos de estudo e materiais organizados para consulta rápida.', botao: 'Abrir', conteudo: 'Reúna aqui os seus livros, notas e resumos de estudo para consultar sempre que precisar.' },
-      { id: '2', categoria: 'Bíblia', titulo: 'Plano de Leitura Diária', descricao: 'Momento calmo de leitura e reflexão sobre princípios espirituais.', botao: 'Ler guia', conteudo: 'Escolha um capítulo curto, leia sem pressa e anote uma lição prática para aplicar hoje em casa ou no trabalho.' },
-      { id: '3', categoria: 'Estudar', titulo: 'Método de Estudo Calmo', descricao: 'Blocos curtos de foco com pausas para reter melhor o conteúdo.', botao: 'Ver método', conteudo: 'Estude durante 25 minutos com atenção plena, faça uma pausa de 5 minutos para descansar os olhos e revise os pontos principais.' },
-      { id: '4', categoria: 'Orações', titulo: 'Oração da Manhã e da Noite', descricao: 'Palavras simples de gratidão, proteção e paz interior.', botao: 'Abrir oração', conteudo: 'Apresente o seu dia com sinceridade, agradeça pelas bênçãos recebidas e peça sabedoria nas decisões.' },
-      { id: '5', categoria: 'Pregações', titulo: 'Notas de Mensagens e Sermões', descricao: 'Espaço para registar temas, passagens e aplicações práticas.', botao: 'Ver notas', conteudo: 'Anote o tema principal da mensagem, o ensino central e o que pode colocar em prática esta semana.' },
-      { id: '6', categoria: 'Família unida', titulo: 'Diálogo e Harmonia em Casa', descricao: 'Sugestões para cultivar escuta ativa, respeito e tempo de qualidade em família.', botao: 'Ver ideias', conteudo: 'Reserve um momento tranquilo sem distrações para conversar, ouvir cada membro da família e resolver pequenas tensões com paciência.' },
-      { id: '7', categoria: 'Receitas', titulo: 'Receitas Simples e Caseiras', descricao: 'Ideias práticas para refeições do dia a dia com ingredientes acessíveis.', botao: 'Ver receita', conteudo: 'Planeie refeições equilibradas com antecedência, aproveitando ingredientes frescos e evitando desperdícios.' },
-      { id: '8', categoria: 'Jogos', titulo: 'Jogos de Memória e Lógica', descricao: 'Passatempos leves para exercitar a mente em família ou sozinho.', botao: 'Jogar agora', conteudo: 'Experimente recordar 5 palavras ou factos do dia em ordem inversa durante 1 minuto para treinar a memória.' },
-      { id: '9', categoria: 'Higiene', titulo: 'Hábitos de Higiene e Cuidado', descricao: 'Rotinas essenciais de limpeza pessoal, do espaço e prevenção.', botao: 'Ver rotinas', conteudo: 'Mantenha hábitos constantes de higiene das mãos, organização do ambiente e cuidado diário com o corpo.' },
-      { id: '10', categoria: 'Riqueza natural', titulo: 'Cuidado com a Terra e Recursos', descricao: 'Boas práticas de cultivo, água e respeito pela natureza.', botao: 'Explorar', conteudo: 'Valorize e proteja os recursos naturais ao seu redor: economize água, cuide das plantas e mantenha o ambiente limpo.' },
-      { id: '11', categoria: 'Música religiosa', titulo: 'Repertório e Louvor Pessoal', descricao: 'Organização de cânticos, letras e ideias musicais com mensagem de paz.', botao: 'Ver repertório', conteudo: 'Registe aqui as suas canções, letras e reflexões musicais focadas em esperança, fé e tranquilidade.' },
-      { id: '12', categoria: 'Vídeos YouTube', titulo: 'Seleção de Vídeos Úteis', descricao: 'Lista organizada de vídeos educativos, musicais ou inspiradores.', botao: 'Ver lista', conteudo: 'Guarde links e resumos dos vídeos que realmente acrescentam conhecimento ou paz ao seu dia.' },
-      { id: '13', categoria: 'Ferramentas', titulo: 'Respiração da Calma (4-4-4)', descricao: 'Técnica rápida para acalmar o ritmo em momentos de ansiedade.', botao: 'Iniciar', conteudo: 'Inspire em 4 segundos, segure o ar em 4 segundos e expire devagar em 4 segundos. Repita 4 ciclos.' },
-      { id: '14', categoria: 'Afiliados', titulo: 'Parcerias e Recursos Recomendados', descricao: 'Espaço para organizar indicações e recursos úteis com transparência.', botao: 'Ver espaço', conteudo: 'Partilhe apenas recursos e ferramentas em que realmente confia e que sejam úteis para quem acompanha.' }
+      {
+        id: '1', categoria: 'Biblioteca', titulo: 'Biblioteca de Leituras — Capítulo 1: Organização',
+        descricao: 'Guia prático de leitura, anotações e organização pessoal.',
+        botao: 'Ler capítulo',
+        conteudo: 'Capítulo 1: Como organizar leituras.\n\nSepare um horário calmo do dia para ler sem pressa.\n\nAnote as ideias principais em poucas palavras e reveja no fim da semana.'
+      },
+      {
+        id: '2', categoria: 'Bíblia', titulo: 'Estudo Bíblico — Capítulo 1: Paz e Confiança',
+        descricao: 'Roteiro de reflexão sobre paz interior e confiança.',
+        botao: 'Abrir estudo',
+        conteudo: 'Capítulo 1: Paz no coração.\n\nLeia com atenção e pergunte-se como aplicar este princípio em casa.\n\nA paz duradoura nasce da confiança e de atitudes serenas.'
+      },
+      {
+        id: '3', categoria: 'Estudar', titulo: 'Método de Estudo — Capítulo 1: Foco Calmo',
+        descricao: 'Passos simples para estudar e memorizar melhor.',
+        botao: 'Abrir guia',
+        conteudo: 'Capítulo 1: Sessões curtas.\n\nEstude durante 25 minutos sem notificações.\n\nFaça uma pausa de 5 minutos e resuma o tema em voz alta.'
+      },
+      {
+        id: '4', categoria: 'Orações', titulo: 'Orações Diárias — Capítulo 1: Gratidão',
+        descricao: 'Roteiro de oração simples para manhã e noite.',
+        botao: 'Ler oração',
+        conteudo: 'Capítulo 1: Gratidão diária.\n\nAgradeça pelas coisas simples do dia e pela família.\n\nPeça sabedoria, paciência e discernimento para cada decisão.'
+      },
+      {
+        id: '5', categoria: 'Pregações', titulo: 'Mensagens e Sermões — Capítulo 1: Escuta Atenta',
+        descricao: 'Como registar e aplicar ensinamentos ouvidos.',
+        botao: 'Ver guia',
+        conteudo: 'Capítulo 1: Tomar notas.\n\nAnote o tema central e a ideia principal da mensagem.\n\nEscolha uma aplicação prática para viver durante a semana.'
+      },
+      {
+        id: '6', categoria: 'Família unida', titulo: 'Família Unida — Capítulo 1: Diálogo',
+        descricao: 'Práticas para fortalecer a união e o respeito no lar.',
+        botao: 'Ver dicas',
+        conteudo: 'Capítulo 1: Conversa em paz.\n\nOuça com paciência antes de responder.\n\nReserve tempo regular em família sem ecrãs.'
+      },
+      {
+        id: '7', categoria: 'Receitas', titulo: 'Receitas Caseiras — Capítulo 1: Refeições Simples',
+        descricao: 'Ideias práticas para o dia a dia com organização.',
+        botao: 'Ver receita',
+        conteudo: 'Capítulo 1: Planeamento.\n\nPlaneie as refeições da semana com antecedência.\n\nAproveite ingredientes frescos e evite o desperdício.'
+      },
+      {
+        id: '8', categoria: 'Jogos', titulo: 'Jogos de Mente — Capítulo 1: Memória',
+        descricao: 'Exercício leve para treinar atenção e memória.',
+        botao: 'Iniciar jogo',
+        conteudo: 'Capítulo 1: Desafio de memória.\n\nEscolha 6 palavras ligadas à paz e à natureza.\n\nTente recordá-las da última para a primeira após 30 segundos.'
+      },
+      {
+        id: '9', categoria: 'Higiene', titulo: 'Higiene e Cuidado — Capítulo 1: Rotina Diária',
+        descricao: 'Cuidados essenciais de limpeza e saúde preventiva.',
+        botao: 'Ver rotina',
+        conteudo: 'Capítulo 1: Hábitos saudáveis.\n\nLave as mãos regularmente e mantenha o espaço arejado e limpo.\n\nCuide do sono e da hidratação ao longo do dia.'
+      },
+      {
+        id: '10', categoria: 'Riqueza natural', titulo: 'Riqueza Natural — Capítulo 1: Cuidar da Terra',
+        descricao: 'Boas práticas de água, solo e natureza.',
+        botao: 'Explorar',
+        conteudo: 'Capítulo 1: Preservação.\n\nUse a água com consciência e proteja as plantas ao seu redor.\n\nMantenha os espaços naturais livres de lixo.'
+      },
+      {
+        id: '11', categoria: 'Música religiosa', titulo: 'Música e Louvor — Capítulo 1: Composição',
+        descricao: 'Organização de letras, melodias e faixas instrumentais.',
+        botao: 'Abrir espaço',
+        conteudo: 'Capítulo 1: Criação musical.\n\nEscreva letras que transmitam esperança, reverência e paz.\n\nTeste a batida no leitor de áudio e guarde as suas ideias.'
+      },
+      {
+        id: '12', categoria: 'Vídeos YouTube', titulo: 'Vídeos Úteis — Capítulo 1: Curadoria',
+        descricao: 'Como organizar links de vídeos educativos e inspiradores.',
+        botao: 'Ver dicas',
+        conteudo: 'Capítulo 1: Seleção consciente.\n\nGuarde apenas vídeos que acrescentem valor ou tranquilidade.\n\nAnote um resumo curto do que aprendeu.'
+      },
+      {
+        id: '13', categoria: 'Ferramentas', titulo: 'Ferramentas — Capítulo 1: Respiração 4-4-4',
+        descricao: 'Técnica rápida para aliviar tensão e recuperar a calma.',
+        botao: 'Abrir guia',
+        conteudo: 'Capítulo 1: Respiração consciente.\n\nInspire em 4 segundos, segure o ar em 4 segundos e expire em 4 segundos.\n\nRepita 4 vezes com tranquilidade.'
+      },
+      {
+        id: '14', categoria: LEARN_MORE_LABEL, titulo: 'Planos e Guias Online — Capítulo 1: Como Começar',
+        descricao: 'Explore os planos disponíveis e escolha o recurso que preferir.',
+        botao: 'Ver planos',
+        conteudo: 'Plano Base: Estudo passo a passo no seu ritmo.\n\nPlano Prático: Organização diária, leitura e ferramentas úteis.\n\nEscolha abaixo qualquer opção ativa para abrir.'
+      }
     ];
 
-    const DEFAULT_STORE = [
-      { id: 'p1', nome: 'Caderno Digital de Fé e Estudo', preco: 'Gratuito / Personalizável', descricao: 'Modelo simples para anotar leituras, orações e metas pessoais.' },
-      { id: 'p2', nome: 'Single — Paz no Coração (Demo)', preco: 'Em preparação', descricao: 'Projeto musical independente com mensagem de esperança e tranquilidade.' }
+    const DEFAULT_QA = [
+      { q: 'Como abro a área privada?', a: 'Clique em "🔒 Privado" no topo (ou toque 5 vezes no ícone da pomba) e digite o PIN. O PIN inicial é 1234.' },
+      { q: 'Como baixar a música gerada?', a: 'No leitor de áudio, clique em "⬇ Baixar (.wav)" para guardar no dispositivo a faixa instrumental gerada no navegador.' },
+      { q: 'Onde encontro os planos online?', a: 'Clique em "Tudo online aprenda mais" para ver os planos e escolher o que quiser.' }
     ];
 
-    const ITEMS_KEY = 'paz_items_v2';
-    const STORE_KEY = 'paz_store_v2';
+    const TRACKS = [
+      { title: 'Faixa 1: Melodia Calma em Ré', notes: [293.66, 369.99, 440.00, 369.99, 329.63, 392.00, 493.88, 392.00] },
+      { title: 'Faixa 2: Serenidade em Sol', notes: [392.00, 493.88, 587.33, 493.88, 440.00, 523.25, 659.25, 523.25] },
+      { title: 'Faixa 3: Amanhecer Tranquilo', notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00] }
+    ];
+
+    const ITEMS_KEY = 'mmp_full_items_v1';
+    const QA_KEY = 'mmp_full_qa_v1';
+    const STORE_KEY = 'mmp_full_store_v1';
+    const ADS_KEY = 'mmp_full_ads_links_v1';
+    const CHANNELS_KEY = 'mmp_full_channels_v2';
+    const BLOGGER_STUDIO_KEY = 'mmp_full_blogger_studio_v1';
+    const PIN_KEY = 'mmp_full_pin_v1';
+    const THEME_KEY = 'mmp_full_theme_v1';
+    const EXTRA_PREFS_KEY = 'mmp_full_extra_prefs_v1';
 
     let selectedCategory = 'Todos';
-    let thoughtIndex = 0;
-    let titleTaps = 0;
+    let logoTaps = 0;
+    let currentTrackIndex = 0;
+    let audioCtx = null;
+    let masterGain = null;
+    let trackTimer = null;
+    let speechSections = [];
+    let speechIndex = 0;
+    let currentModalText = '';
+
     let items = loadData(ITEMS_KEY, DEFAULT_ITEMS);
-    let storeItems = loadData(STORE_KEY, DEFAULT_STORE);
+    let qaList = loadData(QA_KEY, DEFAULT_QA);
+    let adsLinks = loadData(ADS_KEY, []);
+    let storeItems = loadData(STORE_KEY, [
+      { id: 's1', nome: 'Caderno de Estudo e Paz', preco: 'Livre', descricao: 'Modelo simples para anotações pessoais.' }
+    ]);
 
     function loadData(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
         if (!raw) return [...fallback];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...fallback];
+        return Array.isArray(parsed) ? parsed : [...fallback];
       } catch {
         return [...fallback];
       }
@@ -231,6 +548,872 @@
 
     function saveData(key, data) {
       try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+    }
+
+    function loadBloggerStudioConfig() {
+      const defaults = {
+        blogTitle: 'Meu mundo em paz',
+        blogSubtitle: 'Biblioteca, estudo, música, perguntas e paz diária',
+        primaryColor: '#155882',
+        darkColor: '#092840',
+        schemeMode: 'grid',
+        customHtml: '<div class="p-3 rounded-xl bg-paz-50 text-paz-800 text-xs font-semibold">Gadget / Bloco HTML ativo no estúdio.</div>',
+        customScript: '',
+        speechRate: 1.0
+      };
+      try {
+        const raw = localStorage.getItem(BLOGGER_STUDIO_KEY);
+        if (!raw) return defaults;
+        const p = JSON.parse(raw);
+        return {
+          blogTitle: (p && p.blogTitle) || defaults.blogTitle,
+          blogSubtitle: (p && p.blogSubtitle) || defaults.blogSubtitle,
+          primaryColor: (p && p.primaryColor) || defaults.primaryColor,
+          darkColor: (p && p.darkColor) || defaults.darkColor,
+          schemeMode: (p && p.schemeMode) || defaults.schemeMode,
+          customHtml: (p && typeof p.customHtml === 'string') ? p.customHtml : defaults.customHtml,
+          customScript: (p && typeof p.customScript === 'string') ? p.customScript : defaults.customScript,
+          speechRate: (p && typeof p.speechRate === 'number') ? p.speechRate : defaults.speechRate
+        };
+      } catch {
+        return defaults;
+      }
+    }
+
+    function applyBloggerStudioConfig() {
+      const cfg = loadBloggerStudioConfig();
+      const titleEl = document.getElementById('public-site-title');
+      const subEl = document.getElementById('public-site-subtitle');
+      if (titleEl) titleEl.textContent = cfg.blogTitle;
+      if (subEl) subEl.textContent = cfg.blogSubtitle;
+
+      document.body.classList.toggle('blog-layout-mode', cfg.schemeMode === 'blog');
+
+      const styleEl = document.getElementById('blogger-custom-theme-style');
+      if (styleEl) {
+        styleEl.textContent = `
+          #public-main-header {
+            background-image: linear-gradient(to right, ${cfg.darkColor}, ${cfg.primaryColor}, ${cfg.primaryColor}) !important;
+          }
+          .bg-paz-600 { background-color: ${cfg.primaryColor} !important; }
+          .text-paz-700, .text-paz-800 { color: ${cfg.primaryColor} !important; }
+        `;
+      }
+    }
+
+    function openBloggerStudioModal() {
+      const cfg = loadBloggerStudioConfig();
+      openModal('📝 Estúdio Blogger — Mensagens, Letras em Fala, HTML, Script, Gadgets, GAds & Esquema', `
+        <div class="space-y-4 text-xs">
+          <!-- 1. Mensagens & Letras em Fala -->
+          <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-slate-800">1. Mensagens & Letras em Fala</strong>
+              <label class="text-slate-600">Velocidade:
+                <select id="bs-rate" class="border border-slate-300 rounded-lg px-2 py-1 bg-white text-slate-800">
+                  <option value="0.8" ${cfg.speechRate === 0.8 ? 'selected' : ''}>0.8x</option>
+                  <option value="1" ${cfg.speechRate === 1 ? 'selected' : ''}>1.0x</option>
+                  <option value="1.2" ${cfg.speechRate === 1.2 ? 'selected' : ''}>1.2x</option>
+                </select>
+              </label>
+            </div>
+            <input id="bs-post-title" type="text" placeholder="Título da mensagem ou letra"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white text-slate-800" />
+            <select id="bs-post-cat" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white text-slate-800">
+              ${CATEGORIES.filter(c => c !== 'Todos').map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('')}
+            </select>
+            <textarea id="bs-post-text" rows="4" placeholder="Escreva a mensagem ou letra para falar e publicar..."
+              class="w-full border border-slate-300 rounded-xl p-2.5 bg-white text-slate-800"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="speakBloggerDraft()" class="bg-paz-600 hover:bg-paz-700 text-white font-bold px-3 py-1.5 rounded-xl cursor-pointer">🔊 Falar Letra/Mensagem</button>
+              <button type="button" onclick="pauseAllAudio()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1.5 rounded-xl cursor-pointer">⏸ Parar Fala</button>
+              <button type="button" onclick="publishBloggerPost()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-xl cursor-pointer">➕ Publicar no Site</button>
+            </div>
+          </div>
+
+          <!-- 2. Esquema & Tema do Blogger -->
+          <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70 space-y-2.5">
+            <strong class="text-slate-800 block">2. Esquema & Tema do Blogger</strong>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="bs-title" type="text" value="${escapeAttr(cfg.blogTitle)}" placeholder="Nome do blog/site"
+                class="border border-slate-300 rounded-xl px-3 py-2 bg-white text-slate-800" />
+              <select id="bs-scheme" class="border border-slate-300 rounded-xl px-3 py-2 bg-white text-slate-800">
+                <option value="grid" ${cfg.schemeMode === 'grid' ? 'selected' : ''}>Esquema em Grelha (Padrão)</option>
+                <option value="blog" ${cfg.schemeMode === 'blog' ? 'selected' : ''}>Esquema em Coluna de Blog</option>
+              </select>
+            </div>
+            <input id="bs-subtitle" type="text" value="${escapeAttr(cfg.blogSubtitle)}" placeholder="Subtítulo"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white text-slate-800" />
+            <div class="flex items-center gap-4 flex-wrap">
+              <label class="inline-flex items-center gap-2 text-slate-700">Cor Tema:
+                <input id="bs-primary" type="color" value="${escapeAttr(cfg.primaryColor)}" class="w-8 h-7 rounded cursor-pointer" />
+              </label>
+              <label class="inline-flex items-center gap-2 text-slate-700">Cor Topo Escuro:
+                <input id="bs-dark" type="color" value="${escapeAttr(cfg.darkColor)}" class="w-8 h-7 rounded cursor-pointer" />
+              </label>
+              <button type="button" onclick="saveBloggerThemeAndScheme()" class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-3.5 py-1.5 rounded-xl cursor-pointer">
+                Aplicar Esquema & Tema
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. HTML, Gadget / GAds & JavaScript -->
+          <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70 space-y-2.5">
+            <strong class="text-slate-800 block">3. Gadget / GAds (HTML) & Código JavaScript</strong>
+            <textarea id="bs-html" rows="3" placeholder="Código HTML de Gadget ou GAds..."
+              class="w-full border border-slate-300 rounded-xl p-2.5 font-mono bg-white text-slate-800">${escapeHtml(cfg.customHtml)}</textarea>
+            <textarea id="bs-js" rows="3" placeholder="Código JavaScript (ex.: alert ou função do estúdio)..."
+              class="w-full border border-slate-300 rounded-xl p-2.5 font-mono bg-white text-slate-800">${escapeHtml(cfg.customScript)}</textarea>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="runBloggerJavaScript()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-3 py-1.5 rounded-xl cursor-pointer">
+                ▶ Executar JavaScript
+              </button>
+              <button type="button" onclick="addGadgetToPublic()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-xl cursor-pointer">
+                🧩 Enviar Gadget/GAds para o Público
+              </button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function speakBloggerDraft() {
+      const title = (document.getElementById('bs-post-title')?.value || '').trim();
+      const body = (document.getElementById('bs-post-text')?.value || '').trim();
+      const rate = parseFloat(document.getElementById('bs-rate')?.value || '1');
+      const fullText = [title, body].filter(Boolean).join('. ');
+      if (!fullText || !('speechSynthesis' in window)) return;
+      pauseAllAudio();
+      const utter = new SpeechSynthesisUtterance(fullText);
+      utter.lang = 'pt-PT';
+      utter.rate = rate;
+      utter.volume = parseFloat(document.getElementById('master-volume')?.value || '0.7');
+      window.speechSynthesis.speak(utter);
+    }
+
+    function publishBloggerPost() {
+      const titulo = (document.getElementById('bs-post-title')?.value || '').trim();
+      const categoria = document.getElementById('bs-post-cat')?.value || 'Mensagens';
+      const conteudo = (document.getElementById('bs-post-text')?.value || '').trim();
+      if (!titulo || !conteudo) return;
+      items.unshift({
+        id: String(Date.now()),
+        categoria,
+        titulo,
+        descricao: conteudo.slice(0, 120),
+        botao: 'Ler e ouvir',
+        conteudo
+      });
+      saveData(ITEMS_KEY, items);
+      renderPrivateList();
+      renderPublicPrograms();
+      closeModal();
+    }
+
+    function saveBloggerThemeAndScheme() {
+      const current = loadBloggerStudioConfig();
+      const next = {
+        ...current,
+        blogTitle: (document.getElementById('bs-title')?.value || '').trim() || current.blogTitle,
+        blogSubtitle: (document.getElementById('bs-subtitle')?.value || '').trim() || current.blogSubtitle,
+        primaryColor: document.getElementById('bs-primary')?.value || current.primaryColor,
+        darkColor: document.getElementById('bs-dark')?.value || current.darkColor,
+        schemeMode: document.getElementById('bs-scheme')?.value || current.schemeMode,
+        customHtml: document.getElementById('bs-html')?.value ?? current.customHtml,
+        customScript: document.getElementById('bs-js')?.value ?? current.customScript,
+        speechRate: parseFloat(document.getElementById('bs-rate')?.value || String(current.speechRate))
+      };
+      saveData(BLOGGER_STUDIO_KEY, next);
+      applyBloggerStudioConfig();
+    }
+
+    function runBloggerJavaScript() {
+      const code = (document.getElementById('bs-js')?.value || '').trim();
+      saveBloggerThemeAndScheme();
+      if (!code) return;
+      try {
+        new Function(code)();
+      } catch {}
+    }
+
+    function addGadgetToPublic() {
+      const htmlCode = (document.getElementById('bs-html')?.value || '').trim();
+      saveBloggerThemeAndScheme();
+      if (!htmlCode) return;
+      adsLinks.unshift({
+        id: String(Date.now()),
+        source: 'Gadget / GAds',
+        titulo: 'Gadget Blogger',
+        url: '',
+        slot: 'top',
+        code: htmlCode,
+        renderHtml: true,
+        active: true
+      });
+      saveData(ADS_KEY, adsLinks);
+      renderAdsAndLinks();
+      closeModal();
+    }
+
+    function loadExtraPrefs() {
+      try {
+        const raw = localStorage.getItem(EXTRA_PREFS_KEY);
+        if (!raw) return { largeText: false, compactCards: false, hideQuickBar: false };
+        const p = JSON.parse(raw);
+        return {
+          largeText: Boolean(p && p.largeText),
+          compactCards: Boolean(p && p.compactCards),
+          hideQuickBar: Boolean(p && p.hideQuickBar)
+        };
+      } catch {
+        return { largeText: false, compactCards: false, hideQuickBar: false };
+      }
+    }
+
+    function applyExtraPrefs() {
+      const prefs = loadExtraPrefs();
+      document.body.classList.toggle('font-large', prefs.largeText);
+      document.body.classList.toggle('compact-cards', prefs.compactCards);
+      const quickSec = document.getElementById('public-quick-buttons')?.closest('section');
+      if (quickSec) quickSec.classList.toggle('hidden', prefs.hideQuickBar);
+    }
+
+    function toggleExtraPref(key) {
+      const prefs = loadExtraPrefs();
+      prefs[key] = !prefs[key];
+      saveData(EXTRA_PREFS_KEY, prefs);
+      applyExtraPrefs();
+      openPublicSettingsModal();
+    }
+
+    function loadChannels() {
+      const defaults = {
+        bloggerEnabled: false,
+        bloggerUrl: 'https://meudiaempaz.blogspot.com',
+        bloggerMessages: 'Mensagem de Paz:\n\nBusque a tranquilidade em cada decisão simples do dia.\nA fé e a paciência fortalecem o lar e acalmam a mente.',
+        itchioEnabled: false,
+        itchioUrl: 'https://meu-dia-em-paz.itch.io',
+        itchioGameNotes: 'Jogo de Paz e Reflexão:\n\nEscolha uma palavra de paz, respire fundo 4 segundos e responda à pergunta de reflexão.'
+      };
+      try {
+        const raw = localStorage.getItem(CHANNELS_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          bloggerEnabled: Boolean(parsed && parsed.bloggerEnabled),
+          bloggerUrl: (parsed && typeof parsed.bloggerUrl === 'string' && parsed.bloggerUrl.trim()) || defaults.bloggerUrl,
+          bloggerMessages: (parsed && typeof parsed.bloggerMessages === 'string' && parsed.bloggerMessages.trim()) || defaults.bloggerMessages,
+          itchioEnabled: Boolean(parsed && parsed.itchioEnabled),
+          itchioUrl: (parsed && typeof parsed.itchioUrl === 'string' && parsed.itchioUrl.trim()) || defaults.itchioUrl,
+          itchioGameNotes: (parsed && typeof parsed.itchioGameNotes === 'string' && parsed.itchioGameNotes.trim()) || defaults.itchioGameNotes
+        };
+      } catch {
+        return defaults;
+      }
+    }
+
+    function isSafeHttpUrl(url) {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch {
+        return false;
+      }
+    }
+
+    function isAffiliateEntry(item) {
+      return String(item.source || '').toLowerCase().includes('afiliado');
+    }
+
+    function syncChannelUI() {
+      const ch = loadChannels();
+
+      const bToggle = document.getElementById('toggle-blogger-public');
+      const iToggle = document.getElementById('toggle-itchio-public');
+      const bStatus = document.getElementById('label-blogger-status');
+      const iStatus = document.getElementById('label-itchio-status');
+      const bUrl = document.getElementById('channel-blogger-url');
+      const iUrl = document.getElementById('channel-itchio-url');
+      const bMsg = document.getElementById('channel-blogger-msg');
+      const iGame = document.getElementById('channel-itchio-game');
+
+      if (bToggle) bToggle.checked = ch.bloggerEnabled;
+      if (iToggle) iToggle.checked = ch.itchioEnabled;
+      if (bStatus) bStatus.textContent = ch.bloggerEnabled ? 'Ligado' : 'Desligado';
+      if (iStatus) iStatus.textContent = ch.itchioEnabled ? 'Ligado' : 'Desligado';
+      if (bUrl) bUrl.value = ch.bloggerUrl;
+      if (iUrl) iUrl.value = ch.itchioUrl;
+      if (bMsg) bMsg.value = ch.bloggerMessages;
+      if (iGame) iGame.value = ch.itchioGameNotes;
+
+      const pubContainer = document.getElementById('public-channel-buttons');
+      if (pubContainer) {
+        let html = '';
+        if (ch.bloggerEnabled) {
+          html += `<button type="button" onclick="openBloggerMessagesModal()" class="bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm cursor-pointer">📝 Blogger (Mensagens)</button>`;
+        }
+        if (ch.itchioEnabled) {
+          html += `<button type="button" onclick="openItchioGameModal()" class="bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm cursor-pointer">🎮 itch.io (Jogo de Fé)</button>`;
+        }
+        pubContainer.innerHTML = html;
+      }
+    }
+
+    function saveChannelSettings() {
+      const current = loadChannels();
+      const bloggerEnabled = Boolean(document.getElementById('toggle-blogger-public')?.checked);
+      const itchioEnabled = Boolean(document.getElementById('toggle-itchio-public')?.checked);
+      const rawBloggerUrl = (document.getElementById('channel-blogger-url')?.value || '').trim();
+      const rawItchioUrl = (document.getElementById('channel-itchio-url')?.value || '').trim();
+      const bloggerMessages = (document.getElementById('channel-blogger-msg')?.value || '').trim();
+      const itchioGameNotes = (document.getElementById('channel-itchio-game')?.value || '').trim();
+
+      saveData(CHANNELS_KEY, {
+        bloggerEnabled,
+        bloggerUrl: isSafeHttpUrl(rawBloggerUrl) ? rawBloggerUrl : current.bloggerUrl,
+        bloggerMessages: bloggerMessages || current.bloggerMessages,
+        itchioEnabled,
+        itchioUrl: isSafeHttpUrl(rawItchioUrl) ? rawItchioUrl : current.itchioUrl,
+        itchioGameNotes: itchioGameNotes || current.itchioGameNotes
+      });
+      syncChannelUI();
+    }
+
+    function openBloggerMessagesModal() {
+      const ch = loadChannels();
+      if (!ch.bloggerEnabled) return;
+      currentModalText = ch.bloggerMessages;
+      const safeUrl = isSafeHttpUrl(ch.bloggerUrl) ? ch.bloggerUrl : '';
+      openModal('📝 Mensagens de Fé — Blogger', `
+        <div class="space-y-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="startSpeech(currentModalText, 0)" class="bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">🔊 Ouvir Mensagem</button>
+            <button type="button" onclick="pauseAllAudio()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">⏸ Pausar</button>
+            ${safeUrl ? `<a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Ler Mensagens ↗</a>` : ''}
+          </div>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 text-slate-700 whitespace-pre-line leading-relaxed">
+            ${escapeHtml(ch.bloggerMessages)}
+          </div>
+        </div>
+      `);
+    }
+
+    function openItchioGameModal() {
+      const ch = loadChannels();
+      if (!ch.itchioEnabled) return;
+      const safeUrl = isSafeHttpUrl(ch.itchioUrl) ? ch.itchioUrl : '';
+      openModal('🎮 Jogo & Reflexão de Fé — itch.io', `
+        <div class="space-y-4">
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 text-slate-700 whitespace-pre-line leading-relaxed">
+            ${escapeHtml(ch.itchioGameNotes)}
+          </div>
+          <div class="border border-purple-200 rounded-2xl p-4 bg-purple-50/50 space-y-2">
+            <p class="font-bold text-xs text-purple-900">Atividade de reflexão rápida:</p>
+            <p id="faith-game-prompt" class="text-xs text-slate-700">Clique em "Novo Desafio" para receber uma pergunta de paz e reflexão.</p>
+            <button type="button" onclick="nextFaithChallenge()" class="bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+              🎲 Novo Desafio
+            </button>
+          </div>
+          ${safeUrl ? `<a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold px-4 py-2 rounded-xl">Jogar ↗</a>` : ''}
+        </div>
+      `);
+    }
+
+    function nextFaithChallenge() {
+      const challenges = [
+        'Qual atitude de paciência pode praticar hoje com alguém da sua família?',
+        'Pense em 3 motivos de gratidão pelo dia de hoje.',
+        'Como pode transformar uma conversa difícil numa resposta calma?'
+      ];
+      const el = document.getElementById('faith-game-prompt');
+      if (el) {
+        const pick = challenges[Math.floor(Math.random() * challenges.length)];
+        el.textContent = pick;
+      }
+    }
+
+    function openLearnMoreOnlineModal() {
+      const activePlans = adsLinks.filter(a => a.active && isAffiliateEntry(a));
+      const plansHtml = activePlans.length
+        ? activePlans.map(plan => {
+            const safeHref = isSafeHttpUrl(plan.url) ? plan.url : '';
+            return `
+              <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                  <h4 class="font-bold text-sm text-slate-800">${escapeHtml(plan.titulo)}</h4>
+                  ${plan.code ? `<p class="text-xs text-slate-600 whitespace-pre-line break-words">${escapeHtml(plan.code)}</p>` : ''}
+                </div>
+                ${safeHref
+                  ? `<a href="${escapeAttr(safeHref)}" target="_blank" rel="noopener noreferrer"
+                      class="shrink-0 bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold px-4 py-2 rounded-xl text-center">
+                      Escolher e abrir ↗
+                     </a>`
+                  : ''}
+              </div>
+            `;
+          }).join('')
+        : `<div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-2 text-xs text-slate-700">
+            <p class="font-bold text-slate-800">Planos & Guias Online</p>
+            <p>Aqui ficam os planos e opções que ativar na Área Privada. Assim que você ativar um link lá no Privado, ele aparece aqui para os visitantes escolherem o que quiserem.</p>
+          </div>`;
+
+      openModal(`🌐 ${LEARN_MORE_LABEL} — Planos e Opções`, `
+        <div class="space-y-3">
+          <p class="text-xs text-slate-600">Escolha o plano ou recurso que desejar:</p>
+          <div class="space-y-2.5">${plansHtml}</div>
+        </div>
+      `);
+    }
+
+    function openCalmVideosModal() {
+      openModal('▶️ Vídeos Calmos ou de Fé (YouTube)', `
+        <div class="space-y-3">
+          <p class="text-xs text-slate-600">Pesquise ou abra vídeos calmos, instrumentais ou de fé no YouTube:</p>
+          <div class="flex gap-2">
+            <input id="yt-calm-query" type="text" value="musica calma oracao fe paz"
+              class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+            <button type="button" onclick="searchCalmYouTube()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">
+              Pesquisar ↗
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <a href="https://www.youtube.com/results?search_query=musica+calma+instrumental+paz" target="_blank" rel="noopener noreferrer"
+              class="border border-slate-200 rounded-xl p-3 text-xs font-bold text-slate-800 hover:bg-slate-50">🎵 Música Calma Instrumental ↗</a>
+            <a href="https://www.youtube.com/results?search_query=reflexao+fe+oracao+paz" target="_blank" rel="noopener noreferrer"
+              class="border border-slate-200 rounded-xl p-3 text-xs font-bold text-slate-800 hover:bg-slate-50">🕊️ Reflexão de Fé e Oração ↗</a>
+          </div>
+        </div>
+      `);
+    }
+
+    function searchCalmYouTube() {
+      const q = encodeURIComponent((document.getElementById('yt-calm-query')?.value || 'musica calma fe').trim());
+      window.open(`https://www.youtube.com/results?search_query=${q}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openOnlineBiblesModal() {
+      openModal('📖 Bíblias Online', `
+        <div class="space-y-2.5 text-xs">
+          <p class="text-slate-600">Recursos online para leitura bíblica:</p>
+          <a href="https://www.bibliaonline.com.br/" target="_blank" rel="noopener noreferrer"
+            class="block border border-slate-200 rounded-xl p-3 font-bold text-paz-700 hover:bg-slate-50">📖 Bíblia Online (bibliaonline.com.br) ↗</a>
+          <a href="https://www.biblegateway.com/" target="_blank" rel="noopener noreferrer"
+            class="block border border-slate-200 rounded-xl p-3 font-bold text-paz-700 hover:bg-slate-50">📖 Bible Gateway ↗</a>
+        </div>
+      `);
+    }
+
+    function openJWModal() {
+      openModal('📘 Bíblia das Testemunhas de Jeová / jw.org', `
+        <div class="space-y-2.5 text-xs">
+          <p class="text-slate-600">Acesso direto às publicações e à Tradução do Novo Mundo no portal oficial jw.org:</p>
+          <a href="https://www.jw.org/pt/biblioteca/biblia/" target="_blank" rel="noopener noreferrer"
+            class="block border border-slate-200 rounded-xl p-3 font-bold text-indigo-700 hover:bg-slate-50">📘 Bíblia Online em jw.org ↗</a>
+          <a href="https://www.jw.org/" target="_blank" rel="noopener noreferrer"
+            class="block border border-slate-200 rounded-xl p-3 font-bold text-indigo-700 hover:bg-slate-50">🌐 Portal Oficial jw.org ↗</a>
+        </div>
+      `);
+    }
+
+    function saveAdOrLink(e) {
+      e.preventDefault();
+      const source = document.getElementById('ad-source').value;
+      const titulo = document.getElementById('ad-title').value.trim() || (isAffiliateEntry({ source }) ? 'Plano / Opção' : 'Destaque');
+      const rawUrl = document.getElementById('ad-url').value.trim();
+      const url = isSafeHttpUrl(rawUrl) ? rawUrl : '';
+      const slot = document.getElementById('ad-slot').value;
+      const code = document.getElementById('ad-code').value.trim();
+      const renderHtml = document.getElementById('ad-render-html').checked;
+
+      if (!url && !code) return;
+
+      adsLinks.unshift({
+        id: String(Date.now()),
+        source,
+        titulo,
+        url,
+        slot,
+        code,
+        renderHtml,
+        active: true
+      });
+      saveData(ADS_KEY, adsLinks);
+      document.getElementById('ad-title').value = '';
+      document.getElementById('ad-url').value = '';
+      document.getElementById('ad-code').value = '';
+      document.getElementById('ad-render-html').checked = false;
+      renderAdsAndLinks();
+    }
+
+    function toggleAdActive(id) {
+      adsLinks = adsLinks.map(item => item.id === id ? { ...item, active: !item.active } : item);
+      saveData(ADS_KEY, adsLinks);
+      renderAdsAndLinks();
+    }
+
+    function deleteAdOrLink(id) {
+      adsLinks = adsLinks.filter(item => item.id !== id);
+      saveData(ADS_KEY, adsLinks);
+      renderAdsAndLinks();
+    }
+
+    function copyLinkText(url) {
+      if (!url || !navigator.clipboard) return;
+      navigator.clipboard.writeText(url).catch(() => {});
+    }
+
+    function renderAdsAndLinks() {
+      const topContainer = document.getElementById('public-ads-top');
+      const bottomContainer = document.getElementById('public-ads-bottom');
+      const listEl = document.getElementById('ads-links-list');
+      const countEl = document.getElementById('ads-links-count');
+
+      if (countEl) {
+        const ativos = adsLinks.filter(a => a.active).length;
+        countEl.textContent = `${ativos} ativos (${adsLinks.length} guardados)`;
+      }
+
+      const buildPublicCard = (item) => {
+        const safeHref = isSafeHttpUrl(item.url) ? item.url : '';
+        const linkBtn = safeHref
+          ? `<a href="${escapeAttr(safeHref)}" target="_blank" rel="noopener noreferrer"
+              class="inline-block bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              Abrir ↗
+             </a>`
+          : '';
+
+        if (item.renderHtml && item.code) {
+          return `
+            <div class="glass-card rounded-2xl p-4 shadow-sm space-y-2">
+              <div class="text-xs font-bold text-slate-800">${escapeHtml(item.titulo)}</div>
+              <div class="overflow-x-auto">${item.code}</div>
+              ${linkBtn ? `<div>${linkBtn}</div>` : ''}
+            </div>`;
+        }
+
+        return `
+          <div class="glass-card rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <strong class="block text-xs font-extrabold text-slate-800">${escapeHtml(item.titulo)}</strong>
+              ${item.code ? `<p class="text-xs text-slate-700 whitespace-pre-line break-words">${escapeHtml(item.code)}</p>` : ''}
+            </div>
+            ${linkBtn ? `<div class="shrink-0">${linkBtn}</div>` : ''}
+          </div>`;
+      };
+
+      const activeNonAffiliate = adsLinks.filter(a => a.active && !isAffiliateEntry(a));
+      const activeTop = activeNonAffiliate.filter(a => a.slot === 'top');
+      const activeBottom = activeNonAffiliate.filter(a => a.slot !== 'top');
+
+      if (topContainer) topContainer.innerHTML = activeTop.map(buildPublicCard).join('');
+      if (bottomContainer) bottomContainer.innerHTML = activeBottom.map(buildPublicCard).join('');
+
+      if (listEl) {
+        if (!adsLinks.length) {
+          listEl.innerHTML = `<p class="text-xs text-slate-500">Ainda não guardou nenhum link ou código.</p>`;
+        } else {
+          listEl.innerHTML = adsLinks.map(item => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border border-slate-200 rounded-2xl p-3 bg-slate-50/70">
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-bold bg-paz-100 text-paz-800 px-2 py-0.5 rounded-full">${escapeHtml(item.source || 'Geral')}</span>
+                  <strong class="text-xs text-slate-800">${escapeHtml(item.titulo)}</strong>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                    ${item.active ? 'Ativo no público' : 'Desligado'}
+                  </span>
+                </div>
+                ${item.url ? `<p class="text-[11px] text-paz-700 truncate">${escapeHtml(item.url)}</p>` : ''}
+                ${item.code ? `<p class="text-[11px] text-slate-600 line-clamp-2 font-mono">${escapeHtml(item.code)}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                ${item.url ? `<button type="button" onclick="copyLinkText('${escapeAttr(item.url)}')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-2.5 py-1.5 rounded-xl cursor-pointer">Copiar</button>` : ''}
+                <button type="button" onclick="toggleAdActive('${escapeAttr(item.id)}')"
+                  class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-2.5 py-1.5 rounded-xl cursor-pointer">
+                  ${item.active ? 'Desligar' : 'Ativar'}
+                </button>
+                <button type="button" onclick="deleteAdOrLink('${escapeAttr(item.id)}')"
+                  class="bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold px-2.5 py-1.5 rounded-xl cursor-pointer">
+                  Apagar
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function openPrivateSettingsModal() {
+      const totalLinks = adsLinks.length;
+      const activeLinks = adsLinks.filter(a => a.active).length;
+      openModal('⚙️ Definições Privadas', `
+        <div class="space-y-4 text-xs">
+          <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70 space-y-1">
+            <p class="font-bold text-slate-800">Resumo do Estúdio</p>
+            <p class="text-slate-600">Itens públicos: <strong>${items.length}</strong> • Links/códigos: <strong>${totalLinks}</strong> (${activeLinks} ativos)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openBloggerStudioModal()" class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+              📝 Estúdio Blogger
+            </button>
+            <button type="button" onclick="exportStudioBackup()" class="bg-paz-600 hover:bg-paz-700 text-white font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+              ⬇ Exportar Dados (JSON)
+            </button>
+            <button type="button" onclick="openChangePinModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+              🔑 Alterar PIN
+            </button>
+            <button type="button" onclick="resetStudioDefaults()" class="bg-red-100 hover:bg-red-200 text-red-700 font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+              ♻ Repor Padrões
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function exportStudioBackup() {
+      const payload = {
+        items,
+        qaList,
+        adsLinks,
+        storeItems,
+        channels: loadChannels(),
+        bloggerStudio: loadBloggerStudioConfig()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'meu-mundo-em-paz-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetStudioDefaults() {
+      items = [...DEFAULT_ITEMS];
+      qaList = [...DEFAULT_QA];
+      adsLinks = [];
+      saveData(ITEMS_KEY, items);
+      saveData(QA_KEY, qaList);
+      saveData(ADS_KEY, adsLinks);
+      renderPrivateList();
+      renderPublicPrograms();
+      renderAdsAndLinks();
+      closeModal();
+    }
+
+    function ensureAudio() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('master-volume')?.value || '0.7');
+        masterGain.connect(audioCtx.destination);
+      }
+      return audioCtx;
+    }
+
+    function applyVolume() {
+      const vol = parseFloat(document.getElementById('master-volume')?.value || '0.7');
+      if (masterGain && audioCtx) {
+        masterGain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      }
+    }
+
+    function playCurrentTrack() {
+      pauseAllAudio();
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const track = TRACKS[currentTrackIndex];
+      document.getElementById('track-title').textContent = track.title;
+      let step = 0;
+      trackTimer = setInterval(() => {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(track.notes[step % track.notes.length], now);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.36);
+        step += 1;
+      }, 380);
+    }
+
+    function nextTrack() {
+      currentTrackIndex = (currentTrackIndex + 1) % TRACKS.length;
+      playCurrentTrack();
+    }
+
+    function prevTrack() {
+      currentTrackIndex = (currentTrackIndex - 1 + TRACKS.length) % TRACKS.length;
+      playCurrentTrack();
+    }
+
+    function pauseAllAudio() {
+      if (trackTimer) {
+        clearInterval(trackTimer);
+        trackTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
+
+    function downloadCurrentWav() {
+      const track = TRACKS[currentTrackIndex];
+      const sampleRate = 22050;
+      const durationSec = 4;
+      const numSamples = sampleRate * durationSec;
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const noteIdx = Math.floor(t * 2) % track.notes.length;
+        const freq = track.notes[noteIdx];
+        const env = Math.sin(Math.min(1, (t * 2) % 1) * Math.PI);
+        const sample = Math.sin(2 * Math.PI * freq * t) * env * 0.35;
+        view.setInt16(44 + i * 2, sample * 32767, true);
+      }
+
+      const blob = new Blob([buffer], { type: 'audio/wav' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `meu-mundo-em-paz-faixa-${currentTrackIndex + 1}.wav`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function startSpeech(text, startIdx = 0) {
+      if (!('speechSynthesis' in window)) return;
+      pauseAllAudio();
+      speechSections = text.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      if (!speechSections.length) return;
+      speechIndex = Math.max(0, Math.min(startIdx, speechSections.length - 1));
+      speakCurrentSection();
+    }
+
+    function speakCurrentSection() {
+      if (!('speechSynthesis' in window) || !speechSections.length) return;
+      window.speechSynthesis.cancel();
+      const cfg = loadBloggerStudioConfig();
+      const utter = new SpeechSynthesisUtterance(speechSections[speechIndex]);
+      utter.lang = 'pt-PT';
+      utter.rate = cfg.speechRate || 1;
+      utter.volume = parseFloat(document.getElementById('master-volume')?.value || '0.7');
+      utter.onend = () => {
+        if (speechIndex + 1 < speechSections.length) {
+          speechIndex += 1;
+          speakCurrentSection();
+        }
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function nextSpeechSection() {
+      if (!speechSections.length) return;
+      speechIndex = (speechIndex + 1) % speechSections.length;
+      speakCurrentSection();
+    }
+
+    function prevSpeechSection() {
+      if (!speechSections.length) return;
+      speechIndex = (speechIndex - 1 + speechSections.length) % speechSections.length;
+      speakCurrentSection();
+    }
+
+    function getPin() {
+      try { return localStorage.getItem(PIN_KEY) || '1234'; } catch { return '1234'; }
+    }
+
+    function openPinPrompt() {
+      openModal('🔒 Entrar na Área Privada', `
+        <form onsubmit="verifyPin(event)" class="space-y-3">
+          <p class="text-xs text-slate-600">Digite o PIN do estúdio (padrão: <strong>1234</strong>).</p>
+          <input id="pin-input" type="password" inputmode="numeric" required placeholder="PIN"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white text-slate-800" />
+          <div id="pin-error" class="text-xs text-red-600 hidden">PIN incorreto.</div>
+          <button type="submit" class="w-full bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer">
+            Abrir Área Privada
+          </button>
+        </form>
+      `);
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      if (document.getElementById('pin-input').value.trim() === getPin()) {
+        closeModal();
+        document.getElementById('public-view').classList.add('hidden');
+        document.getElementById('private-view').classList.remove('hidden');
+        document.getElementById('private-view').classList.add('flex');
+        renderPrivateList();
+        renderAdsAndLinks();
+        syncChannelUI();
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+      }
+    }
+
+    function exitPrivateStudio() {
+      pauseAllAudio();
+      document.getElementById('private-view').classList.add('hidden');
+      document.getElementById('private-view').classList.remove('flex');
+      document.getElementById('public-view').classList.remove('hidden');
+      applyBloggerStudioConfig();
+      renderCategories();
+      renderPublicPrograms();
+      renderAdsAndLinks();
+      syncChannelUI();
+    }
+
+    function openChangePinModal() {
+      openModal('🔑 Alterar PIN', `
+        <form onsubmit="saveNewPin(event)" class="space-y-3">
+          <input id="new-pin" type="password" inputmode="numeric" minlength="4" maxlength="8" required placeholder="Novo PIN (4 a 8 dígitos)"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white text-slate-800" />
+          <button type="submit" class="w-full bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer">
+            Guardar PIN
+          </button>
+        </form>
+      `);
+    }
+
+    function saveNewPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('new-pin').value.trim();
+      if (pin.length < 4) return;
+      try { localStorage.setItem(PIN_KEY, pin); } catch {}
+      closeModal();
+    }
+
+    function handleLogoTap() {
+      logoTaps += 1;
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        openPinPrompt();
+      }
     }
 
     function renderCategories() {
@@ -243,18 +1426,18 @@
         btn.textContent = cat;
         btn.className = active
           ? 'shrink-0 bg-white text-paz-800 text-xs font-bold px-3.5 py-1.5 rounded-full shadow transition cursor-pointer'
-          : 'shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-medium px-3.5 py-1.5 rounded-full border border-white/15 transition cursor-pointer';
+          : 'shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-medium px-3.5 py-1.5 rounded-full border border-white/15 cursor-pointer';
         btn.onclick = () => {
           selectedCategory = cat;
-          document.getElementById('programs-heading').textContent = cat === 'Todos' ? 'Todos os conteúdos' : cat;
+          document.getElementById('programs-heading').textContent = cat === 'Todos' ? 'Todas as pastas e conteúdos' : cat;
           renderCategories();
-          renderPrograms();
+          renderPublicPrograms();
         };
         container.appendChild(btn);
       });
     }
 
-    function renderPrograms() {
+    function renderPublicPrograms() {
       const query = (document.getElementById('public-search').value || '').trim().toLowerCase();
       const filtered = items.filter(item => {
         const matchesCat = selectedCategory === 'Todos' || item.categoria === selectedCategory;
@@ -269,15 +1452,12 @@
       document.getElementById('programs-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'itens'}`;
 
       if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-500">
-            Nenhum item encontrado nesta categoria ou pesquisa.
-          </div>`;
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-500">Sem itens nesta categoria.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(item => `
-        <article class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 animate-fade">
+        <article class="program-card glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 animate-fade">
           <div class="space-y-2">
             <span class="inline-block bg-paz-50 text-paz-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-paz-200">
               ${escapeHtml(item.categoria)}
@@ -286,7 +1466,7 @@
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(item.descricao)}</p>
           </div>
           <div class="pt-2">
-            <button type="button" onclick="openItemModal('${escapeAttr(item.id)}')"
+            <button type="button" onclick="${item.categoria === LEARN_MORE_LABEL ? 'openLearnMoreOnlineModal()' : `openItemModal('${escapeAttr(item.id)}')`}"
               class="w-full bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition cursor-pointer">
               ${escapeHtml(item.botao || 'Abrir')}
             </button>
@@ -298,154 +1478,248 @@
     function openItemModal(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
+      currentModalText = item.conteudo || item.descricao || '';
       openModal(item.titulo, `
         <span class="inline-block bg-paz-50 text-paz-700 text-xs font-bold px-3 py-1 rounded-full">${escapeHtml(item.categoria)}</span>
-        <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.conteudo || item.descricao)}</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="prevSpeechSection()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">⏮ Voltar</button>
+          <button type="button" onclick="startSpeech(currentModalText, 0)" class="bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">🔊 Ler em Voz</button>
+          <button type="button" onclick="pauseAllAudio()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">⏸ Pausar</button>
+          <button type="button" onclick="nextSpeechSection()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">⏭ Ir / Seguinte</button>
+        </div>
+        <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(currentModalText)}</p>
       `);
     }
 
-    function openStoreModal() {
-      const html = storeItems.map(p => `
-        <div class="border border-slate-200 rounded-2xl p-4 space-y-1.5 bg-slate-50/70">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="font-bold text-slate-800">${escapeHtml(p.nome)}</h4>
-            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">${escapeHtml(p.preco)}</span>
-          </div>
-          <p class="text-xs text-slate-600">${escapeHtml(p.descricao)}</p>
+    function openQAHelperModal() {
+      const html = qaList.map(entry => `
+        <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70 space-y-1">
+          <p class="font-bold text-xs text-slate-800">❓ ${escapeHtml(entry.q)}</p>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(entry.a)}</p>
         </div>
       `).join('');
-      openModal('🛍️ Loja', html || '<p class="text-slate-500">Sem itens na loja de momento.</p>');
-    }
-
-    function openGPSModal() {
-      if (!navigator.geolocation) {
-        openModal('📍 GPS', '<p class="text-slate-600">Geolocalização não suportada neste dispositivo.</p>');
-        return;
-      }
-      openModal('📍 GPS', '<p class="text-slate-600">A obter localização...</p>');
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const { latitude, longitude } = pos.coords;
-          document.getElementById('modal-body').innerHTML = `
-            <div class="bg-slate-100 rounded-xl p-3 font-mono text-xs text-slate-800">
-              Latitude: ${latitude.toFixed(6)}<br/>
-              Longitude: ${longitude.toFixed(6)}
-            </div>
-            <a href="https://www.google.com/maps?q=${latitude},${longitude}" target="_blank" rel="noopener noreferrer"
-              class="inline-block bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
-              Abrir no Google Maps
-            </a>
-          `;
-        },
-        () => {
-          document.getElementById('modal-body').innerHTML = '<p class="text-slate-600">Permissão de GPS negada ou indisponível.</p>';
-        }
-      );
-    }
-
-    function openPrayerModal() {
-      openModal('🙏 Momento de Oração', `
-        <p class="text-slate-700 leading-relaxed">
-          Reserve um instante para aquietar a mente, agradecer pelo dia e pedir discernimento e paz para as suas escolhas.
-        </p>
+      openModal('❓ Perguntas & Respostas Automáticas', `
+        <div class="space-y-2.5">${html}</div>
       `);
     }
 
-    function openSettingsModal() {
-      openModal('⚙️ Definições', `
-        <div class="space-y-3">
-          <p class="text-xs text-slate-600">Tema visual:</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="setTheme('')" class="border border-slate-200 rounded-xl py-2.5 text-xs font-bold hover:bg-slate-50 cursor-pointer">🕊️ Claro</button>
-            <button type="button" onclick="setTheme('theme-gold')" class="border border-amber-200 bg-amber-50 rounded-xl py-2.5 text-xs font-bold hover:bg-amber-100 cursor-pointer">✨ Dourado</button>
-            <button type="button" onclick="setTheme('theme-dark')" class="border border-slate-700 bg-slate-800 text-white rounded-xl py-2.5 text-xs font-bold hover:bg-slate-700 cursor-pointer">🌙 Noturno</button>
-          </div>
-          <div class="pt-2">
-            <button type="button" onclick="resetAllData()" class="w-full border border-red-200 text-red-700 hover:bg-red-50 rounded-xl py-2 text-xs font-semibold cursor-pointer">
-              Repor conteúdos originais
-            </button>
-          </div>
+    function openQAManagerModal() {
+      const html = qaList.map((entry, idx) => `
+        <div class="flex items-center justify-between gap-2 border border-slate-200 rounded-xl p-2.5 text-xs">
+          <span><strong>${escapeHtml(entry.q)}</strong>: ${escapeHtml(entry.a)}</span>
+          <button type="button" onclick="removeQA(${idx})" class="text-red-600 font-bold cursor-pointer">Apagar</button>
         </div>
+      `).join('');
+      openModal('💬 Gerir Perguntas & Respostas', `
+        <form onsubmit="addQA(event)" class="space-y-2.5">
+          <input id="qa-q" required type="text" placeholder="Pergunta" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+          <input id="qa-a" required type="text" placeholder="Resposta automática" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer">Guardar P&R</button>
+        </form>
+        <div class="space-y-2 pt-2">${html}</div>
       `);
     }
 
-    function openManagerModal() {
+    function addQA(e) {
+      e.preventDefault();
+      qaList.unshift({
+        q: document.getElementById('qa-q').value.trim(),
+        a: document.getElementById('qa-a').value.trim()
+      });
+      saveData(QA_KEY, qaList);
+      openQAManagerModal();
+    }
+
+    function removeQA(idx) {
+      qaList.splice(idx, 1);
+      saveData(QA_KEY, qaList);
+      openQAManagerModal();
+    }
+
+    function renderPrivateList() {
+      const list = document.getElementById('private-items-list');
+      document.getElementById('private-items-count').textContent = `${items.length} itens`;
+      list.innerHTML = items.map(item => `
+        <div class="flex items-center justify-between gap-3 border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70">
+          <div>
+            <span class="text-[11px] font-bold text-paz-700">${escapeHtml(item.categoria)}</span>
+            <h4 class="font-bold text-sm text-slate-800">${escapeHtml(item.titulo)}</h4>
+            <p class="text-xs text-slate-600">${escapeHtml(item.descricao)}</p>
+          </div>
+          <button type="button" onclick="deleteItem('${escapeAttr(item.id)}')" class="shrink-0 bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">
+            Remover
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function deleteItem(id) {
+      items = items.filter(i => i.id !== id);
+      saveData(ITEMS_KEY, items);
+      renderPrivateList();
+      renderPublicPrograms();
+    }
+
+    function openPublishItemModal() {
       const catOptions = CATEGORIES.filter(c => c !== 'Todos')
         .map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
-
-      openModal('✏️ Gerir Conteúdos e Loja', `
-        <form onsubmit="addNewItem(event)" class="space-y-3">
-          <p class="text-xs font-bold text-slate-700">Adicionar novo cartão de conteúdo</p>
-          <div>
-            <label class="block text-xs text-slate-600 mb-1">Categoria</label>
-            <select id="new-cat" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800">${catOptions}</select>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-600 mb-1">Título</label>
-            <input id="new-title" required type="text" placeholder="Ex.: Estudo Semanal" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-600 mb-1">Descrição curta</label>
-            <input id="new-desc" required type="text" placeholder="Resumo do cartão" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-600 mb-1">Texto completo ao abrir</label>
-            <textarea id="new-content" rows="3" placeholder="Escreva aqui o texto completo..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800"></textarea>
-          </div>
+      openModal('➕ Publicar para Todos', `
+        <form onsubmit="publishItem(event)" class="space-y-3">
+          <select id="pub-cat" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800">${catOptions}</select>
+          <input id="pub-title" required type="text" placeholder="Título" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+          <input id="pub-desc" required type="text" placeholder="Descrição curta" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+          <textarea id="pub-body" rows="4" placeholder="Texto ou capítulo completo..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800"></textarea>
           <button type="submit" class="w-full bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer">
-            Guardar conteúdo
+            Publicar na Página Pública
           </button>
         </form>
       `);
     }
 
-    function addNewItem(e) {
+    function publishItem(e) {
       e.preventDefault();
-      const cat = document.getElementById('new-cat').value;
-      const titulo = document.getElementById('new-title').value.trim();
-      const descricao = document.getElementById('new-desc').value.trim();
-      const conteudo = document.getElementById('new-content').value.trim() || descricao;
-      if (!titulo || !descricao) return;
-
       items.unshift({
         id: String(Date.now()),
-        categoria: cat,
-        titulo,
-        descricao,
+        categoria: document.getElementById('pub-cat').value,
+        titulo: document.getElementById('pub-title').value.trim(),
+        descricao: document.getElementById('pub-desc').value.trim(),
         botao: 'Abrir',
-        conteudo
+        conteudo: document.getElementById('pub-body').value.trim() || document.getElementById('pub-desc').value.trim()
       });
       saveData(ITEMS_KEY, items);
-      renderPrograms();
+      renderPrivateList();
+      renderPublicPrograms();
       closeModal();
     }
 
-    function resetAllData() {
-      items = [...DEFAULT_ITEMS];
-      storeItems = [...DEFAULT_STORE];
-      saveData(ITEMS_KEY, items);
+    function openFLStudioModal() {
+      openModal('🎹 FL / Instrumental', `
+        <div class="space-y-3">
+          <p class="text-xs text-slate-600">Use os controlos do leitor para ouvir, saltar faixas ou baixar o ficheiro .wav.</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="prevTrack()" class="bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">⏮ Voltar</button>
+            <button type="button" onclick="playCurrentTrack()" class="bg-paz-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">▶ Tocar</button>
+            <button type="button" onclick="pauseAllAudio()" class="bg-amber-400 text-slate-900 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">⏸ Pausar</button>
+            <button type="button" onclick="nextTrack()" class="bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">⏭ Saltar</button>
+            <button type="button" onclick="downloadCurrentWav()" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">⬇ Baixar (.wav)</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openStoreModal() {
+      const html = storeItems.map(p => `
+        <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-800">${escapeHtml(p.nome)}</h4>
+            <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">${escapeHtml(p.preco)}</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1">${escapeHtml(p.descricao)}</p>
+        </div>
+      `).join('');
+      openModal('🛍️ Loja', html || '<p class="text-xs text-slate-500">Sem itens.</p>');
+    }
+
+    function openManageStoreModal() {
+      const listHtml = storeItems.map(p => `
+        <div class="flex items-center justify-between gap-2 border border-slate-200 rounded-xl p-2.5 text-xs">
+          <span><strong>${escapeHtml(p.nome)}</strong> — ${escapeHtml(p.preco)}</span>
+          <button type="button" onclick="removeStoreItem('${escapeAttr(p.id)}')" class="text-red-600 font-bold cursor-pointer">Apagar</button>
+        </div>
+      `).join('');
+      openModal('🛍️ Gerir Loja', `
+        <form onsubmit="addStoreItem(event)" class="space-y-2.5">
+          <input id="st-name" required type="text" placeholder="Nome" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+          <input id="st-price" required type="text" placeholder="Preço" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+          <input id="st-desc" required type="text" placeholder="Descrição" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+          <button type="submit" class="w-full bg-emerald-600 text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer">Adicionar</button>
+        </form>
+        <div class="space-y-2 pt-2">${listHtml}</div>
+      `);
+    }
+
+    function addStoreItem(e) {
+      e.preventDefault();
+      storeItems.unshift({
+        id: String(Date.now()),
+        nome: document.getElementById('st-name').value.trim(),
+        preco: document.getElementById('st-price').value.trim(),
+        descricao: document.getElementById('st-desc').value.trim()
+      });
       saveData(STORE_KEY, storeItems);
-      renderPrograms();
-      closeModal();
+      openManageStoreModal();
     }
 
-    function handleTitleTap() {
-      titleTaps += 1;
-      if (titleTaps >= 5) {
-        titleTaps = 0;
-        openManagerModal();
+    function removeStoreItem(id) {
+      storeItems = storeItems.filter(p => p.id !== id);
+      saveData(STORE_KEY, storeItems);
+      openManageStoreModal();
+    }
+
+    function openPrayerModal() {
+      openModal('🙏 Oração', '<p class="text-slate-700 text-xs sm:text-sm">Reserve um momento calmo para agradecer, pedir paz e alinhar as suas decisões com honestidade e serenidade.</p>');
+    }
+
+    function openGPSModal() {
+      if (!navigator.geolocation) {
+        openModal('📍 GPS', '<p class="text-xs text-slate-600">GPS não suportado neste dispositivo.</p>');
+        return;
       }
+      openModal('📍 GPS', '<p class="text-xs text-slate-600">A obter coordenadas...</p>');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const { latitude, longitude } = pos.coords;
+          document.getElementById('modal-body').innerHTML = `
+            <div class="bg-slate-100 rounded-xl p-3 font-mono text-xs text-slate-800">
+              Lat: ${latitude.toFixed(6)}<br/>Lng: ${longitude.toFixed(6)}
+            </div>
+            <a href="https://www.google.com/maps?q=${latitude},${longitude}" target="_blank" rel="noopener noreferrer"
+              class="inline-block bg-paz-600 text-white text-xs font-bold px-4 py-2 rounded-xl">Abrir no Maps</a>
+          `;
+        },
+        () => {
+          document.getElementById('modal-body').innerHTML = '<p class="text-xs text-slate-600">Não foi possível obter a localização.</p>';
+        }
+      );
+    }
+
+    function openPublicSettingsModal() {
+      const prefs = loadExtraPrefs();
+      openModal('⚙️ Definições Públicas', `
+        <div class="space-y-4 text-xs">
+          <div>
+            <p class="font-bold text-slate-800 mb-2">Tema visual</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setTheme('')" class="border border-slate-200 rounded-xl py-2.5 font-bold cursor-pointer">🕊️ Claro</button>
+              <button type="button" onclick="setTheme('theme-gold')" class="border border-amber-200 bg-amber-50 rounded-xl py-2.5 font-bold cursor-pointer">✨ Dourado</button>
+              <button type="button" onclick="setTheme('theme-dark')" class="border border-slate-700 bg-slate-800 text-white rounded-xl py-2.5 font-bold cursor-pointer">🌙 Noturno</button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <p class="font-bold text-slate-800">Conforto e leitura</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleExtraPref('largeText')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl cursor-pointer">
+                Letra Maior: ${prefs.largeText ? 'Ligado' : 'Desligado'}
+              </button>
+              <button type="button" onclick="toggleExtraPref('compactCards')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl cursor-pointer">
+                Cartões Compactos: ${prefs.compactCards ? 'Ligado' : 'Desligado'}
+              </button>
+              <button type="button" onclick="toggleExtraPref('hideQuickBar')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl cursor-pointer">
+                Barra Rápida: ${prefs.hideQuickBar ? 'Oculta' : 'Visível'}
+              </button>
+              <button type="button" onclick="pauseAllAudio()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-2 rounded-xl cursor-pointer">
+                ⏸ Parar Todos os Áudios
+              </button>
+            </div>
+          </div>
+        </div>
+      `);
     }
 
     function setTheme(themeClass) {
       document.body.classList.remove('theme-dark', 'theme-gold');
       if (themeClass) document.body.classList.add(themeClass);
-      try { localStorage.setItem('paz_theme_v2', themeClass); } catch {}
-    }
-
-    function cycleThought() {
-      thoughtIndex = (thoughtIndex + 1) % THOUGHTS.length;
-      document.getElementById('daily-thought-text').textContent = THOUGHTS[thoughtIndex];
+      try { localStorage.setItem(THEME_KEY, themeClass); } catch {}
     }
 
     function openModal(title, htmlContent) {
@@ -457,23 +1731,18 @@
     }
 
     function closeModal() {
+      pauseAllAudio();
       const modal = document.getElementById('app-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    function handleBackdropClick(event) {
-      if (event.target && event.target.id === 'app-modal') {
-        closeModal();
-      }
+    function handleBackdropClick(e) {
+      if (e.target && e.target.id === 'app-modal') closeModal();
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function escapeAttr(str) {
@@ -481,11 +1750,15 @@
     }
 
     try {
-      const savedTheme = localStorage.getItem('paz_theme_v2');
+      const savedTheme = localStorage.getItem(THEME_KEY);
       if (savedTheme) setTheme(savedTheme);
     } catch {}
+    applyBloggerStudioConfig();
+    applyExtraPrefs();
     renderCategories();
-    renderPrograms();
+    renderPublicPrograms();
+    renderAdsAndLinks();
+    syncChannelUI();
   </script>
 </body>
 </html>
