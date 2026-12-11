@@ -30,83 +30,462 @@
   </script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Inter', sans-serif; background-color: #f4f8fb; color: #1e293b; transition: background-color 0.25s, color 0.25s; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f8fb;
+      color: #1e293b;
+      transition: background-color 0.25s, color 0.25s;
+    }
     body.theme-dark { background-color: #0b1320; color: #e2e8f0; }
-    body.theme-dark .glass-card, body.theme-dark .bg-white { background-color: #131f33 !important; color: #f1f5f9 !important; border-color: #1e293b !important; }
-    body.theme-dark .text-slate-800, body.theme-dark .text-slate-700 { color: #f1f5f9 !important; }
-    body.theme-dark .text-slate-500, body.theme-dark .text-slate-600 { color: #94a3b8 !important; }
-    body.theme-dark .bg-slate-50, body.theme-dark .bg-slate-100 { background-color: #1a2942 !important; }
+    body.theme-dark .glass-card,
+    body.theme-dark .bg-white {
+      background-color: #131f33 !important;
+      color: #f1f5f9 !important;
+      border-color: #1e293b !important;
+    }
+    body.theme-dark .text-slate-800,
+    body.theme-dark .text-slate-700 { color: #f1f5f9 !important; }
+    body.theme-dark .text-slate-500,
+    body.theme-dark .text-slate-600 { color: #94a3b8 !important; }
+    body.theme-dark .bg-slate-50,
+    body.theme-dark .bg-slate-100 { background-color: #1a2942 !important; }
     body.theme-gold { background-color: #fdf8ee; color: #292014; }
-    body.theme-gold .glass-card { background-color: #fffdf9 !important; border-color: #f3e2c0 !important; }
+    body.theme-gold .glass-card {
+      background-color: #fffdf9 !important;
+      border-color: #f3e2c0 !important;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+    .animate-fade { animation: fadeIn 0.22s ease-out forwards; }
     .glass-card {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(226, 232, 240, 0.9);
     }
-    .step-cell.active { transform: scale(1.04); box-shadow: 0 0 10px rgba(245, 158, 11, 0.65); }
-    .step-cell.playing { outline: 2px solid #ffffff; outline-offset: -2px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-paz-200 selection:text-paz-800">
 
-  <!-- ==================== ÁREA PÚBLICA ==================== -->
-  <div id="public-app" class="flex-1 flex flex-col">
-    <!-- Cabeçalho Público -->
-    <header class="bg-gradient-to-r from-paz-800 via-paz-700 to-paz-600 text-white shadow-lg sticky top-0 z-30">
-      <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 select-none">
-          <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shadow-inner border border-white/20">
-            🕊️
+  <!-- Cabeçalho -->
+  <header class="bg-gradient-to-r from-paz-800 via-paz-700 to-paz-600 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 select-none">
+        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shadow-inner border border-white/20">
+          🕊️
+        </div>
+        <div>
+          <h1 id="title-trigger" onclick="handleTitleTap()" class="text-lg sm:text-xl font-extrabold tracking-tight cursor-pointer leading-tight">
+            Meu mundo em paz
+          </h1>
+          <p class="text-xs text-sky-100/90">Fé, família, sabedoria e ferramentas diárias</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+        <button type="button" onclick="openStoreModal()" class="bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold px-3 py-2 rounded-xl shadow transition flex items-center gap-1 cursor-pointer">
+          <span>🛍️</span><span>Loja</span>
+        </button>
+        <button type="button" onclick="openGPSModal()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/20 transition flex items-center gap-1 cursor-pointer">
+          <span>📍</span><span>GPS</span>
+        </button>
+        <button type="button" onclick="openPrayerModal()" class="bg-amber-400 hover:bg-amber-300 text-paz-800 text-xs font-bold px-3 py-2 rounded-xl shadow transition cursor-pointer">
+          🙏 Oração
+        </button>
+        <button type="button" onclick="openManagerModal()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/20 transition cursor-pointer">
+          ✏️ Gerir
+        </button>
+        <button type="button" onclick="openSettingsModal()" title="Definições" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-2.5 py-2 rounded-xl border border-white/20 transition cursor-pointer">
+          ⚙️
+        </button>
+      </div>
+    </div>
+
+    <!-- Pesquisa e Categorias -->
+    <div class="max-w-6xl mx-auto px-4 pb-3 space-y-2.5">
+      <div class="relative">
+        <input id="public-search" type="text" oninput="renderPrograms()" placeholder="Pesquisar em todas as categorias: Bíblia, orações, receitas, jogos, música..."
+          class="w-full bg-white/15 text-white placeholder-sky-100/80 text-xs sm:text-sm rounded-xl pl-9 pr-4 py-2.5 border border-white/20 focus:outline-none focus:bg-white focus:text-slate-800 focus:placeholder-slate-400 transition" />
+        <span class="absolute left-3 top-2.5 text-sm opacity-80">🔍</span>
+      </div>
+      <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-5 space-y-6">
+    <!-- Banner de Reflexão -->
+    <section class="bg-gradient-to-r from-paz-700 to-paz-500 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="inline-block bg-white/20 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Pensamento de Paz</span>
+        <p id="daily-thought-text" class="text-sm sm:text-base font-medium leading-relaxed text-white/95">
+          A verdadeira paz começa quando entregamos as preocupações do dia e escolhemos agir com calma e bondade.
+        </p>
+      </div>
+      <button type="button" onclick="cycleThought()" class="self-start sm:self-center shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/20 transition cursor-pointer">
+        ✨ Nova mensagem
+      </button>
+    </section>
+
+    <!-- Grelha de Conteúdos -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="programs-heading" class="text-base sm:text-lg font-bold text-slate-800">Todos os conteúdos</h2>
+        <span id="programs-count" class="text-xs font-medium text-slate-500"></span>
+      </div>
+      <div id="programs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200/80 py-4 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>🕊️ <strong>Meu mundo em paz</strong> — Espaço de fé, família e aprendizagem</span>
+      <span>Feito com serenidade e propósito</span>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="app-modal" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="glass-card w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-fade">
+      <div class="px-5 py-4 border-b border-slate-200/80 flex items-center justify-between gap-3">
+        <h3 id="modal-title" class="font-bold text-base sm:text-lg text-slate-800"></h3>
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    const THOUGHTS = [
+      'A verdadeira paz começa quando entregamos as preocupações do dia e escolhemos agir com calma e bondade.',
+      'Um passo de cada vez, com paciência e gratidão, constrói uma rotina mais leve e equilibrada.',
+      'Cuidar da mente, da família e da fé fortalece o coração para os dias difíceis.',
+      'A simplicidade e a honestidade mantêm a consciência tranquila.'
+    ];
+
+    const CATEGORIES = [
+      'Todos',
+      'Biblioteca',
+      'Bíblia',
+      'Estudar',
+      'Orações',
+      'Pregações',
+      'Família unida',
+      'Receitas',
+      'Jogos',
+      'Higiene',
+      'Riqueza natural',
+      'Música religiosa',
+      'Vídeos YouTube',
+      'Ferramentas',
+      'Afiliados'
+    ];
+
+    const DEFAULT_ITEMS = [
+      { id: '1', categoria: 'Biblioteca', titulo: 'Biblioteca de Leituras', descricao: 'Artigos, cadernos de estudo e materiais organizados para consulta rápida.', botao: 'Abrir', conteudo: 'Reúna aqui os seus livros, notas e resumos de estudo para consultar sempre que precisar.' },
+      { id: '2', categoria: 'Bíblia', titulo: 'Plano de Leitura Diária', descricao: 'Momento calmo de leitura e reflexão sobre princípios espirituais.', botao: 'Ler guia', conteudo: 'Escolha um capítulo curto, leia sem pressa e anote uma lição prática para aplicar hoje em casa ou no trabalho.' },
+      { id: '3', categoria: 'Estudar', titulo: 'Método de Estudo Calmo', descricao: 'Blocos curtos de foco com pausas para reter melhor o conteúdo.', botao: 'Ver método', conteudo: 'Estude durante 25 minutos com atenção plena, faça uma pausa de 5 minutos para descansar os olhos e revise os pontos principais.' },
+      { id: '4', categoria: 'Orações', titulo: 'Oração da Manhã e da Noite', descricao: 'Palavras simples de gratidão, proteção e paz interior.', botao: 'Abrir oração', conteudo: 'Apresente o seu dia com sinceridade, agradeça pelas bênçãos recebidas e peça sabedoria nas decisões.' },
+      { id: '5', categoria: 'Pregações', titulo: 'Notas de Mensagens e Sermões', descricao: 'Espaço para registar temas, passagens e aplicações práticas.', botao: 'Ver notas', conteudo: 'Anote o tema principal da mensagem, o ensino central e o que pode colocar em prática esta semana.' },
+      { id: '6', categoria: 'Família unida', titulo: 'Diálogo e Harmonia em Casa', descricao: 'Sugestões para cultivar escuta ativa, respeito e tempo de qualidade em família.', botao: 'Ver ideias', conteudo: 'Reserve um momento tranquilo sem distrações para conversar, ouvir cada membro da família e resolver pequenas tensões com paciência.' },
+      { id: '7', categoria: 'Receitas', titulo: 'Receitas Simples e Caseiras', descricao: 'Ideias práticas para refeições do dia a dia com ingredientes acessíveis.', botao: 'Ver receita', conteudo: 'Planeie refeições equilibradas com antecedência, aproveitando ingredientes frescos e evitando desperdícios.' },
+      { id: '8', categoria: 'Jogos', titulo: 'Jogos de Memória e Lógica', descricao: 'Passatempos leves para exercitar a mente em família ou sozinho.', botao: 'Jogar agora', conteudo: 'Experimente recordar 5 palavras ou factos do dia em ordem inversa durante 1 minuto para treinar a memória.' },
+      { id: '9', categoria: 'Higiene', titulo: 'Hábitos de Higiene e Cuidado', descricao: 'Rotinas essenciais de limpeza pessoal, do espaço e prevenção.', botao: 'Ver rotinas', conteudo: 'Mantenha hábitos constantes de higiene das mãos, organização do ambiente e cuidado diário com o corpo.' },
+      { id: '10', categoria: 'Riqueza natural', titulo: 'Cuidado com a Terra e Recursos', descricao: 'Boas práticas de cultivo, água e respeito pela natureza.', botao: 'Explorar', conteudo: 'Valorize e proteja os recursos naturais ao seu redor: economize água, cuide das plantas e mantenha o ambiente limpo.' },
+      { id: '11', categoria: 'Música religiosa', titulo: 'Repertório e Louvor Pessoal', descricao: 'Organização de cânticos, letras e ideias musicais com mensagem de paz.', botao: 'Ver repertório', conteudo: 'Registe aqui as suas canções, letras e reflexões musicais focadas em esperança, fé e tranquilidade.' },
+      { id: '12', categoria: 'Vídeos YouTube', titulo: 'Seleção de Vídeos Úteis', descricao: 'Lista organizada de vídeos educativos, musicais ou inspiradores.', botao: 'Ver lista', conteudo: 'Guarde links e resumos dos vídeos que realmente acrescentam conhecimento ou paz ao seu dia.' },
+      { id: '13', categoria: 'Ferramentas', titulo: 'Respiração da Calma (4-4-4)', descricao: 'Técnica rápida para acalmar o ritmo em momentos de ansiedade.', botao: 'Iniciar', conteudo: 'Inspire em 4 segundos, segure o ar em 4 segundos e expire devagar em 4 segundos. Repita 4 ciclos.' },
+      { id: '14', categoria: 'Afiliados', titulo: 'Parcerias e Recursos Recomendados', descricao: 'Espaço para organizar indicações e recursos úteis com transparência.', botao: 'Ver espaço', conteudo: 'Partilhe apenas recursos e ferramentas em que realmente confia e que sejam úteis para quem acompanha.' }
+    ];
+
+    const DEFAULT_STORE = [
+      { id: 'p1', nome: 'Caderno Digital de Fé e Estudo', preco: 'Gratuito / Personalizável', descricao: 'Modelo simples para anotar leituras, orações e metas pessoais.' },
+      { id: 'p2', nome: 'Single — Paz no Coração (Demo)', preco: 'Em preparação', descricao: 'Projeto musical independente com mensagem de esperança e tranquilidade.' }
+    ];
+
+    const ITEMS_KEY = 'paz_items_v2';
+    const STORE_KEY = 'paz_store_v2';
+
+    let selectedCategory = 'Todos';
+    let thoughtIndex = 0;
+    let titleTaps = 0;
+    let items = loadData(ITEMS_KEY, DEFAULT_ITEMS);
+    let storeItems = loadData(STORE_KEY, DEFAULT_STORE);
+
+    function loadData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return [...fallback];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...fallback];
+      } catch {
+        return [...fallback];
+      }
+    }
+
+    function saveData(key, data) {
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const active = selectedCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat;
+        btn.className = active
+          ? 'shrink-0 bg-white text-paz-800 text-xs font-bold px-3.5 py-1.5 rounded-full shadow transition cursor-pointer'
+          : 'shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-medium px-3.5 py-1.5 rounded-full border border-white/15 transition cursor-pointer';
+        btn.onclick = () => {
+          selectedCategory = cat;
+          document.getElementById('programs-heading').textContent = cat === 'Todos' ? 'Todos os conteúdos' : cat;
+          renderCategories();
+          renderPrograms();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderPrograms() {
+      const query = (document.getElementById('public-search').value || '').trim().toLowerCase();
+      const filtered = items.filter(item => {
+        const matchesCat = selectedCategory === 'Todos' || item.categoria === selectedCategory;
+        const matchesText = !query ||
+          (item.titulo || '').toLowerCase().includes(query) ||
+          (item.descricao || '').toLowerCase().includes(query) ||
+          (item.categoria || '').toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+
+      const grid = document.getElementById('programs-grid');
+      document.getElementById('programs-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'itens'}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-500">
+            Nenhum item encontrado nesta categoria ou pesquisa.
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 animate-fade">
+          <div class="space-y-2">
+            <span class="inline-block bg-paz-50 text-paz-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-paz-200">
+              ${escapeHtml(item.categoria)}
+            </span>
+            <h3 class="font-bold text-base text-slate-800">${escapeHtml(item.titulo)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(item.descricao)}</p>
+          </div>
+          <div class="pt-2">
+            <button type="button" onclick="openItemModal('${escapeAttr(item.id)}')"
+              class="w-full bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition cursor-pointer">
+              ${escapeHtml(item.botao || 'Abrir')}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openItemModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      openModal(item.titulo, `
+        <span class="inline-block bg-paz-50 text-paz-700 text-xs font-bold px-3 py-1 rounded-full">${escapeHtml(item.categoria)}</span>
+        <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.conteudo || item.descricao)}</p>
+      `);
+    }
+
+    function openStoreModal() {
+      const html = storeItems.map(p => `
+        <div class="border border-slate-200 rounded-2xl p-4 space-y-1.5 bg-slate-50/70">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-800">${escapeHtml(p.nome)}</h4>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">${escapeHtml(p.preco)}</span>
+          </div>
+          <p class="text-xs text-slate-600">${escapeHtml(p.descricao)}</p>
+        </div>
+      `).join('');
+      openModal('🛍️ Loja', html || '<p class="text-slate-500">Sem itens na loja de momento.</p>');
+    }
+
+    function openGPSModal() {
+      if (!navigator.geolocation) {
+        openModal('📍 GPS', '<p class="text-slate-600">Geolocalização não suportada neste dispositivo.</p>');
+        return;
+      }
+      openModal('📍 GPS', '<p class="text-slate-600">A obter localização...</p>');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const { latitude, longitude } = pos.coords;
+          document.getElementById('modal-body').innerHTML = `
+            <div class="bg-slate-100 rounded-xl p-3 font-mono text-xs text-slate-800">
+              Latitude: ${latitude.toFixed(6)}<br/>
+              Longitude: ${longitude.toFixed(6)}
+            </div>
+            <a href="https://www.google.com/maps?q=${latitude},${longitude}" target="_blank" rel="noopener noreferrer"
+              class="inline-block bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+              Abrir no Google Maps
+            </a>
+          `;
+        },
+        () => {
+          document.getElementById('modal-body').innerHTML = '<p class="text-slate-600">Permissão de GPS negada ou indisponível.</p>';
+        }
+      );
+    }
+
+    function openPrayerModal() {
+      openModal('🙏 Momento de Oração', `
+        <p class="text-slate-700 leading-relaxed">
+          Reserve um instante para aquietar a mente, agradecer pelo dia e pedir discernimento e paz para as suas escolhas.
+        </p>
+      `);
+    }
+
+    function openSettingsModal() {
+      openModal('⚙️ Definições', `
+        <div class="space-y-3">
+          <p class="text-xs text-slate-600">Tema visual:</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setTheme('')" class="border border-slate-200 rounded-xl py-2.5 text-xs font-bold hover:bg-slate-50 cursor-pointer">🕊️ Claro</button>
+            <button type="button" onclick="setTheme('theme-gold')" class="border border-amber-200 bg-amber-50 rounded-xl py-2.5 text-xs font-bold hover:bg-amber-100 cursor-pointer">✨ Dourado</button>
+            <button type="button" onclick="setTheme('theme-dark')" class="border border-slate-700 bg-slate-800 text-white rounded-xl py-2.5 text-xs font-bold hover:bg-slate-700 cursor-pointer">🌙 Noturno</button>
+          </div>
+          <div class="pt-2">
+            <button type="button" onclick="resetAllData()" class="w-full border border-red-200 text-red-700 hover:bg-red-50 rounded-xl py-2 text-xs font-semibold cursor-pointer">
+              Repor conteúdos originais
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openManagerModal() {
+      const catOptions = CATEGORIES.filter(c => c !== 'Todos')
+        .map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
+
+      openModal('✏️ Gerir Conteúdos e Loja', `
+        <form onsubmit="addNewItem(event)" class="space-y-3">
+          <p class="text-xs font-bold text-slate-700">Adicionar novo cartão de conteúdo</p>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">Categoria</label>
+            <select id="new-cat" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800">${catOptions}</select>
           </div>
           <div>
-            <h1 id="secret-title-trigger" class="text-lg sm:text-xl font-extrabold tracking-tight cursor-pointer leading-tight">
-              Meu mundo em paz
-            </h1>
-            <p class="text-xs text-sky-100/90">Fé, família, sabedoria e ferramentas diárias</p>
+            <label class="block text-xs text-slate-600 mb-1">Título</label>
+            <input id="new-title" required type="text" placeholder="Ex.: Estudo Semanal" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
           </div>
-        </div>
-
-        <div class="flex items-center gap-2 flex-wrap justify-end">
-          <button id="public-store-btn" onclick="openPublicStoreModal()" class="hidden bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold px-3 py-2 rounded-xl shadow transition flex items-center gap-1">
-            <span>🛍️</span><span>Loja</span>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">Descrição curta</label>
+            <input id="new-desc" required type="text" placeholder="Resumo do cartão" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">Texto completo ao abrir</label>
+            <textarea id="new-content" rows="3" placeholder="Escreva aqui o texto completo..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white text-slate-800"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-paz-600 hover:bg-paz-700 text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer">
+            Guardar conteúdo
           </button>
-          <button onclick="openPublicGPS()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/20 transition flex items-center gap-1">
-            <span>📍</span><span>GPS</span>
-          </button>
-          <button onclick="openDailyPrayerModal()" class="bg-amber-400 hover:bg-amber-300 text-paz-800 text-xs font-bold px-3 py-2 rounded-xl shadow transition">
-            🙏 Oração
-          </button>
-          <button onclick="openPublicSettingsModal()" title="Definições" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-2.5 py-2 rounded-xl border border-white/20 transition">
-            ⚙️
-          </button>
-        </div>
-      </div>
+        </form>
+      `);
+    }
 
-      <!-- Barra de Pesquisa e Categorias -->
-      <div class="max-w-6xl mx-auto px-4 pb-3 space-y-2.5">
-        <div class="relative">
-          <input id="public-search" type="text" oninput="renderPublicPrograms()" placeholder="Pesquisar Bíblia, músicas, orações, jogos, receitas, ferramentas..."
-            class="w-full bg-white/15 text-white placeholder-sky-100/80 text-xs sm:text-sm rounded-xl pl-9 pr-4 py-2.5 border border-white/20 focus:outline-none focus:bg-white focus:text-slate-800 focus:placeholder-slate-400 transition" />
-          <span class="absolute left-3 top-2.5 text-sm opacity-80">🔍</span>
-        </div>
-        <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-      </div>
-    </header>
+    function addNewItem(e) {
+      e.preventDefault();
+      const cat = document.getElementById('new-cat').value;
+      const titulo = document.getElementById('new-title').value.trim();
+      const descricao = document.getElementById('new-desc').value.trim();
+      const conteudo = document.getElementById('new-content').value.trim() || descricao;
+      if (!titulo || !descricao) return;
 
-    <!-- Espaço de Anúncio Topo (Invisível se vazio) -->
-    <div id="public-ad-top" class="max-w-6xl mx-auto w-full px-4 pt-3 empty:hidden"></div>
+      items.unshift({
+        id: String(Date.now()),
+        categoria: cat,
+        titulo,
+        descricao,
+        botao: 'Abrir',
+        conteudo
+      });
+      saveData(ITEMS_KEY, items);
+      renderPrograms();
+      closeModal();
+    }
 
-    <!-- Conteúdo Principal Público -->
-    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-5 space-y-6">
-      <!-- Banner de Boas-vindas & Versículo Rápido -->
-      <section class="bg-gradient-to-r from-paz-700 to-paz-500 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <span class="inline-block bg-white/20 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Palavra de Serenidade</span>
-          <p id
+    function resetAllData() {
+      items = [...DEFAULT_ITEMS];
+      storeItems = [...DEFAULT_STORE];
+      saveData(ITEMS_KEY, items);
+      saveData(STORE_KEY, storeItems);
+      renderPrograms();
+      closeModal();
+    }
+
+    function handleTitleTap() {
+      titleTaps += 1;
+      if (titleTaps >= 5) {
+        titleTaps = 0;
+        openManagerModal();
+      }
+    }
+
+    function setTheme(themeClass) {
+      document.body.classList.remove('theme-dark', 'theme-gold');
+      if (themeClass) document.body.classList.add(themeClass);
+      try { localStorage.setItem('paz_theme_v2', themeClass); } catch {}
+    }
+
+    function cycleThought() {
+      thoughtIndex = (thoughtIndex + 1) % THOUGHTS.length;
+      document.getElementById('daily-thought-text').textContent = THOUGHTS[thoughtIndex];
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      const modal = document.getElementById('app-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('app-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target && event.target.id === 'app-modal') {
+        closeModal();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    try {
+      const savedTheme = localStorage.getItem('paz_theme_v2');
+      if (savedTheme) setTheme(savedTheme);
+    } catch {}
+    renderCategories();
+    renderPrograms();
+  </script>
+</body>
+</html>
