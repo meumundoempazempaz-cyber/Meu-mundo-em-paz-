@@ -1,103 +1,250 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meu Mundo em Paz - Ilimitado</title>
-<style>
-body{font-family:Arial;text-align:center;background:#fff8e7;padding:15px;margin:0}
-h1{color:#ff6b00}
-.botao{display:block;background:#ff6b00;color:#fff;padding:14px;margin:8px auto;max-width:420px;border-radius:12px;text-decoration:none;font-weight:bold;border:none;width:100%;font-size:16px}
-.verde{background:#25D366}.azul{background:#1e88e5}.roxo{background:#7b1fa2}.preto{background:#333}
-.pasta{background:#fff;max-width:420px;margin:15px auto;padding:15px;border-radius:12px;box-shadow:0 2px 8px #ccc;text-align:left}
-.pasta h2{margin:5px 0;color:#ff6b00}
-input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;margin:5px 0;box-sizing:border-box}
-.chat{background:#fff;max-width:420px;margin:10px auto;padding:15px;border-radius:12px;text-align:left;min-height:100px}
-.msg{margin:8px 0;padding:8px;border-radius:8px}.msg-bot{background:#e8f5e9}.msg-voce{background:#fff3e0}
-audio,iframe{width:100%;border-radius:10px;border:0}
-iframe{height:220px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu mundo em paz</title>
+    <meta name="description" content="Estudo bíblico, educação, músicas religiosas, vídeos, receitas saudáveis, jogos relaxantes e família unida.">
+    <meta name="theme-color" content="#1b5e20">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <style>
+        :root {
+            --primaria: #1b5e20;
+            --secundaria: #2e7d32;
+            --fundo: #f4f7f5;
+            --cartao: #ffffff;
+            --texto: #1f2937;
+            --destaque: #0284c7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--fundo); color: var(--texto); padding-bottom: 40px; }
+
+        header {
+            background: linear-gradient(135deg, var(--primaria), var(--secundaria));
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .logo-topo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            margin-bottom: 10px;
+            background: white;
+        }
+        header h1 { font-size: 1.6rem; margin-bottom: 5px; }
+        header p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 12px; }
+        
+        .btn-blogger {
+            display: inline-block;
+            background: #ff6f00;
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .search-box {
+            max-width: 800px;
+            margin: 15px auto;
+            padding: 0 15px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-box input:focus { border-color: var(--primaria); }
+
+        .categorias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto 15px auto;
+            padding: 0 10px;
+        }
+        .cat-btn {
+            background: white;
+            border: 1px solid var(--primaria);
+            color: var(--primaria);
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .cat-btn.ativo, .cat-btn:hover {
+            background: var(--primaria);
+            color: white;
+        }
+
+        .ad-space {
+            max-width: 800px;
+            margin: 15px auto;
+            padding: 12px;
+            background: #e2e8f0;
+            border: 1px dashed #94a3b8;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #475569;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            background: var(--cartao);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .tag {
+            display: inline-block;
+            background: #dcfce7;
+            color: var(--primaria);
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+        .card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+        .card p { font-size: 0.9rem; color: #4b5563; margin-bottom: 14px; line-height: 1.4; }
+
+        .audio-controls {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .btn-ctrl {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: white;
+        }
+        .btn-play { background: #16a34a; }
+        .btn-pause { background: #d97706; }
+        .btn-repeat { background: #2563eb; }
+        .btn-repeat.loop-ativo { background: #1e3a8a; box-shadow: inset 0 0 5px #000; }
+
+        .btn-link {
+            display: block;
+            text-align: center;
+            background: var(--destaque);
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: 0;
+        }
+    </style>
 </head>
 <body>
-<h1>🌍 Meu Mundo em Paz</h1>
-<p>ILIMITADO - Tudo aparece aqui!</p>
 
-<a class="botao" href="https://meudiaempaz.blogspot.com" target="_blank">📖 BLOGGER - Artigos</a>
-<a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 ITCH.IO - Jogos</a>
-<a class="botao verde" href="https://meudiaempaz.blogspot.com/search/label/Receitas" target="_blank">🍲 RECEITAS</a>
-<a class="botao azul" href="https://www.youtube.com/results?search_query=Meu+Mundo+em+Paz" target="_blank">▶️ YOUTUBE</a>
+<header>
+    <img src="logo.png" alt="Logo Meu Mundo em Paz" class="logo-topo">
+    <h1>🕊️ Meu mundo em paz</h1>
+    <p>Estudo bíblico, educação, músicas, família, saúde e sabedoria</p>
+    <a href="COLE_AQUI_O_LINK_DO_SEU_BOGGER" target="_blank" class="btn-blogger">🌐 Visitar Meu Blogger</a>
+</header>
 
-<h2>💬 Fala comigo</h2>
-<div class="chat" id="chat"><div class="msg msg-bot">🤖 Olá! Escreve: orar, relaxar, motivar, livro, receita, bíblia, música, jogo</div></div>
-<input id="pergunta" placeholder="Escreve aqui...">
-<button class="botao" onclick="responder()">Enviar</button>
+<div class="search-box">
+    <input type="text" id="campoPesquisa" placeholder="🔍 Pesquisa rápida (ex: Bíblia, Gospel, JW, Receitas, Jogos, Canva)...">
+</div>
 
-<div class="pasta"><h2>📝 TEXTOS - Ilimitado</h2><p>Textos de paz, motivação e fé.</p><p><b>Hoje:</b> “Tudo posso naquele que me fortalece.” - Filipenses 4:13</p><a href="https://meudiaempaz.blogspot.com" target="_blank">➡️ Ler todos os textos</a></div>
+<div class="categorias" id="menuCategorias">
+    <button class="cat-btn ativo" onclick="filtrarCategoria('Todas', this)">Todas</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Bíblia', this)">📖 Bíblia</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Estudar em Casa', this)">📚 Estudar em Casa</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Orações e Pregações', this)">🙏 Orações e Pregações</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Biblioteca', this)">🏛️ Super Biblioteca</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Família Unida', this)">👨‍👩‍👧‍👦 Família Unida</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Receitas', this)">🥗 Receitas</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Jogos', this)">🎮 Jogos e Brincar</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Higiene e Riqueza Natural', this)">🌿 Higiene e Natureza</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Músicas Religiosas', this)">🎵 Músicas Religiosas</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Vídeos YouTube', this)">▶️ Vídeos YouTube</button>
+    <button class="cat-btn" onclick="filtrarCategoria('Ferramentas e Afiliados', this)">⭐ Ofertas e Ferramentas</button>
+</div>
 
-<div class="pasta"><h2>🎵 MÚSICAS - Ilimitado</h2>
-<audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio><br><br>
-<audio id="musica" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
-<button onclick="document.getElementById('musica').play()">▶️ Play</button>
-<button onclick="document.getElementById('musica').pause()">⏸️ Pause</button>
-<button onclick="document.getElementById('musica').currentTime=0;document.getElementById('musica').play()">🔁 Repetir</button>
-<p><a href="https://www.youtube.com/results?search_query=musica+gospel+paz" target="_blank">➡️ Ouvir mais no YouTube</a></p></div>
+<div class="ad-space" id="anuncio-topo">
+    Espaço reservado para Anúncios Automáticos (Google AdSense)
+</div>
 
-<div class="pasta"><h2>🎬 VÍDEOS - Ilimitado</h2><iframe src="https://www.youtube.com/embed/5qap5aO4i9A" allowfullscreen></iframe></div>
+<main class="container" id="listaConteudos"></main>
 
-<div class="pasta"><h2>🎮 JOGOS - Ilimitado</h2><p>Jogos de paz para divertir e aprender.</p><a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 Jogar no itch.io</a></div>
-
-<div class="pasta"><h2>🙏 ORAÇÕES - Ilimitado</h2><p><b>Manhã:</b> Senhor, obrigado por este dia. Dá-me paz, força e alegria. Amém.</p><p><b>Noite:</b> Senhor, obrigado por hoje. Guarda a minha família. Amém.</p><p>⏰ Lembrete: 06:00, 12:00, 18:00</p></div>
-
-<div class="pasta"><h2>📖 PREGAÇÕES - Ilimitado</h2><p>Deus nunca te abandona. Mesmo no deserto, Ele está contigo.</p><a href="https://meudiaempaz.blogspot.com/search/label/Prega%C3%A7%C3%A3o" target="_blank">➡️ Ver todas</a></div>
-
-<div class="pasta"><h2>📚 BIBLIOTECA - Ilimitado</h2><p>Escreve na Planilha e aparece aqui!</p><div id="lista">A carregar livros...</div></div>
-
-<div class="pasta"><h2>📖 BÍBLIAS - Ilimitado</h2>
-<select id="bibliaSel" onchange="mostrarBiblia()">
-<option value="genesis">Génesis - Capítulo 1</option>
-<option value="salmos">Salmos - Capítulo 23</option>
-<option value="joao">João - Capítulo 3</option>
-<option value="mateus">Mateus - Capítulo 5</option>
-</select>
-<div id="bibliaTexto" style="margin-top:10px"></div>
-<p><a href="https://www.bible.com/pt" target="_blank">➡️ Bíblia completa</a></p></div>
-
-<div class="pasta"><h2>📑 TÍTULOS, CAPÍTULOS, VERSÍCULOS, PÁGINAS - Ilimitado</h2>
-<p><b>Título:</b> Meu Mundo em Paz</p><p><b>Capítulo 1:</b> Começar o dia com Deus</p><p><b>Versículo:</b> Salmos 23:1 - “O Senhor é o meu pastor, nada me faltará.”</p><p><b>Página 1:</b> Oração da manhã | <b>Página 2:</b> Música | <b>Página 3:</b> Leitura</p></div>
-
-<div class="pasta"><h2>✨ NOVOS - Ilimitado - Tu adicionas!</h2><p>Aqui aparecem todas as coisas novas que tu adicionares no segredo! Sem limite!</p><div id="listaIlimitada"></div></div>
-
-<!-- SEGREDO -->
-<div id="painelDono" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:420px;margin:15px auto;text-align:left">
-<h3>🔒 SÓ DONO - ILIMITADO</h3>
-<p>Escreve aqui e aparece no site! Sem limite!</p>
-<input id="novoTitulo" placeholder="Título - ex: Minha Receita Nova">
-<textarea id="novoTexto" placeholder="Texto - escreve o que quiseres..."></textarea>
-<input id="novoLink" placeholder="Link - ex: https://... (opcional)">
-<button class="botao verde" onclick="adicionarIlimitado()">➕ ADICIONAR ILIMITADO</button>
-<button class="botao" onclick="apagarTudoIlimitado()">🗑️ Apagar tudo que adicionei</button>
-<div id="meusItens"></div>
-<hr>
-<p><b>Teus códigos:</b></p>
-<p>AdSense, Adsterra, PopAds, Monetag - já estão dentro, escondidos, a funcionar.</p>
-<p>Amostra: ENTRE NO MEU DIA EM PAZ</p>
-<p>FL Studio: pronto para música</p>
-<p>Gadgets: a funcionar</p>
+<div class="ad-space" id="anuncio-rodape">
+    Espaço reservado para Anúncios e Banners de Afiliados
 </div>
 
 <script>
-const CSV_URL="https://docs.google.com/spreadsheets/d/11POnYFSaBdWscJiz0FUh-NIyncy8M0Io48TrfW2cWAs/export?format=csv";
-fetch(CSV_URL).then(r=>r.text()).then(text=>{let linhas=text.split("\n").slice(1);let html="";linhas.forEach(l=>{if(!l.trim())return;let c=l.split(",");html+=`<div><b>${c[0]}</b><br>${c[1]||""}<br><a href="${(c[2]||"#").trim()}" target="_blank">➡️ Abrir</a><hr></div>`});document.getElementById("lista").innerHTML=html||"Ainda sem livros na planilha"}).catch(()=>{document.getElementById("lista").innerHTML="Escreve na Planilha para aparecer aqui!"});
-function mostrarBiblia(){let v=document.getElementById("bibliaSel").value;let t={genesis:"<b>Génesis 1:1</b> - No princípio, Deus criou os céus e a terra.",salmos:"<b>Salmos 23:1-3</b> - O Senhor é o meu pastor, nada me faltará.",joao:"<b>João 3:16</b> - Porque Deus amou o mundo de tal maneira que deu o seu Filho único.",mateus:"<b>Mateus 5:3</b> - Bem-aventurados os pobres em espírito."};document.getElementById("bibliaTexto").innerHTML=t[v]} mostrarBiblia();
-function responder(){let input=document.getElementById("pergunta");let texto=input.value.toLowerCase();if(!texto)return;let chat=document.getElementById("chat");chat.innerHTML+=`<div class="msg msg-voce">👤 ${input.value}</div>`;let r="Entendi! Fica em paz 🌍 Escreve: orar, relaxar, motivar, livro ou receita!";if(texto.includes("orar"))r="🙏 Hora de orar! Respira, fecha os olhos 1 minuto. Deus está contigo!";else if(texto.includes("relax"))r="😌 Respira fundo 3 vezes... Solta o corpo... Bebe água... Fica em paz!";else if(texto.includes("motiv"))r="💪 Tu consegues! Um passo de cada vez! Não desistas!";else if(texto.includes("livro"))r="📚 Os livros estão na Biblioteca!";else if(texto.includes("receit"))r="🍲 As receitas estão no botão verde RECEITAS!";else if(texto.includes("triste")||texto.includes("cansad"))r="❤️ Eu entendo. Descansa, ora, bebe água. Amanhã será melhor!";else if(texto.includes("olá")||texto.includes("oi"))r="Olá! Que bom te ver aqui! 🌍 Como estás?";else if(texto.includes("bíb")||texto.includes("vers"))r="📖 Salmos 23:1 - O Senhor é o meu pastor, nada me faltará!";else if(texto.includes("mús")||texto.includes("musica"))r="🎵 Vai na pasta Músicas e toca no play!";else if(texto.includes("jogo"))r="🎮 Vai na pasta Jogos ou no itch.io!";else if(texto.includes("video"))r="▶️ Vai na pasta Vídeos!";chat.innerHTML+=`<div class="msg msg-bot">🤖 ${r}</div>`;input.value=""}
-function carregarIlimitado(){let itens=JSON.parse(localStorage.getItem("ilimitado")||"[]");let html="";itens.forEach((it,i)=>{html+=`<div style="background:#fff8e7;padding:10px;border-radius:8px;margin:8px 0"><b>${it.titulo}</b><br>${it.texto}<br>${it.link?`<a href="${it.link}" target="_blank">➡️ Abrir</a>`:""}</div>`});document.getElementById("listaIlimitada").innerHTML=html||"<p>Ainda vazio - adiciona no segredo!</p>";let html2="";itens.forEach((it,i)=>{html2+=`<p>${it.titulo} <button onclick="apagarUm(${i})">Apagar</button></p>`});document.getElementById("meusItens").innerHTML=html2}
-function adicionarIlimitado(){let t=document.getElementById("novoTitulo").value;let x=document.getElementById("novoTexto").value;let l=document.getElementById("novoLink").value;if(!t&&!x){alert("Escreve título ou texto!");return}let itens=JSON.parse(localStorage.getItem("ilimitado")||"[]");itens.push({titulo:t||"Sem título",texto:x||"",link:l||""});localStorage.setItem("ilimitado",JSON.stringify(itens));document.getElementById("novoTitulo").value="";document.getElementById("novoTexto").value="";document.getElementById("novoLink").value="";carregarIlimitado();alert("Adicionado! Já aparece para todos!")}
-function apagarUm(i){let itens=JSON.parse(localStorage.getItem("ilimitado")||"[]");itens.splice(i,1);localStorage.setItem("ilimitado",JSON.stringify(itens));carregarIlimitado()}
-function apagarTudoIlimitado(){if(confirm("Apagar tudo?")){localStorage.removeItem("ilimitado");carregarIlimitado()}}
-carregarIlimitado();
-if(window.location.hash==="#dono"){document.getElementById("painelDono").style.display="block"}
-// ANUNCIOS ESCONDIDOS
-var POPADS_ID=0;var ADSENSE_ID="";var ADSTERRA_KEY="";var MONETAG_ZONE=0;
-</script>
-</body>
-</html>
+    const URL_PLANILHA_CSV = "COLE_AQUI_O_LINK_DA_SUA_PLANILHA_CSV";
+
+    const dadosExemplo = [
+        { Categoria: "Bíblia", Titulo: "Bíblia Online — Testemunhas de Jeová (Tradução do Novo Mundo)", Descricao: "Aceda a todas as versões da Bíblia, estudos e publicações gratuitas no portal oficial.", Tipo: "link", Link: "https://jw.org", BotaoTexto: "Ler Bíblia JW", Imagem: "" },
+        { Categoria: "Músicas Religiosas", Titulo: "Louvor e Adoração Gospel", Descricao: "Música religiosa relaxante para meditação e paz interior.", Tipo: "audio", Link: "https://soundhelix.com", BotaoTexto: "", Imagem: "" },
+        { Categoria: "Vídeos YouTube", Titulo: "Natureza Relaxante e Paz", Descricao: "Vídeo relaxante para estudar e acalmar a mente em família.", Tipo: "video", Link: "https://youtube.com", BotaoTexto: "", Imagem: "" },
+        { Categoria: "Ferramentas e Afiliados", Titulo: "Criar Designs no Canva / Assistente GPT", Descricao: "Ferramentas úteis para estudar em casa e criar projetos.", Tipo: "link", Link: "https://canva.com", BotaoTexto: "Abrir Ferramenta", Imagem: "" },
+        { Categoria: "Receitas", Titulo: "Receitas Saudáveis e Tradicionais", Descricao: "Alimentação natural, higiene alimentar e dicas para uma família saudável.", Tipo: "link", Link: "#", BotaoTexto: "Ver Receitas", Imagem: "" },
+        { Categoria: "Jogos", Titulo: "Jogos Educativos e Relaxantes", Descricao: "Atividades para brincar, exercitar a honestidade e aprender em família.", Tipo: "link", Link: "#", BotaoTexto: "Brincar Agora", Imagem: "" }
+    ];
+
+    let todosItens = [];
+    let categoriaAtual = "Todas";
+
+    function csvParaObjetos(textoCsv) {
+        const linhas = textoCsv.split(/\r?\n/).filter(l => l.trim() !== "");
+        const cabecalhos = linhas[0].split(",").map(h => h.trim().replace(/^"|"$/g, ''));
+        return linhas.slice(1).map(linha => {
+            const valores = linha.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || linha.split(",");
+            let obj = {};
+            cabecalhos.forEach((cab, i) => {
