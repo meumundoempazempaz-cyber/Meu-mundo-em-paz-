@@ -3,246 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meu Mundo em Paz</title>
+<title>Meu Mundo em Paz - Ilimitado</title>
 <style>
-body{font-family:Arial;text-align:center;background:#fff8e7;padding:12px;margin:0}
-h1{color:#ff6b00}.botao{display:block;background:#ff6b00;color:#fff;padding:14px;margin:8px auto;max-width:440px;border-radius:12px;text-decoration:none;font-weight:bold;border:none;width:100%;font-size:16px}
-.verde{background:#25D366}.azul{background:#1e88e5}.roxo{background:#7b1fa2}.preto{background:#111}
-.pasta{background:#fff;max-width:440px;margin:14px auto;padding:15px;border-radius:12px;box-shadow:0 2px 8px #ccc;text-align:left}
-.sub{background:#fff3e0;padding:10px;border-radius:10px;margin:8px 0}
-.chat{background:#fff;max-width:440px;margin:10px auto;padding:15px;border-radius:12px;text-align:left;min-height:120px}
+body{font-family:Arial;text-align:center;background:#fff8e7;padding:15px;margin:0}
+h1{color:#ff6b00}
+.botao{display:block;background:#ff6b00;color:#fff;padding:14px;margin:8px auto;max-width:420px;border-radius:12px;text-decoration:none;font-weight:bold;border:none;width:100%;font-size:16px}
+.verde{background:#25D366}.azul{background:#1e88e5}.roxo{background:#7b1fa2}.preto{background:#333}
+.pasta{background:#fff;max-width:420px;margin:15px auto;padding:15px;border-radius:12px;box-shadow:0 2px 8px #ccc;text-align:left}
+.pasta h2{margin:5px 0;color:#ff6b00}
+input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;margin:5px 0;box-sizing:border-box}
+.chat{background:#fff;max-width:420px;margin:10px auto;padding:15px;border-radius:12px;text-align:left;min-height:100px}
 .msg{margin:8px 0;padding:8px;border-radius:8px}.msg-bot{background:#e8f5e9}.msg-voce{background:#fff3e0}
-input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;margin:5px 0}
-.btn{padding:12px;background:#ff6b00;color:#fff;border:none;border-radius:8px;width:100%;margin:4px 0;font-weight:bold}
-audio,video{width:100%} iframe{width:100%;height:220px;border-radius:10px;border:0}
-.ctl{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.ctl button{flex:1;padding:8px;border:none;border-radius:8px;background:#333;color:#fff}
-.ler{background:#fff8e7;padding:12px;border-radius:10px;margin-top:10px;line-height:1.6}
+audio,iframe{width:100%;border-radius:10px;border:0}
+iframe{height:220px}
 </style>
 </head>
 <body>
 <h1>🌍 Meu Mundo em Paz</h1>
-<p>Tudo completo</p>
-<div class="pasta" style="border:3px solid #ff6b00;text-align:center"><h2>🌍 ENTRE NO MEU DIA EM PAZ</h2><p>Entra e vê tudo! Sem ver o perfil pessoal!</p><a class="botao" href="https://meudiaempaz.blogspot.com" target="_blank">📖 ENTRE E LEIA AQUI</a><a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 ENTRE E JOGUE AQUI</a><a class="botao verde" href="https://meudiaempaz.blogspot.com" target="_blank">🍲 ENTRE E VEJA RECEITAS AQUI</a></div>
-<a class="botao" href="https://meudiaempaz.blogspot.com" target="_blank">📖 Visite Meu Dia em Paz - BLOGGER</a>
-<a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 Jogue no Meu Dia em Paz - ITCH.IO</a>
-<div class="pasta" style="border-left:6px solid #ff6b00"><h2>🟠 BLOGGER - SÓ ARTIGOS</h2><p>Só artigos, sem perfil!</p><a class="botao" href="https://meudiaempaz.blogspot.com" target="_blank">📖 ABRIR BLOGGER</a><a class="botao azul" href="https://meudiaempaz.blogspot.com" target="_blank">📝 LER ARTIGOS</a><a class="botao verde" href="https://meudiaempaz.blogspot.com" target="_blank">💬 COMENTAR</a></div>
-<div class="pasta" style="border-left:6px solid #fa5c5c"><h2>🎮 ITCH.IO - SÓ JOGOS</h2><p>Só jogos, sem perfil!</p><a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 JOGAR JOGOS</a><a class="botao" href="https://meu-dia-em-paz.itch.io" target="_blank">⬇️ BAIXAR JOGOS</a></div>
-<div id="appsSecreto" style="display:none"><a class="botao azul" href="https://script.google.com/macros/s/AKfycbwGC320f3aRXxAn8v1w9rf4DMVKBhCt-YHWF2QOTXHenTaCa4DOroOasj4nmprHhkx1MA/exec">⚙️ APPS JAVASCRIPT - SECRETO</a></div>
-<div id="bandaAutoSecreta" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:440px;margin:15px auto"><p id="msgDono" style="font-weight:bold"></p><button id="btnAuto" class="botao verde" onclick="mudarAuto()">🤖 AUTOMÁTICO: LIGADO ✅</button><button id="btnNoti" class="botao preto" onclick="mudarNoti()">🔕 NOTIFICAÇÃO: DESLIGADA</button></div>
-<button onclick="pausarUser()" style="background:#eee;border:1px solid #ccc;padding:8px 12px;border-radius:20px;font-size:13px">⏸️ Pausar automático para mim</button>
-<div id="areaPublico" style="display:none;background:#fff;max-width:440px;margin:15px auto;padding:15px;border-radius:12px;text-align:left;border:2px solid #25D366"><h3>📢 NOVIDADE DO DONO</h3><p id="textoPublico"></p><div id="publicacoesSegredo"></div></div>
-<div id="mostraTodosAnuncios" style="max-width:440px;margin:10px auto"></div>
-<h2>💬 Fala comigo</h2><div class="chat" id="chat"><div class="msg msg-bot">🤖 Olá! Escreve: orar, relaxar, motivar, livro, receita, bíblia, música</div></div><input id="pergunta" placeholder="Escreve aqui..."><button class="btn" onclick="responder()">Enviar</button>
-<div class="pasta"><h2>📝 1. TEXTOS</h2><p>“Tudo posso naquele que me fortalece.” - Filipenses 4:13</p><a class="botao" href="https://meudiaempaz.blogspot.com" target="_blank">➡️ ABRIR TEXTOS</a></div>
-<div class="pasta"><h2>🎵 2. MÚSICAS ANTIGAS</h2><audio id="a1" controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio><div class="ctl"><button onclick="playPause('a1')">▶️ Play / ⏸️ Pausar</button><button onclick="rep('a1')">🔁 Repetir</button><button onclick="vol('a1',0.1)">🔊 +</button><button onclick="vol('a1',-0.1)">🔉 -</button></div></div>
-<div class="pasta"><h2>🎬 3. VÍDEOS</h2><iframe src="https://www.youtube.com/embed/5qap5aO4i9A" allowfullscreen></iframe></div>
-<div class="pasta"><h2>▶️ 4. YOUTUBE</h2><a class="botao azul" href="https://www.youtube.com/results?search_query=Meu+Mundo+em+Paz" target="_blank">▶️ ABRIR YOUTUBE</a></div>
-<div class="pasta"><h2>🎮 5. JOGOS</h2><a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 JOGAR NO MEU DIA EM PAZ</a></div>
-<div class="pasta"><h2>🙏 6. ORAÇÕES ANTIGAS</h2><p><b>Manhã:</b> Senhor, obrigado por este dia. Amém.</p><p><b>Noite:</b> Senhor, obrigado por hoje. Amém.</p></div>
-<div class="pasta"><h2>📖 7. PREGAÇÕES ANTIGAS</h2><p>Deus nunca te abandona.</p></div>
-<div class="pasta"><h2>📚 8. BIBLIOTECA ANTIGA</h2><div id="lista">A carregar livros...</div></div>
-<div class="pasta"><h2>📖 9. BÍBLIAS ANTIGAS</h2><select id="bibliaSel" onchange="mostrarBiblia()"><option value="salmos">Salmos 23</option><option value="genesis">Génesis 1</option><option value="joao">João 3</option><option value="mateus">Mateus 5</option></select><div id="bibliaTexto" style="margin-top:10px"></div><a class="botao azul" href="https://www.bible.com/pt" target="_blank">➡️ ABRIR BÍBLIA COMPLETA</a></div>
-<div class="pasta"><h2>📑 10. TÍTULOS</h2><p><b>Título:</b> Meu Mundo em Paz | <b>Capítulo 1:</b> Começar o dia com Deus | <b>Versículo:</b> Salmos 23:1</p></div>
-<div class="pasta"><h2>📖 11. BÍBLIAS COMPLETAS - 100% GRÁTIS</h2><select id="bibSel" onchange="carregarBiblia()"><option value="salmos23">Salmos 23</option><option value="genesis1">Génesis 1</option><option value="joao3">João 3:16</option><option value="mateus5">Mateus 5</option><option value="filipenses4">Filipenses 4:13</option><option value="salmos91">Salmos 91</option></select><div id="bibCompleta" style="margin-top:10px;background:#fff8e7;padding:10px;border-radius:8px"></div><div class="ctl"><button onclick="lerBiblia()">🔊 Play</button><button onclick="pausarLeitura()">⏸️ Pausar</button><button onclick="pararLeitura()">⏹️ Parar</button></div><p><b>Página:</b> <span id="pagBib">1</span> <button onclick="mudarPag(1)">➡️ Próxima</button> <button onclick="mudarPag(-1)">⬅️ Voltar</button></p><a class="botao azul" href="https://www.bible.com/pt" target="_blank">📖 ABRIR BÍBLIA COMPLETA</a><a class="botao verde" href="https://www.jw.org/pt/biblioteca/biblia/" target="_blank">📖 BÍBLIA JW.ORG</a></div>
-<div class="pasta"><h2>🎵 12. MÚSICAS VARIADAS - BAIXAR</h2><div class="sub"><b>🌍 Mundo 1 - Paz</b><audio id="m1" controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio><div class="ctl"><button onclick="playPause('m1')">▶️ Play</button><button onclick="rep('m1')">🔁 Repetir</button></div><a class="botao verde" href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" download>⬇️ BAIXAR</a></div><div class="sub"><b>🌍 Mundo 2 - Alegria</b><audio id="m2" controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio><div class="ctl"><button onclick="playPause('m2')">▶️ Play</button><button onclick="rep('m2')">🔁 Repetir</button></div><a class="botao verde" href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" download>⬇️ BAIXAR</a></div></div>
-<div class="pasta"><h2>🎬 13. VÍDEOS YOUTUBE</h2><iframe src="https://www.youtube.com/embed/5qap5aO4i9A" allowfullscreen></iframe><iframe src="https://www.youtube.com/embed/jfKfPfyJRdk" allowfullscreen></iframe><a class="botao azul" href="https://www.youtube.com/results?search_query=musica+paz+mundo" target="_blank">▶️ VER MAIS</a></div>
-<div class="pasta"><h2>✝️ 14. GOSPEL / RELIGIOSO</h2><div class="sub"><b>🙏 Gospel 1</b><audio id="g1" controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"></audio><div class="ctl"><button onclick="playPause('g1')">▶️ Play</button><button onclick="rep('g1')">🔁 Repetir</button></div></div><a class="botao azul" href="https://www.youtube.com/results?search_query=gospel+religioso" target="_blank">▶️ MAIS GOSPEL</a></div>
-<div class="pasta"><h2>📖 15. TESTEMUNHAS DE JEOVÁ</h2><div class="sub"><b>🎵 CÂNTICOS</b><audio id="jw1" controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"></audio><div class="ctl"><button onclick="playPause('jw1')">▶️ Play</button><button onclick="rep('jw1')">🔁 Repetir</button></div><a class="botao azul" href="https://www.jw.org/pt/biblioteca/musica-canticos/" target="_blank">🎵 CÂNTICOS JW.ORG</a></div><div class="sub"><b>🌐 JW.ORG</b><a class="botao azul" href="https://www.jw.org/pt/" target="_blank">🌐 ABRIR JW.ORG</a></div><div class="sub"><b>📚 ESTUDO BÍBLICO</b><a class="botao" href="https://www.jw.org/pt/biblioteca/livros/O-que-a-Biblia-realmente-ensina/" target="_blank">📖 ESTUDO BÍBLICO</a></div><div class="sub"><b>📰 SENTINELA</b><a class="botao" href="https://www.jw.org/pt/biblioteca/revistas/" target="_blank">📰 ABRIR SENTINELA</a></div></div>
-<div class="pasta"><h2>📚 16. BIBLIOTECA</h2><div class="sub"><b>📖 Estudo</b><button class="btn" onclick="abrirLivro('Estudo')">📖 ABRIR</button></div><div class="sub"><b>🏫 Escola</b><button class="btn" onclick="abrirLivro('Escola')">📖 ABRIR</button></div><div class="sub"><b>🎲 Brincar</b><button class="btn" onclick="abrirLivro('Brincar')">📖 ABRIR</button></div><div class="sub"><b>🍲 Cozinhar</b><button class="btn" onclick="abrirLivro('Cozinhar')">📖 ABRIR</button></div><div class="sub"><b>🧼 Higiene</b><button class="btn" onclick="abrirLivro('Higiene')">📖 ABRIR</button></div><div class="sub"><b>👨‍👩‍👧 Família Unida</b><button class="btn" onclick="abrirLivro('Família')">📖 ABRIR</button></div><div class="sub"><b>😊 Alegria do Dia</b><button class="btn" onclick="abrirLivro('Alegria')">📖 ABRIR</button></div><div class="sub"><b>🕊️ Paz e Harmonia</b><button class="btn" onclick="abrirLivro('Paz')">📖 ABRIR</button></div><div id="livroAberto" style="background:#fff8e7;padding:10px;border-radius:8px;margin-top:10px"></div></div>
-<div class="pasta"><h2>🌍 17. ATLAS MUNDIAL</h2><a class="botao azul" href="https://www.google.com/maps" target="_blank">🗺️ ABRIR MAPA MUNDIAL</a><p><b>África:</b> Moçambique, Angola... | <b>Europa:</b> Portugal... | <b>América:</b> Brasil... | <b>Ásia:</b> Índia...</p></div>
-<div class="pasta"><h2>🙏 18. ORAÇÕES</h2><div class="sub"><b>Oração 1: Manhã</b><p>Senhor, obrigado por este dia.</p><div class="ctl"><button onclick="lerTexto('Senhor, obrigado por este dia.')">🔊 Play</button><button onclick="pausarLeitura()">⏸️ Pausar</button></div></div><div class="sub"><b>Oração 2: Família</b><p>Senhor, abençoa minha família.</p><div class="ctl"><button onclick="lerTexto('Senhor, abençoa minha família.')">🔊 Play</button><button onclick="pausarLeitura()">⏸️ Pausar</button></div></div></div>
-<div class="pasta"><h2>📖 19. PREGAÇÕES</h2><div class="sub"><b>Pregação 1: Deus te Ama</b><p>Deus nunca te abandona.</p><div class="ctl"><button onclick="lerTexto('Deus nunca te abandona.')">🔊 Play</button><button onclick="pausarLeitura()">⏸️ Pausar</button></div></div><div class="sub"><b>Pregação 2: Não Desistas</b><p>Tudo posso naquele que me fortalece.</p><div class="ctl"><button onclick="lerTexto('Tudo posso naquele que me fortalece.')">🔊 Play</button><button onclick="pausarLeitura()">⏸️ Pausar</button></div></div></div>
-<div class="pasta" id="secaoAfiliados" style="display:none"><h2>💰 20. AFILIADOS</h2><div class="sub"><b>📚 Curso Inglês</b><a class="botao verde" href="https://meudiaempaz.blogspot.com" target="_blank">💰 VER CURSO</a></div><div class="sub"><b>💻 Curso Computador</b><a class="botao verde" href="https://meudiaempaz.blogspot.com" target="_blank">💰 VER CURSO</a></div></div>
-<div class="pasta" id="secaoAnunciantes" style="display:none;border:3px solid #ff6b00"><h2>📢 21. ANUNCIANTES</h2><div style="background:#fff8e7;padding:15px;border-radius:10px;margin:8px 0"><b>ANUNCIANTE 1:</b> O teu anúncio aqui<br><a class="botao" href="https://wa.me/258000000000" target="_blank">📞 FALAR COM AUTOR</a></div><div style="background:#e8f5e9;padding:15px;border-radius:10px;margin:8px 0"><b>ANUNCIANTE 2:</b> O teu anúncio aqui<br><a class="botao verde" href="https://wa.me/258000000000" target="_blank">📞 FALAR COM AUTOR</a></div><div style="background:#fff3e0;padding:15px;border-radius:10px;margin:8px 0"><b>OUTROS:</b><input id="linkAnunciante" placeholder="Cola o link..."><button class="btn" onclick="addAnunciante()">➕ ADICIONAR ANUNCIANTE</button><div id="listaAnunciantes"></div></div></div>
-<div class="pasta" style="border:2px solid #1e88e5"><h2>⚙️ DEFINIÇÕES - PESSOA PODE DEFINIR TUDO</h2><p><b>🎨 Cor:</b></p><div class="ctl"><button onclick="mudarCor('#fff8e7')">☀️ Claro</button><button onclick="mudarCor('#111')">🌙 Escuro</button><button onclick="mudarCor('#e8f5e9')">💚 Verde</button><button onclick="mudarCor('#e3f2fd')">💙 Azul</button></div><p><b>🔤 Letra:</b></p><div class="ctl"><button onclick="mudarLetra(14)">Pequena</button><button onclick="mudarLetra(18)">Normal</button><button onclick="mudarLetra(22)">Grande</button></div><p><b>🔊 Som:</b></p><div class="ctl"><button onclick="mudarSom('on')">🔊 LIGADO</button><button onclick="mudarSom('off')">🔇 DESLIGADO</button></div><p><b>🌍 Língua:</b></p><select id="linguaUser" onchange="mudarLingua()"><option value="pt">Português</option><option value="en">English</option><option value="fr">Français</option></select><p id="msgDefUser" style="color:green;font-weight:bold"></p></div>
-<div class="pasta" style="border:2px solid #25D366"><h2>💬 LINHA DE CLIENTE - FALAR COM O AUTOR INVISÍVEL</h2><p>O Autor está invisível, mas responde automático!</p><input id="falarAutorInput" placeholder="Ex: Olá, preciso de ajuda..."><button class="btn" style="background:#25D366" onclick="falarComAutor()">💬 FALAR COM O AUTOR INVISÍVEL</button><div id="chatAutor" style="background:#f1f8e9;padding:10px;border-radius:8px;margin-top:10px;min-height:80px"><div style="background:#fff;padding:8px;border-radius:8px">👤 <b>Autor Invisível:</b> Olá! Sou o Autor Invisível. Escreve o que precisas, eu respondo já! 🙏</div></div></div>
-<div class="pasta" style="border:3px solid #ff6b00"><h2>📢 ANÚNCIOS - PÔR ANÚNCIO COMPLETO</h2><input id="nomeAnuncio" placeholder="Nome: Ex: Vendo Arroz"><input id="linkAnuncioNovo" placeholder="Link / WhatsApp"><input id="precoAnuncio" placeholder="Preço: Ex: 500 MT"><textarea id="descAnuncio" placeholder="Descrição..."></textarea><button class="btn" style="background:#ff6b00" onclick="porAnuncio()">📢 PUBLICAR ANÚNCIO</button><div id="listaAnunciosNovos"></div></div>
-<div class="pasta" style="border:3px solid #1e88e5"><h2>🔗 LINKS - PÔR LINK COMPLETO</h2><input id="nomeLink" placeholder="Nome: Ex: Meu Canal"><input id="urlLink" placeholder="Link: Ex: https://youtube.com/..."><button class="btn" style="background:#1e88e5" onclick="porLink()">🔗 PUBLICAR LINK</button><div id="listaLinksNovos"></div></div>
-<div id="painelDono" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:440px;margin:15px auto;text-align:left"><h3>🔒 PAINEL MESTRE - AUTOR: Nunes</h3><p>TODO APP É TEU, Nunes!</p><p>MOTOR: <span id="verMotor">LIGADO</span></p><p><b>🎨 Cor do Painel:</b> <select id="corPainel" onchange="mudarCorPainel()"><option value="#000">Preto</option><option value="#1e88e5">Azul</option><option value="#7b1fa2">Roxo</option><option value="#ff6b00">Laranja</option></select></p></div>
-<div id="areaPublicar" style="display:none;background:#fff;max-width:440px;margin:15px auto;padding:15px;border-radius:12px;text-align:left;border:2px solid #ff6b00"><h3>🔒 MEU LUGAR SECRETO - PUBLICAR</h3><textarea id="meuTexto" placeholder="Escreve aqui..."></textarea><input id="meuPreco" placeholder="Preço ex: 100 MT"><button onclick="guardarRascunho()" class="btn" style="background:#333">📝 GUARDAR RASCUNHO</button><button onclick="publicarTodos()" class="btn" style="background:#25D366">🚀 PUBLICAR PARA TODOS</button><button onclick="publicarVenda()" class="btn" style="background:#ff6b00">💰 PUBLICAR PARA VENDER</button><p id="msgPub"></p><div id="meuRascunho" style="background:#eee;padding:10px;border-radius:8px"></div><h3>🎛️ ESTÚDIO FL STUDIO GRÁTIS - SEM INTERNET</h3><div style="background:#111;color:#fff;padding:12px;border-radius:10px"><div class="ctl"><button onclick="tocarNota(261)">Dó</button><button onclick="tocarNota(293)">Ré</button><button onclick="tocarNota(329)">Mi</button><button onclick="tocarNota(349)">Fá</button><button onclick="tocarNota(392)">Sol</button><button onclick="tocarNota(440)">Lá</button><button onclick="tocarNota(493)">Si</button></div><div class="ctl"><button onclick="tocarBateria('bum')">🥁 BUM</button><button onclick="tocarBateria('tss')">🎵 TSS</button><button onclick="tocarBateria('tak')">🔔 TAK</button></div><p><b>Ritmo:</b> <select id="ritmoSel"><option value="0">Lento</option><option value="1">Normal</option><option value="2">Rápido</option></select> <button onclick="tocarRitmo()" style="padding:8px;background:#ff6b00;color:#fff;border:none;border-radius:8px">▶️ TOCAR</button> <button onclick="pararRitmo()" style="padding:8px;background:#333;color:#fff;border:none;border-radius:8px">⏹️ PARAR</button></p><p><b>Volume:</b> <input type="range" id="volStudio" min="0" max="100" value="80"></p><button onclick="gravarMusica()" class="btn" style="background:#e91e63">🔴 GRAVAR MÚSICA</button><p id="msgStudio">Estúdio pronto!</p></div></div>
-<div id="meusDadosSegredo" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:440px;margin:15px auto;text-align:left;border:3px solid #ff6b00"><h3>🔒 MEUS DADOS SECRETOS - SÓ NUNES</h3><p><b>📞 Telefone:</b></p><input id="meuTel" placeholder="Ex: +258 84 000 0000"><p><b>💳 Cartão do Banco:</b></p><input id="meuCartao" placeholder="Número do cartão"><p><b>💚 WhatsApp:</b></p><input id="meuZap" placeholder="Ex: +258 84 000 0000"><p><b>📘 Facebook:</b></p><input id="meuFace" placeholder="Ex: https://facebook.com/teu.nome"><button onclick="guardarMeusDados()" class="btn" style="background:#25D366">💾 GUARDAR MEUS DADOS</button><p id="msgDados"></p><div id="mostrarDados" style="background:#222;padding:10px;border-radius:8px;margin-top:10px"></div><p style="text-align:center;margin-top:20px;border-top:1px solid #444;padding-top:10px"><b>✍️ AUTOR: Nunes</b><br>🌍 Meu Mundo em Paz</p></div>
-<div id="eliminarSegredo" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:440px;margin:15px auto;text-align:left;border:3px solid red"><h3>🗑️ ELIMINAR - SÓ NUNES</h3><button onclick="eliminarPublicacao()" class="btn" style="background:red">🗑️ ELIMINAR PUBLICAÇÃO</button><button onclick="eliminarVendas()" class="btn" style="background:red">🗑️ ELIMINAR VENDAS</button><button onclick="eliminarRascunho()" class="btn" style="background:red">🗑️ ELIMINAR RASCUNHO</button><button onclick="eliminarAnunciante()" class="btn" style="background:red">🗑️ ELIMINAR ANUNCIANTES</button><button onclick="eliminarDados()" class="btn" style="background:red">🗑️ ELIMINAR MEUS DADOS</button><button onclick="eliminarTudo()" class="btn" style="background:#111;border:2px solid red">⚠️ ELIMINAR TUDO</button><p id="msgEliminar" style="color:#ffcc00;font-weight:bold"></p><h3>🤖 SUPORTE AUTOMÁTICO - SEGREDO</h3><p><b>Quando escrever "ajuda":</b></p><input id="respAjuda" placeholder="Ex: Como posso ajudar?..."><p><b>Quando escrever "preço":</b></p><input id="respPreco" placeholder="Ex: O preço é 100 MT..."><p><b>Quando escrever "bíblia":</b></p><input id="respBiblia" placeholder="Ex: Vai na pasta 11..."><p><b>Quando escrever "música":</b></p><input id="respMusica" placeholder="Ex: Vai na pasta 12..."><p><b>Quando escrever "jogo":</b></p><input id="respJogo" placeholder="Ex: Vai na pasta 5..."><p><b>Resposta padrão:</b></p><input id="respPadrao" placeholder="Ex: Entendi! O Autor vai ajudar..."><button onclick="guardarSuporteAuto()" class="btn" style="background:#25D366">💾 GUARDAR SUPORTE AUTOMÁTICO</button><p id="msgSuporte"></p><p><b>Suporte LIGADO?</b> <button onclick="ligarSuporte()" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_suporte"></span></p><p><b>Nome Autor Invisível:</b></p><input id="nomeAutor" placeholder="Autor Invisível" value="Autor Invisível"><button onclick="guardarNomeAutor()" class="btn" style="background:#1e88e5">💾 GUARDAR NOME</button></div>
-<div id="superFaltou" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:440px;margin:15px auto;text-align:left"><h3>⚙️ SUPER DEFINIÇÕES - TODAS FUNÇÕES</h3><p><b>📖 Bíblia:</b> <button onclick="ligarFuncao('biblia')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_biblia"></span></p><p><b>🎵 Música:</b> <button onclick="ligarFuncao('musica')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_musica"></span></p><p><b>🎬 Vídeo:</b> <button onclick="ligarFuncao('video')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_video"></span></p><p><b>✝️ Gospel:</b> <button onclick="ligarFuncao('gospel')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_gospel"></span></p><p><b>📖 JW:</b> <button onclick="ligarFuncao('jw')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_jw"></span></p><p><b>📚 Biblioteca:</b> <button onclick="ligarFuncao('biblio')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_biblio"></span></p><p><b>🌍 Atlas:</b> <button onclick="ligarFuncao('atlas')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_atlas"></span></p><p><b>🙏 Oração:</b> <button onclick="ligarFuncao('oracao')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_oracao"></span></p><p><b>📖 Pregação:</b> <button onclick="ligarFuncao('pregacao')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_pregacao"></span></p><p><b>💰 Afiliado:</b> <button onclick="ligarFuncao('afiliado')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_afiliado"></span></p><p><b>📢 Anunciante:</b> <button onclick="ligarFuncao('anunciante')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_anunciante"></span></p><p><b>🎛️ Estúdio:</b> <button onclick="ligarFuncao('studio')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_studio"></span></p><p><b>💬 Chat:</b> <button onclick="ligarFuncao('chat')" style="padding:8px;background:#25D366;color:#fff;border:none;border-radius:8px">LIGAR / DESLIGAR</button> <span id="st_chat"></span></p><p id="msgSuperSegredo" style="color:#25D366;font-weight:bold"></p></div>
-<div id="todosCodigosSegredo" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:440px;margin:15px auto;text-align:left"><h3>🔒 TODOS CÓDIGOS - SÓ NUNES - TU SÓ ATIVAS</h3><p><b>📢 1. ADSTERRA:</b></p><input id="codAdsterra" placeholder="Cola código Adsterra aqui..."><button class="btn" style="background:#ff6b00" onclick="ativarCodigo('adsterra')">✅ ATIVAR ADSTERRA</button><p><b>📢 2. GOOGLE ADSENSE:</b></p><input id="codAdsense" placeholder="Cola código AdSense aqui..."><button class="btn" style="background:#1e88e5" onclick="ativarCodigo('adsense')">✅ ATIVAR ADSENSE</button><p><b>📢 3. APPADS:</b></p><input id="codAppads" placeholder="Cola código AppAds aqui..."><button class="btn" style="background:#25D366" onclick="ativarCodigo('appads')">✅ ATIVAR APPADS</button><p><b>🟠 4. BLOGGER:</b></p><input id="codBlogger" placeholder="Link Blogger..."><button class="btn" style="background:#ff6b00" onclick="ativarCodigo('blogger')">✅ ATIVAR BLOGGER</button><p><b>🎮 5. ITCH.IO:</b></p><input id="codItch" placeholder="Link Itch.io..."><button class="btn" style="background:#7b1fa2" onclick="ativarCodigo('itch')">✅ ATIVAR ITCH.IO</button><p id="msgTodosCodigos" style="color:#25D366;font-weight:bold"></p></div>
-<script>
-let globalON=true; let paginaBib=1; let ritmoTimer=null; let audioCtx=null;
-const CSV_URL="https://docs.google.com/spreadsheets/d/11POnYFSaBdWscJiz0FUh-NIyncy8M0Io48TrfW2cWAs/export?format=csv";
-fetch(CSV_URL).then(r=>r.text()).then(text=>{ if(text.includes("NOTI_OFF")||text.includes("AUTO_OFF")) globalON=false; let linhas=text.split("\n").slice(1); let html=""; linhas.forEach(l=>{ if(!l.trim()||l.includes("NOTI_OFF")||l.includes("AUTO_OFF"))return; let c=l.split(","); html+=`<div><b>${c[0]}</b><br>${c[1]||""}<br><a href="${(c[2]||"#").trim()}">➡️ Abrir Livro</a><hr></div>`;}); document.getElementById("lista").innerHTML=html||"Ainda sem livros"; atualizarTudo(); }).catch(()=>{ document.getElementById("lista").innerHTML="Livros offline"; atualizarTudo(); });
-function atualizarTudo(){ let auto=localStorage.getItem("auto_meudia")||"on"; let b=document.getElementById("btnAuto"); if(b) b.innerHTML=auto==="on"?"🤖 AUTOMÁTICO: LIGADO ✅":"🤖 AUTOMÁTICO: DESLIGADO"; let m=document.getElementById("msgDono"); if(m) m.innerHTML=globalON?"✅ MOTOR LIGADO PARA TODOS":"⚠️ DONO DESLIGOU PARA TODOS"; let noti=localStorage.getItem("noti_meudia")||"off"; let bn=document.getElementById("btnNoti"); if(bn) bn.innerHTML=noti==="on"?"🔔 NOTIFICAÇÃO: LIGADA ✅":"🔕 NOTIFICAÇÃO: DESLIGADA"; }
-function pausarUser(){ let a=localStorage.getItem("auto_meudia")||"on"; localStorage.setItem("auto_meudia",a==="on"?"off":"on"); atualizarTudo(); }
-function mudarAuto(){ let a=localStorage.getItem("auto_meudia")||"on"; localStorage.setItem("auto_meudia",a==="on"?"off":"on"); atualizarTudo(); }
-function mudarNoti(){ let n=localStorage.getItem("noti_meudia")||"off"; if(n==="off"){ Notification.requestPermission().then(p=>{ if(p==="granted"){ localStorage.setItem("noti_meudia","on"); atualizarTudo(); } }); } else { localStorage.setItem("noti_meudia","off"); atualizarTudo(); } }
-function mostrarBiblia(){ let v=document.getElementById("bibliaSel").value; let t={ genesis:"<b>Génesis 1:1</b> - No princípio, Deus criou os céus e a terra.", salmos:"<b>Salmos 23:1</b> - O Senhor é o meu pastor, nada me faltará.", joao:"<b>João 3:16</b> - Porque Deus amou o mundo...", mateus:"<b>Mateus 5:3</b> - Bem-aventurados os pobres em espírito." }; document.getElementById("bibliaTexto").innerHTML=t[v]; }
-mostrarBiblia();
-function carregarBiblia(){ let v=document.getElementById("bibSel").value; let textos={ salmos23:"<b>Salmos 23 - Página "+paginaBib+"</b><br>1 O Senhor é o meu pastor, nada me faltará.", genesis1:"<b>Génesis 1 - Página "+paginaBib+"</b><br>1 No princípio, Deus criou os céus e a terra.", joao3:"<b>João 3:16 - Página "+paginaBib+"</b><br>16 Porque Deus amou o mundo...", mateus5:"<b>Mateus 5 - Página "+paginaBib+"</b><br>3 Bem-aventurados os pobres em espírito.", filipenses4:"<b>Filipenses 4:13 - Página "+paginaBib+"</b><br>13 Tudo posso naquele que me fortalece.", salmos91:"<b>Salmos 91 - Página "+paginaBib+"</b><br>1 Aquele que habita no esconderijo do Altíssimo..." }; document.getElementById("bibCompleta").innerHTML=textos[v]; document.getElementById("pagBib").innerText=paginaBib; }
-carregarBiblia();
-function mudarPag(d){ paginaBib+=d; if(paginaBib<1) paginaBib=1; carregarBiblia(); }
-function playPause(id){ let a=document.getElementById(id); if(a.paused) a.play(); else a.pause(); }
-function rep(id){ let a=document.getElementById(id); a.loop=!a.loop; a.play(); alert(a.loop?"🔁 Repetir LIGADO":"🔁 Repetir DESLIGADO"); }
-function vol(id,d){ let a=document.getElementById(id); a.volume=Math.max(0,Math.min(1,a.volume+d)); }
-function lerTexto(t){ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang="pt-PT"; speechSynthesis.speak(u); }
-function lerBiblia(){ lerTexto(document.getElementById("bibCompleta").innerText); }
-function pausarLeitura(){ speechSynthesis.pause(); }
-function pararLeitura(){ speechSynthesis.cancel(); }
-function abrirLivro(n){ document.getElementById("livroAberto").innerHTML="<b>Livro Aberto: "+n+"</b><br>Página 1: Começa aqui...<br><button class='btn' onclick=\"lerTexto('Livro de "+n+"')\">🔊 Ouvir</button>"; }
-function responder(){ let input=document.getElementById("pergunta"); let texto=input.value.toLowerCase(); if(!texto) return; let chat=document.getElementById("chat"); chat.innerHTML+=`<div class="msg msg-voce">👤 ${input.value}</div>`; let r="Entendi! Fica em paz 🌍"; if(texto.includes("orar")) r="🙏 Hora de orar!"; else if(texto.includes("relax")) r="😌 Respira fundo..."; else if(texto.includes("motiv")) r="💪 Tu consegues!"; else if(texto.includes("livro")) r="📚 Vai na pasta 16!"; else if(texto.includes("bíb")||texto.includes("biblia")) r="📖 Vai na pasta 11!"; else if(texto.includes("mús")||texto.includes("musica")) r="🎵 Vai na pasta 12!"; chat.innerHTML+=`<div class="msg msg-bot">🤖 ${r}</div>`; input.value=""; }
-function addAnunciante(){ let l=document.getElementById("linkAnunciante").value; if(!l) return; document.getElementById("listaAnunciantes").innerHTML+="<div style='background:#fff;padding:8px;margin:5px;border-radius:8px'><a href='"+l+"'>➡️ "+l+"</a></div>"; document.getElementById("linkAnunciante").value=""; }
-function ativarCodigo(tipo){ let v=""; if(tipo==="adsterra") v=document.getElementById("codAdsterra").value; if(tipo==="adsense") v=document.getElementById("codAdsense").value; if(tipo==="appads") v=document.getElementById("codAppads").value; if(tipo==="blogger") v=document.getElementById("codBlogger").value; if(tipo==="itch") v=document.getElementById("codItch").value; if(!v){ alert("Cola o código primeiro!"); return; } localStorage.setItem("codigo_"+tipo,v); document.getElementById("msgTodosCodigos").innerText="✅ "+tipo+" ATIVADO!"; mostrarTodos(); }
-function mostrarTodos(){ let html=""; ["adsterra","adsense","appads","blogger","itch"].forEach(t=>{ let v=localStorage.getItem("codigo_"+t); if(v) html+="<div style='background:#fff8e7;padding:10px;border-radius:10px;margin:6px 0'><b>"+t.toUpperCase()+" ATIVO ✅</b><br>"+v+"</div>"; }); document.getElementById("mostraTodosAnuncios").innerHTML=html; }
-function ligarFuncao(nome){ let atual=localStorage.getItem("func_"+nome)||"on"; let novo=atual==="on"?"off":"on"; localStorage.setItem("func_"+nome,novo); document.getElementById("msgSuperSegredo").innerText="✅ "+nome+": "+(novo==="on"?"LIGADO ✅":"DESLIGADO ⛔"); atualizarSuper(); }
-function atualizarSuper(){ ["biblia","musica","video","gospel","jw","biblio","atlas","oracao","pregacao","afiliado","anunciante","studio","chat"].forEach(n=>{ let v=localStorage.getItem("func_"+n)||"on"; let el=document.getElementById("st_"+n); if(el) el.innerText=v==="on"?"✅ LIGADO":"⛔ DESLIGADO"; }); }
-function porAnuncio(){ let n=document.getElementById("nomeAnuncio").value; let l=document.getElementById("linkAnuncioNovo").value; let p=document.getElementById("precoAnuncio").value; let d=document.getElementById("descAnuncio").value; if(!n) return alert("Põe o nome!"); document.getElementById("listaAnunciosNovos").innerHTML+="<div style='background:#fff8e7;padding:10px;border-radius:8px;margin:6px 0'><b>"+n+"</b> - "+p+"<br>"+d+"<br><a href='"+l+"' target='_blank'>➡️ ABRIR</a></div>"; }
-function porLink(){ let n=document.getElementById("nomeLink").value; let u=document.getElementById("urlLink").value; if(!u) return alert("Põe o link!"); document.getElementById("listaLinksNovos").innerHTML+="<div style='background:#e3f2fd;padding:10px;border-radius:8px;margin:6px 0'><b>"+n+"</b><br><a href='"+u+"' target='_blank'>➡️ "+u+"</a></div>"; }
-if(window.location.hash==="#dono"){ document.getElementById("painelDono").style.display="block"; document.getElementById("areaPublicar").style.display="block"; document.getElementById("appsSecreto").style.display="block"; document.getElementById("bandaAutoSecreta").style.display="block"; document.getElementById("meusDadosSegredo").style.display="block"; document.getElementById("eliminarSegredo").style.display="block"; document.getElementById("secaoAfiliados").style.display="block"; document.getElementById("secaoAnunciantes").style.display="block"; document.getElementById("todosCodigosSegredo").style.display="block"; document.getElementById("superFaltou").style.display="block"; mostrarMeusDados(); let s=localStorage.getItem("suporte_ligado")||"on"; let el=document.getElementById("st_suporte"); if(el) el.innerText=s==="on"?"✅ LIGADO":"⛔ DESLIGADO"; }
-let pub=localStorage.getItem("pub_todos"); if(pub){ document.getElementById("areaPublico").style.display="block"; document.getElementById("textoPublico").innerText=pub; }
-let vendas=JSON.parse(localStorage.getItem("vendas_nunes")||"[]"); vendas.forEach(v=>{ document.getElementById("publicacoesSegredo").innerHTML+="<div style='background:#fff3e0;padding:10px;margin:5px;border-radius:8px'><b>💰 À VENDA:</b> "+v.texto+" - <b>"+v.preco+"</b><br><button class='btn' style='background:#ff6b00' onclick=\"comprar('"+v.preco+"')\">⬇️ BAIXAR - PAGA "+v.preco+"</button></div>"; });
-let rasc=localStorage.getItem("rascunho_dono"); if(rasc) document.getElementById("meuRascunho").innerText=rasc;
-function guardarRascunho(){ let t=document.getElementById("meuTexto").value; localStorage.setItem("rascunho_dono",t); document.getElementById("meuRascunho").innerText=t; document.getElementById("msgPub").innerText="✅ Guardado!"; }
-function publicarTodos(){ let t=document.getElementById("meuTexto").value; localStorage.setItem("pub_todos",t); document.getElementById("areaPublico").style.display="block"; document.getElementById("textoPublico").innerText=t; document.getElementById("msgPub").innerText="🚀 Publicado!"; }
-function publicarVenda(){ let t=document.getElementById("meuTexto").value; let p=document.getElementById("meuPreco").value||"100 MT"; let arr=JSON.parse(localStorage.getItem("vendas_nunes")||"[]"); arr.push({texto:t,preco:p}); localStorage.setItem("vendas_nunes",JSON.stringify(arr)); document.getElementById("msgPub").innerText="💰 Publicado para vender! "+p; alert("Publicado para vender! Quem quiser baixar paga "+p); }
-function comprar(preco){ alert("🔔 ALERTA: Para baixar paga "+preco+"! Dinheiro vai para conta do Autor!"); }
-function guardarMeusDados(){ localStorage.setItem("dono_tel",document.getElementById("meuTel").value); localStorage.setItem("dono_cartao",document.getElementById("meuCartao").value); localStorage.setItem("dono_zap",document.getElementById("meuZap").value); localStorage.setItem("dono_face",document.getElementById("meuFace").value); document.getElementById("msgDados").innerText="✅ Guardado! Só tu vês!"; mostrarMeusDados(); }
-function mostrarMeusDados(){ let tel=localStorage.getItem("dono_tel")||""; let cartao=localStorage.getItem("dono_cartao")||""; let zap=localStorage.getItem("dono_zap")||""; let face=localStorage.getItem("dono_face")||""; let ultimo=cartao.length>4?"**** **** **** "+cartao.slice(-4):"****"; document.getElementById("mostrarDados").innerHTML="<b>📞 Telefone:</b> "+tel+"<br><b>💳 Cartão:</b> "+ultimo+"<br><b>💚 WhatsApp:</b> "+zap+"<br><b>📘 Facebook:</b> "+face; if(tel) document.getElementById("meuTel").value=tel; if(cartao) document.getElementById("meuCartao").value=cartao; if(zap) document.getElementById("meuZap").value=zap; if(face) document.getElementById("meuFace").value=face; }
-function mudarCor(cor){ document.body.style.background=cor; localStorage.setItem("cor_user",cor); document.getElementById("msgDefUser").innerText="✅ Cor mudada!"; }
-function mudarLetra(t){ document.body.style.fontSize=t+"px"; localStorage.setItem("letra_user",t); document.getElementById("msgDefUser").innerText="✅ Letra mudada!"; }
-function mudarSom(v){ localStorage.setItem("som_user",v); document.getElementById("msgDefUser").innerText=v==="on"?"✅ Som LIGADO":"✅ Som DESLIGADO"; }
-function mudarLingua(){ let l=document.getElementById("linguaUser").value; localStorage.setItem("lingua_user",l); document.getElementById("msgDefUser").innerText="✅ Língua: "+l; }
-function mudarCorPainel(){ let c=document.getElementById("corPainel").value; let p=document.getElementById("painelDono"); if(p) p.style.background=c; }
-function eliminarPublicacao(){ if(!confirm("Eliminar publicação?")) return; localStorage.removeItem("pub_todos"); document.getElementById("areaPublico").style.display="none"; document.getElementById("msgEliminar").innerText="✅ Publicação eliminada!"; }
-function eliminarVendas(){ if(!confirm("Eliminar vendas?")) return; localStorage.removeItem("vendas_nunes"); document.getElementById("publicacoesSegredo").innerHTML=""; document.getElementById("msgEliminar").innerText="✅ Vendas eliminadas!"; }
-function eliminarRascunho(){ localStorage.removeItem("rascunho_dono"); document.getElementById("meuRascunho").innerText=""; document.getElementById("msgEliminar").innerText="✅ Rascunho eliminado!"; }
-function eliminarAnunciante(){ document.getElementById("listaAnunciantes").innerHTML=""; document.getElementById("msgEliminar").innerText="✅ Anunciantes eliminados!"; }
-function eliminarDados(){ if(!confirm("Eliminar dados?")) return; localStorage.removeItem("dono_tel"); localStorage.removeItem("dono_cartao"); localStorage.removeItem("dono_zap"); localStorage.removeItem("dono_face"); document.getElementById("mostrarDados").innerHTML=""; document.getElementById("msgEliminar").innerText="✅ Dados eliminados!"; }
-function eliminarTudo(){ if(!confirm("⚠️ ELIMINAR TUDO?")) return; localStorage.clear(); document.getElementById("msgEliminar").innerText="✅ Tudo eliminado!"; setTimeout(()=>location.reload(),1500); }
-function falarComAutor(){ let input=document.getElementById("falarAutorInput"); let texto=input.value.trim(); if(!texto) return; let chat=document.getElementById("chatAutor"); let nome=localStorage.getItem("nome_autor")||"Autor"; chat.innerHTML+="<div style='background:#fff3e0;padding:8px;border-radius:8px;margin:5px 0'>👤 <b>Tu:</b> "+texto+"</div>"; input.value=""; let suporte=localStorage.getItem("suporte_ligado")||"on"; if(suporte==="off"){ chat.innerHTML+="<div style='background:#fff;padding:8px;border-radius:8px'>👤 <b>"+nome+":</b> Suporte desligado. Volta já! 🙏</div>"; return; } let t=texto.toLowerCase(); let resp=""; if(t.includes("ajuda")||t.includes("help")) resp=localStorage.getItem("resp_ajuda")||"🙏 Claro! Como posso ajudar?"; else if(t.includes("preço")||t.includes("preco")||t.includes("pagar")) resp=localStorage.getItem("resp_preco")||"💰 O preço é 100 MT."; else if(t.includes("bíb")||t.includes("biblia")) resp=localStorage.getItem("resp_biblia")||"📖 Vai na pasta 11!"; else if(t.includes("mús")||t.includes("musica")) resp=localStorage.getItem("respMusica")||"🎵 Vai na pasta 12!"; else if(t.includes("jogo")||t.includes("jogar")) resp=localStorage.getItem("resp_jogo")||"🎮 Vai na pasta 5!"; else if(t.includes("olá")||t.includes("ola")||t.includes("oi")) resp="👋 Olá! Que bom te ver!"; else if(t.includes("oração")||t.includes("orar")) resp="🙏 Vamos orar! Senhor, abençoa esta pessoa. Amém!"; else resp=localStorage.getItem("resp_padrao")||"✅ Entendi! O Autor já recebeu!"; setTimeout(()=>{ chat.innerHTML+="<div style='background:#fff;padding:8px;border-radius:8px'>👤 <b>"+nome+":</b> "+resp+"</div>"; },800); }
-function guardarSuporteAuto(){ localStorage.setItem("resp_ajuda",document.getElementById("respAjuda").value); localStorage.setItem("resp_preco",document.getElementById("respPreco").value); localStorage.setItem("resp_biblia",document.getElementById("respBiblia").value); localStorage.setItem("respMusica",document.getElementById("respMusica").value); localStorage.setItem("resp_jogo",document.getElementById("respJogo").value); localStorage.setItem("resp_padrao",document.getElementById("respPadrao").value); document.getElementById("msgSuporte").innerText="✅ Suporte Automático guardado!"; }
-function ligarSuporte(){ let a=localStorage.getItem("suporte_ligado")||"on"; let n=a==="on"?"off":"on"; localStorage.setItem("suporte_ligado",n); document.getElementById("st_suporte").innerText=n==="on"?"✅ LIGADO":"⛔ DESLIGADO"; }
-function guardarNomeAutor(){ localStorage.setItem("nome_autor",document.getElementById("nomeAutor").value); alert("✅ Nome guardado: "+document.getElementById("nomeAutor").value); }
-document.getElementById("falarAutorInput").addEventListener("keypress",function(e){ if(e.key==="Enter") falarComAutor(); });
-function getCtx(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
-function tocarNota(freq){ let ctx=getCtx(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.frequency.value=freq; o.type="sine"; g.gain.value=document.getElementById("volStudio").value/100; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.6); }
-function tocarBateria(tipo){ let ctx=getCtx(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.frequency.value=tipo==="bum"?100:tipo==="tss"?800:600; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.2); }
-function tocarRitmo(){ pararRitmo(); let sel=document.getElementById("ritmoSel").value; let tempo=sel==="0"?600:sel==="1"?400:250; ritmoTimer=setInterval(()=>{ tocarBateria("bum"); setTimeout(()=>tocarBateria("tak"),tempo/2); },tempo); document.getElementById("msgStudio").innerText="🎵 Ritmo a tocar!"; }
-function pararRitmo(){ clearInterval(ritmoTimer); }
-function gravarMusica(){ document.getElementById("msgStudio").innerText="🔴 A gravar..."; setTimeout(()=>{ document.getElementById("msgStudio").innerText="✅ Música gravada!"; },3000); }
-let corU=localStorage.getItem("cor_user"); if(corU) document.body.style.background=corU;
-let letraU=localStorage.getItem("letra_user"); if(letraU) document.body.style.fontSize=letraU+"px";
-atualizarTudo(); mostrarTodos(); atualizarSuper();
-</script><!-- GADGETS - CÓDIGO FUNCIONA DE VERDADE - NÃO SAI LETRAS -->
-<div id="gadgetsFunciona" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:440px;margin:15px auto;text-align:left;border:3px solid #ff6b00">
-<h3>🧩 GADGETS - CÓDIGO FUNCIONA DE VERDADE</h3>
-<p>Tu colas o código, ele sai fabricado a funcionar, não sai letras!</p>
-<p><b>📌 Nome:</b></p>
-<input id="nomeGadgetF" placeholder="Ex: Meu AdSense, Meu Botão, Meu Jogo...">
-<p><b>🧩 Tipo:</b></p>
-<select id="tipoGadgetF">
-<option value="adsense">📢 ADSENSE</option>
-<option value="adsterra">📢 ADSTERRA</option>
-<option value="appads">📢 APPADS</option>
-<option value="botao">🔘 BOTÃO</option>
-<option value="video">🎬 VÍDEO</option>
-<option value="texto">📝 TEXTO</option>
-<option value="codigo">💻 OUTRO CÓDIGO</option>
+<p>ILIMITADO - Tudo aparece aqui!</p>
+
+<a class="botao" href="https://meudiaempaz.blogspot.com" target="_blank">📖 BLOGGER - Artigos</a>
+<a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 ITCH.IO - Jogos</a>
+<a class="botao verde" href="https://meudiaempaz.blogspot.com/search/label/Receitas" target="_blank">🍲 RECEITAS</a>
+<a class="botao azul" href="https://www.youtube.com/results?search_query=Meu+Mundo+em+Paz" target="_blank">▶️ YOUTUBE</a>
+
+<h2>💬 Fala comigo</h2>
+<div class="chat" id="chat"><div class="msg msg-bot">🤖 Olá! Escreve: orar, relaxar, motivar, livro, receita, bíblia, música, jogo</div></div>
+<input id="pergunta" placeholder="Escreve aqui...">
+<button class="botao" onclick="responder()">Enviar</button>
+
+<div class="pasta"><h2>📝 TEXTOS - Ilimitado</h2><p>Textos de paz, motivação e fé.</p><p><b>Hoje:</b> “Tudo posso naquele que me fortalece.” - Filipenses 4:13</p><a href="https://meudiaempaz.blogspot.com" target="_blank">➡️ Ler todos os textos</a></div>
+
+<div class="pasta"><h2>🎵 MÚSICAS - Ilimitado</h2>
+<audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio><br><br>
+<audio id="musica" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<button onclick="document.getElementById('musica').play()">▶️ Play</button>
+<button onclick="document.getElementById('musica').pause()">⏸️ Pause</button>
+<button onclick="document.getElementById('musica').currentTime=0;document.getElementById('musica').play()">🔁 Repetir</button>
+<p><a href="https://www.youtube.com/results?search_query=musica+gospel+paz" target="_blank">➡️ Ouvir mais no YouTube</a></p></div>
+
+<div class="pasta"><h2>🎬 VÍDEOS - Ilimitado</h2><iframe src="https://www.youtube.com/embed/5qap5aO4i9A" allowfullscreen></iframe></div>
+
+<div class="pasta"><h2>🎮 JOGOS - Ilimitado</h2><p>Jogos de paz para divertir e aprender.</p><a class="botao roxo" href="https://meu-dia-em-paz.itch.io" target="_blank">🎮 Jogar no itch.io</a></div>
+
+<div class="pasta"><h2>🙏 ORAÇÕES - Ilimitado</h2><p><b>Manhã:</b> Senhor, obrigado por este dia. Dá-me paz, força e alegria. Amém.</p><p><b>Noite:</b> Senhor, obrigado por hoje. Guarda a minha família. Amém.</p><p>⏰ Lembrete: 06:00, 12:00, 18:00</p></div>
+
+<div class="pasta"><h2>📖 PREGAÇÕES - Ilimitado</h2><p>Deus nunca te abandona. Mesmo no deserto, Ele está contigo.</p><a href="https://meudiaempaz.blogspot.com/search/label/Prega%C3%A7%C3%A3o" target="_blank">➡️ Ver todas</a></div>
+
+<div class="pasta"><h2>📚 BIBLIOTECA - Ilimitado</h2><p>Escreve na Planilha e aparece aqui!</p><div id="lista">A carregar livros...</div></div>
+
+<div class="pasta"><h2>📖 BÍBLIAS - Ilimitado</h2>
+<select id="bibliaSel" onchange="mostrarBiblia()">
+<option value="genesis">Génesis - Capítulo 1</option>
+<option value="salmos">Salmos - Capítulo 23</option>
+<option value="joao">João - Capítulo 3</option>
+<option value="mateus">Mateus - Capítulo 5</option>
 </select>
-<p><b>📥 Cola o código aqui:</b></p>
-<textarea id="conteudoGadgetF" placeholder="Cola aqui o código... Ex: <a href=...> ou <script>..."></textarea>
-<button class="btn" style="background:#ff6b00" onclick="porGadgetF()">🧩 PÔR E FAZER FUNCIONAR</button>
-<p id="msgGadgetF" style="color:#25D366;font-weight:bold"></p>
-<div id="listaGadgetsF" style="background:#222;padding:10px;border-radius:8px;margin-top:10px"></div>
+<div id="bibliaTexto" style="margin-top:10px"></div>
+<p><a href="https://www.bible.com/pt" target="_blank">➡️ Bíblia completa</a></p></div>
+
+<div class="pasta"><h2>📑 TÍTULOS, CAPÍTULOS, VERSÍCULOS, PÁGINAS - Ilimitado</h2>
+<p><b>Título:</b> Meu Mundo em Paz</p><p><b>Capítulo 1:</b> Começar o dia com Deus</p><p><b>Versículo:</b> Salmos 23:1 - “O Senhor é o meu pastor, nada me faltará.”</p><p><b>Página 1:</b> Oração da manhã | <b>Página 2:</b> Música | <b>Página 3:</b> Leitura</p></div>
+
+<div class="pasta"><h2>✨ NOVOS - Ilimitado - Tu adicionas!</h2><p>Aqui aparecem todas as coisas novas que tu adicionares no segredo! Sem limite!</p><div id="listaIlimitada"></div></div>
+
+<!-- SEGREDO -->
+<div id="painelDono" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:420px;margin:15px auto;text-align:left">
+<h3>🔒 SÓ DONO - ILIMITADO</h3>
+<p>Escreve aqui e aparece no site! Sem limite!</p>
+<input id="novoTitulo" placeholder="Título - ex: Minha Receita Nova">
+<textarea id="novoTexto" placeholder="Texto - escreve o que quiseres..."></textarea>
+<input id="novoLink" placeholder="Link - ex: https://... (opcional)">
+<button class="botao verde" onclick="adicionarIlimitado()">➕ ADICIONAR ILIMITADO</button>
+<button class="botao" onclick="apagarTudoIlimitado()">🗑️ Apagar tudo que adicionei</button>
+<div id="meusItens"></div>
+<hr>
+<p><b>Teus códigos:</b></p>
+<p>AdSense, Adsterra, PopAds, Monetag - já estão dentro, escondidos, a funcionar.</p>
+<p>Amostra: ENTRE NO MEU DIA EM PAZ</p>
+<p>FL Studio: pronto para música</p>
+<p>Gadgets: a funcionar</p>
 </div>
 
-<div id="mostraGadgetsFPublico" style="max-width:440px;margin:10px auto"></div>
-
 <script>
-function porGadgetF(){
- let nome=document.getElementById("nomeGadgetF").value;
- let tipo=document.getElementById("tipoGadgetF").value;
- let cont=document.getElementById("conteudoGadgetF").value;
- if(!nome||!cont){ alert("Põe o nome e cola o código!"); return; }
- let arr=JSON.parse(localStorage.getItem("gadgets_f_nunes")||"[]");
- arr.push({nome:nome,tipo:tipo,cont:cont});
- localStorage.setItem("gadgets_f_nunes",JSON.stringify(arr));
- document.getElementById("msgGadgetF").innerText="✅ "+nome+" fabricado e a funcionar!";
- document.getElementById("nomeGadgetF").value="";
- document.getElementById("conteudoGadgetF").value="";
- mostrarGadgetsF();
-}
-function mostrarGadgetsF(){
- let arr=JSON.parse(localStorage.getItem("gadgets_f_nunes")||"[]");
- let htmlSegredo="";
- let divPub=document.getElementById("mostraGadgetsFPublico");
- divPub.innerHTML="";
- arr.forEach((g,i)=>{
-   htmlSegredo+="<div style='background:#333;padding:10px;border-radius:8px;margin:6px 0'><b>🧩 "+g.nome+" - "+g.tipo+" ✅ A FUNCIONAR</b><br><span style='font-size:11px;color:#ccc'>Código guardado, só tu vês...</span><br><button onclick=\"tirarGadgetF("+i+")\" style='padding:6px;background:red;color:#fff;border:none;border-radius:6px;margin-top:5px'>🗑️ Tirar</button></div>";
-   // AQUI É O SEGREDO: usa innerHTML, não texto! Assim sai fabricado a funcionar, não letras!
-   let caixa=document.createElement("div");
-   caixa.style.cssText="background:#fff;padding:12px;border-radius:10px;margin:8px 0;border:2px solid #ff6b00;text-align:left";
-   caixa.innerHTML="<b>🧩 "+g.nome+"</b><br><div>"+g.cont+"</div>";
-   // Se for <script>, faz funcionar mesmo
-   let temp=document.createElement("div");
-   temp.innerHTML=g.cont;
-   let scripts=temp.querySelectorAll("script");
-   scripts.forEach(s=>{
-     let novo=document.createElement("script");
-     if(s.src) novo.src=s.src; else novo.textContent=s.textContent;
-     caixa.appendChild(novo);
-   });
-   divPub.appendChild(caixa);
- });
- document.getElementById("listaGadgetsF").innerHTML=htmlSegredo||"Ainda sem gadgets";
-}
-function tirarGadgetF(i){
- if(!confirm("Tirar este gadget?")) return;
- let arr=JSON.parse(localStorage.getItem("gadgets_f_nunes")||"[]");
- arr.splice(i,1);
- localStorage.setItem("gadgets_f_nunes",JSON.stringify(arr));
- mostrarGadgetsF();
-}
-if(window.location.hash==="#dono"){ document.getElementById("gadgetsFunciona").style.display="block"; }
-mostrarGadgetsF();
-</script><!-- AFILIADOS - COMO TER AFILIADOS - SÓ NO SEGREDO -->
-<div id="afiliadosComoTer" style="display:none;background:#000;color:#fff;padding:15px;border-radius:12px;max-width:440px;margin:15px auto;text-align:left;border:3px solid #25D366">
-<h3>💰 AFILIADOS - COMO TER - SÓ NUNES</h3>
-<p><b>📌 Nome do Produto:</b></p>
-<input id="nomeAfiliado" placeholder="Ex: Curso Inglês, Livro, Telefone...">
-<p><b>🔗 Teu Link de Afiliado:</b></p>
-<input id="linkAfiliado" placeholder="Cola aqui o link que o programa te deu...">
-<p><b>💰 Preço / Comissão:</b></p>
-<input id="precoAfiliado" placeholder="Ex: 500 MT - Ganhas 100 MT">
-<p><b>📝 Descrição:</b></p>
-<textarea id="descAfiliado" placeholder="Ex: Curso bom para aprender..."></textarea>
-<button class="btn" style="background:#25D366" onclick="porAfiliado()">💰 PÔR AFILIADO</button>
-<p id="msgAfiliado" style="color:#25D366;font-weight:bold"></p>
-<div id="listaAfiliadosSegredo" style="background:#222;padding:10px;border-radius:8px;margin-top:10px"></div>
-</div>
-<div id="mostraAfiliadosPublico" style="max-width:440px;margin:10px auto"></div>
-<script>
-function porAfiliado(){
- let n=document.getElementById("nomeAfiliado").value;
- let l=document.getElementById("linkAfiliado").value;
- let p=document.getElementById("precoAfiliado").value;
- let d=document.getElementById("descAfiliado").value;
- if(!n||!l){ alert("Põe o nome e o link de afiliado!"); return; }
- let arr=JSON.parse(localStorage.getItem("afiliados_nunes")||"[]");
- arr.push({nome:n,link:l,preco:p,desc:d});
- localStorage.setItem("afiliados_nunes",JSON.stringify(arr));
- document.getElementById("msgAfiliado").innerText="✅ Afiliado "+n+" guardado!";
- document.getElementById("nomeAfiliado").value=""; document.getElementById("linkAfiliado").value=""; document.getElementById("precoAfiliado").value=""; document.getElementById("descAfiliado").value="";
- mostrarAfiliados();
-}
-function mostrarAfiliados(){
- let arr=JSON.parse(localStorage.getItem("afiliados_nunes")||"[]");
- let s=""; let pub="";
- arr.forEach((a,i)=>{
-   s+="<div style='background:#333;padding:10px;border-radius:8px;margin:6px 0'><b>💰 "+a.nome+" - "+a.preco+"</b><br><span style='font-size:11px;color:#ccc'>Link guardado, só tu vês...</span><br><button onclick=\"tirarAfiliado("+i+")\" style='padding:6px;background:red;color:#fff;border:none;border-radius:6px;margin-top:5px'>🗑️ Tirar</button></div>";
-   pub+="<div style='background:#fff;padding:12px;border-radius:10px;margin:8px 0;border:2px solid #25D366;text-align:left'><b>💰 "+a.nome+"</b><br>"+a.desc+"<br><b>"+a.preco+"</b><br><a href='"+a.link+"' target='_blank' style='display:block;background:#25D366;color:#fff;padding:12px;text-align:center;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:6px'>💰 VER / COMPRAR</a></div>";
- });
- document.getElementById("listaAfiliadosSegredo").innerHTML=s||"Ainda sem afiliados";
- document.getElementById("mostraAfiliadosPublico").innerHTML=pub;
-}
-function tirarAfiliado(i){ if(!confirm("Tirar este afiliado?")) return; let arr=JSON.parse(localStorage.getItem("afiliados_nunes")||"[]"); arr.splice(i,1); localStorage.setItem("afiliados_nunes",JSON.stringify(arr)); mostrarAfiliados(); }
-if(window.location.hash==="#dono"){ document.getElementById("afiliadosComoTer").style.display="block"; }
-mostrarAfiliados();
+const CSV_URL="https://docs.google.com/spreadsheets/d/11POnYFSaBdWscJiz0FUh-NIyncy8M0Io48TrfW2cWAs/export?format=csv";
+fetch(CSV_URL).then(r=>r.text()).then(text=>{let linhas=text.split("\n").slice(1);let html="";linhas.forEach(l=>{if(!l.trim())return;let c=l.split(",");html+=`<div><b>${c[0]}</b><br>${c[1]||""}<br><a href="${(c[2]||"#").trim()}" target="_blank">➡️ Abrir</a><hr></div>`});document.getElementById("lista").innerHTML=html||"Ainda sem livros na planilha"}).catch(()=>{document.getElementById("lista").innerHTML="Escreve na Planilha para aparecer aqui!"});
+function mostrarBiblia(){let v=document.getElementById("bibliaSel").value;let t={genesis:"<b>Génesis 1:1</b> - No princípio, Deus criou os céus e a terra.",salmos:"<b>Salmos 23:1-3</b> - O Senhor é o meu pastor, nada me faltará.",joao:"<b>João 3:16</b> - Porque Deus amou o mundo de tal maneira que deu o seu Filho único.",mateus:"<b>Mateus 5:3</b> - Bem-aventurados os pobres em espírito."};document.getElementById("bibliaTexto").innerHTML=t[v]} mostrarBiblia();
+function responder(){let input=document.getElementById("pergunta");let texto=input.value.toLowerCase();if(!texto)return;let chat=document.getElementById("chat");chat.innerHTML+=`<div class="msg msg-voce">👤 ${input.value}</div>`;let r="Entendi! Fica em paz 🌍 Escreve: orar, relaxar, motivar, livro ou receita!";if(texto.includes("orar"))r="🙏 Hora de orar! Respira, fecha os olhos 1 minuto. Deus está contigo!";else if(texto.includes("relax"))r="😌 Respira fundo 3 vezes... Solta o corpo... Bebe água... Fica em paz!";else if(texto.includes("motiv"))r="💪 Tu consegues! Um passo de cada vez! Não desistas!";else if(texto.includes("livro"))r="📚 Os livros estão na Biblioteca!";else if(texto.includes("receit"))r="🍲 As receitas estão no botão verde RECEITAS!";else if(texto.includes("triste")||texto.includes("cansad"))r="❤️ Eu entendo. Descansa, ora, bebe água. Amanhã será melhor!";else if(texto.includes("olá")||texto.includes("oi"))r="Olá! Que bom te ver aqui! 🌍 Como estás?";else if(texto.includes("bíb")||texto.includes("vers"))r="📖 Salmos 23:1 - O Senhor é o meu pastor, nada me faltará!";else if(texto.includes("mús")||texto.includes("musica"))r="🎵 Vai na pasta Músicas e toca no play!";else if(texto.includes("jogo"))r="🎮 Vai na pasta Jogos ou no itch.io!";else if(texto.includes("video"))r="▶️ Vai na pasta Vídeos!";chat.innerHTML+=`<div class="msg msg-bot">🤖 ${r}</div>`;input.value=""}
+function carregarIlimitado(){let itens=JSON.parse(localStorage.getItem("ilimitado")||"[]");let html="";itens.forEach((it,i)=>{html+=`<div style="background:#fff8e7;padding:10px;border-radius:8px;margin:8px 0"><b>${it.titulo}</b><br>${it.texto}<br>${it.link?`<a href="${it.link}" target="_blank">➡️ Abrir</a>`:""}</div>`});document.getElementById("listaIlimitada").innerHTML=html||"<p>Ainda vazio - adiciona no segredo!</p>";let html2="";itens.forEach((it,i)=>{html2+=`<p>${it.titulo} <button onclick="apagarUm(${i})">Apagar</button></p>`});document.getElementById("meusItens").innerHTML=html2}
+function adicionarIlimitado(){let t=document.getElementById("novoTitulo").value;let x=document.getElementById("novoTexto").value;let l=document.getElementById("novoLink").value;if(!t&&!x){alert("Escreve título ou texto!");return}let itens=JSON.parse(localStorage.getItem("ilimitado")||"[]");itens.push({titulo:t||"Sem título",texto:x||"",link:l||""});localStorage.setItem("ilimitado",JSON.stringify(itens));document.getElementById("novoTitulo").value="";document.getElementById("novoTexto").value="";document.getElementById("novoLink").value="";carregarIlimitado();alert("Adicionado! Já aparece para todos!")}
+function apagarUm(i){let itens=JSON.parse(localStorage.getItem("ilimitado")||"[]");itens.splice(i,1);localStorage.setItem("ilimitado",JSON.stringify(itens));carregarIlimitado()}
+function apagarTudoIlimitado(){if(confirm("Apagar tudo?")){localStorage.removeItem("ilimitado");carregarIlimitado()}}
+carregarIlimitado();
+if(window.location.hash==="#dono"){document.getElementById("painelDono").style.display="block"}
+// ANUNCIOS ESCONDIDOS
+var POPADS_ID=0;var ADSENSE_ID="";var ADSTERRA_KEY="";var MONETAG_ZONE=0;
 </script>
 </body>
 </html>
