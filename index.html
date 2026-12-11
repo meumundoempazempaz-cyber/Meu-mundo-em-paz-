@@ -662,7 +662,7 @@
             <strong class="text-slate-800 block">3. Gadget / GAds (HTML) & Código JavaScript</strong>
             <textarea id="bs-html" rows="3" placeholder="Código HTML de Gadget ou GAds..."
               class="w-full border border-slate-300 rounded-xl p-2.5 font-mono bg-white text-slate-800">${escapeHtml(cfg.customHtml)}</textarea>
-            <textarea id="bs-js" rows="3" placeholder="Código JavaScript..."
+            <textarea id="bs-js" rows="3" placeholder="Código JavaScript (ex.: alert ou função do estúdio)..."
               class="w-full border border-slate-300 rounded-xl p-2.5 font-mono bg-white text-slate-800">${escapeHtml(cfg.customScript)}</textarea>
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="runBloggerJavaScript()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-3 py-1.5 rounded-xl cursor-pointer">
@@ -693,7 +693,7 @@
 
     function publishBloggerPost() {
       const titulo = (document.getElementById('bs-post-title')?.value || '').trim();
-      const categoria = document.getElementById('bs-post-cat')?.value || 'Biblioteca';
+      const categoria = document.getElementById('bs-post-cat')?.value || 'Mensagens';
       const conteudo = (document.getElementById('bs-post-text')?.value || '').trim();
       if (!titulo || !conteudo) return;
       items.unshift({
