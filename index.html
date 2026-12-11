@@ -1,250 +1,112 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu mundo em paz</title>
-    <meta name="description" content="Estudo bíblico, educação, músicas religiosas, vídeos, receitas saudáveis, jogos relaxantes e família unida.">
-    <meta name="theme-color" content="#1b5e20">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="logo.png">
-
-    <style>
-        :root {
-            --primaria: #1b5e20;
-            --secundaria: #2e7d32;
-            --fundo: #f4f7f5;
-            --cartao: #ffffff;
-            --texto: #1f2937;
-            --destaque: #0284c7;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu mundo em paz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            paz: {
+              50: '#f0f7fb',
+              100: '#dceef8',
+              200: '#b9ddf0',
+              500: '#1d70a2',
+              600: '#155882',
+              700: '#0f3d5e',
+              800: '#092840'
+            }
+          }
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--fundo); color: var(--texto); padding-bottom: 40px; }
-
-        header {
-            background: linear-gradient(135deg, var(--primaria), var(--secundaria));
-            color: white;
-            padding: 20px 15px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-        .logo-topo {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid white;
-            margin-bottom: 10px;
-            background: white;
-        }
-        header h1 { font-size: 1.6rem; margin-bottom: 5px; }
-        header p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 12px; }
-        
-        .btn-blogger {
-            display: inline-block;
-            background: #ff6f00;
-            color: white;
-            text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .search-box {
-            max-width: 800px;
-            margin: 15px auto;
-            padding: 0 15px;
-        }
-        .search-box input {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #cbd5e1;
-            border-radius: 25px;
-            font-size: 1rem;
-            outline: none;
-        }
-        .search-box input:focus { border-color: var(--primaria); }
-
-        .categorias {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-            max-width: 900px;
-            margin: 0 auto 15px auto;
-            padding: 0 10px;
-        }
-        .cat-btn {
-            background: white;
-            border: 1px solid var(--primaria);
-            color: var(--primaria);
-            padding: 7px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-        .cat-btn.ativo, .cat-btn:hover {
-            background: var(--primaria);
-            color: white;
-        }
-
-        .ad-space {
-            max-width: 800px;
-            margin: 15px auto;
-            padding: 12px;
-            background: #e2e8f0;
-            border: 1px dashed #94a3b8;
-            text-align: center;
-            font-size: 0.8rem;
-            color: #475569;
-            border-radius: 8px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 15px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 15px;
-        }
-        .card {
-            background: var(--cartao);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .card img {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        .tag {
-            display: inline-block;
-            background: #dcfce7;
-            color: var(--primaria);
-            font-size: 0.75rem;
-            font-weight: bold;
-            padding: 3px 8px;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            width: fit-content;
-        }
-        .card h3 { font-size: 1.1rem; margin-bottom: 6px; }
-        .card p { font-size: 0.9rem; color: #4b5563; margin-bottom: 14px; line-height: 1.4; }
-
-        .audio-controls {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-        .btn-ctrl {
-            flex: 1;
-            padding: 8px;
-            border: none;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 0.85rem;
-            color: white;
-        }
-        .btn-play { background: #16a34a; }
-        .btn-pause { background: #d97706; }
-        .btn-repeat { background: #2563eb; }
-        .btn-repeat.loop-ativo { background: #1e3a8a; box-shadow: inset 0 0 5px #000; }
-
-        .btn-link {
-            display: block;
-            text-align: center;
-            background: var(--destaque);
-            color: white;
-            text-decoration: none;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 0.9rem;
-        }
-
-        .video-wrapper {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%; border: 0;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', sans-serif; background-color: #f4f8fb; color: #1e293b; transition: background-color 0.25s, color 0.25s; }
+    body.theme-dark { background-color: #0b1320; color: #e2e8f0; }
+    body.theme-dark .glass-card, body.theme-dark .bg-white { background-color: #131f33 !important; color: #f1f5f9 !important; border-color: #1e293b !important; }
+    body.theme-dark .text-slate-800, body.theme-dark .text-slate-700 { color: #f1f5f9 !important; }
+    body.theme-dark .text-slate-500, body.theme-dark .text-slate-600 { color: #94a3b8 !important; }
+    body.theme-dark .bg-slate-50, body.theme-dark .bg-slate-100 { background-color: #1a2942 !important; }
+    body.theme-gold { background-color: #fdf8ee; color: #292014; }
+    body.theme-gold .glass-card { background-color: #fffdf9 !important; border-color: #f3e2c0 !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .step-cell.active { transform: scale(1.04); box-shadow: 0 0 10px rgba(245, 158, 11, 0.65); }
+    .step-cell.playing { outline: 2px solid #ffffff; outline-offset: -2px; }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col selection:bg-paz-200 selection:text-paz-800">
 
-<header>
-    <img src="logo.png" alt="Logo Meu Mundo em Paz" class="logo-topo">
-    <h1>🕊️ Meu mundo em paz</h1>
-    <p>Estudo bíblico, educação, músicas, família, saúde e sabedoria</p>
-    <a href="COLE_AQUI_O_LINK_DO_SEU_BOGGER" target="_blank" class="btn-blogger">🌐 Visitar Meu Blogger</a>
-</header>
+  <!-- ==================== ÁREA PÚBLICA ==================== -->
+  <div id="public-app" class="flex-1 flex flex-col">
+    <!-- Cabeçalho Público -->
+    <header class="bg-gradient-to-r from-paz-800 via-paz-700 to-paz-600 text-white shadow-lg sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 select-none">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shadow-inner border border-white/20">
+            🕊️
+          </div>
+          <div>
+            <h1 id="secret-title-trigger" class="text-lg sm:text-xl font-extrabold tracking-tight cursor-pointer leading-tight">
+              Meu mundo em paz
+            </h1>
+            <p class="text-xs text-sky-100/90">Fé, família, sabedoria e ferramentas diárias</p>
+          </div>
+        </div>
 
-<div class="search-box">
-    <input type="text" id="campoPesquisa" placeholder="🔍 Pesquisa rápida (ex: Bíblia, Gospel, JW, Receitas, Jogos, Canva)...">
-</div>
+        <div class="flex items-center gap-2 flex-wrap justify-end">
+          <button id="public-store-btn" onclick="openPublicStoreModal()" class="hidden bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold px-3 py-2 rounded-xl shadow transition flex items-center gap-1">
+            <span>🛍️</span><span>Loja</span>
+          </button>
+          <button onclick="openPublicGPS()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/20 transition flex items-center gap-1">
+            <span>📍</span><span>GPS</span>
+          </button>
+          <button onclick="openDailyPrayerModal()" class="bg-amber-400 hover:bg-amber-300 text-paz-800 text-xs font-bold px-3 py-2 rounded-xl shadow transition">
+            🙏 Oração
+          </button>
+          <button onclick="openPublicSettingsModal()" title="Definições" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-2.5 py-2 rounded-xl border border-white/20 transition">
+            ⚙️
+          </button>
+        </div>
+      </div>
 
-<div class="categorias" id="menuCategorias">
-    <button class="cat-btn ativo" onclick="filtrarCategoria('Todas', this)">Todas</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Bíblia', this)">📖 Bíblia</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Estudar em Casa', this)">📚 Estudar em Casa</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Orações e Pregações', this)">🙏 Orações e Pregações</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Biblioteca', this)">🏛️ Super Biblioteca</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Família Unida', this)">👨‍👩‍👧‍👦 Família Unida</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Receitas', this)">🥗 Receitas</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Jogos', this)">🎮 Jogos e Brincar</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Higiene e Riqueza Natural', this)">🌿 Higiene e Natureza</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Músicas Religiosas', this)">🎵 Músicas Religiosas</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Vídeos YouTube', this)">▶️ Vídeos YouTube</button>
-    <button class="cat-btn" onclick="filtrarCategoria('Ferramentas e Afiliados', this)">⭐ Ofertas e Ferramentas</button>
-</div>
+      <!-- Barra de Pesquisa e Categorias -->
+      <div class="max-w-6xl mx-auto px-4 pb-3 space-y-2.5">
+        <div class="relative">
+          <input id="public-search" type="text" oninput="renderPublicPrograms()" placeholder="Pesquisar Bíblia, músicas, orações, jogos, receitas, ferramentas..."
+            class="w-full bg-white/15 text-white placeholder-sky-100/80 text-xs sm:text-sm rounded-xl pl-9 pr-4 py-2.5 border border-white/20 focus:outline-none focus:bg-white focus:text-slate-800 focus:placeholder-slate-400 transition" />
+          <span class="absolute left-3 top-2.5 text-sm opacity-80">🔍</span>
+        </div>
+        <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+    </header>
 
-<div class="ad-space" id="anuncio-topo">
-    Espaço reservado para Anúncios Automáticos (Google AdSense)
-</div>
+    <!-- Espaço de Anúncio Topo (Invisível se vazio) -->
+    <div id="public-ad-top" class="max-w-6xl mx-auto w-full px-4 pt-3 empty:hidden"></div>
 
-<main class="container" id="listaConteudos"></main>
-
-<div class="ad-space" id="anuncio-rodape">
-    Espaço reservado para Anúncios e Banners de Afiliados
-</div>
-
-<script>
-    const URL_PLANILHA_CSV = "COLE_AQUI_O_LINK_DA_SUA_PLANILHA_CSV";
-
-    const dadosExemplo = [
-        { Categoria: "Bíblia", Titulo: "Bíblia Online — Testemunhas de Jeová (Tradução do Novo Mundo)", Descricao: "Aceda a todas as versões da Bíblia, estudos e publicações gratuitas no portal oficial.", Tipo: "link", Link: "https://jw.org", BotaoTexto: "Ler Bíblia JW", Imagem: "" },
-        { Categoria: "Músicas Religiosas", Titulo: "Louvor e Adoração Gospel", Descricao: "Música religiosa relaxante para meditação e paz interior.", Tipo: "audio", Link: "https://soundhelix.com", BotaoTexto: "", Imagem: "" },
-        { Categoria: "Vídeos YouTube", Titulo: "Natureza Relaxante e Paz", Descricao: "Vídeo relaxante para estudar e acalmar a mente em família.", Tipo: "video", Link: "https://youtube.com", BotaoTexto: "", Imagem: "" },
-        { Categoria: "Ferramentas e Afiliados", Titulo: "Criar Designs no Canva / Assistente GPT", Descricao: "Ferramentas úteis para estudar em casa e criar projetos.", Tipo: "link", Link: "https://canva.com", BotaoTexto: "Abrir Ferramenta", Imagem: "" },
-        { Categoria: "Receitas", Titulo: "Receitas Saudáveis e Tradicionais", Descricao: "Alimentação natural, higiene alimentar e dicas para uma família saudável.", Tipo: "link", Link: "#", BotaoTexto: "Ver Receitas", Imagem: "" },
-        { Categoria: "Jogos", Titulo: "Jogos Educativos e Relaxantes", Descricao: "Atividades para brincar, exercitar a honestidade e aprender em família.", Tipo: "link", Link: "#", BotaoTexto: "Brincar Agora", Imagem: "" }
-    ];
-
-    let todosItens = [];
-    let categoriaAtual = "Todas";
-
-    function csvParaObjetos(textoCsv) {
-        const linhas = textoCsv.split(/\r?\n/).filter(l => l.trim() !== "");
-        const cabecalhos = linhas[0].split(",").map(h => h.trim().replace(/^"|"$/g, ''));
-        return linhas.slice(1).map(linha => {
-            const valores = linha.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || linha.split(",");
-            let obj = {};
-            cabecalhos.forEach((cab, i) => {
+    <!-- Conteúdo Principal Público -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-5 space-y-6">
+      <!-- Banner de Boas-vindas & Versículo Rápido -->
+      <section class="bg-gradient-to-r from-paz-700 to-paz-500 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block bg-white/20 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Palavra de Serenidade</span>
+          <p id
