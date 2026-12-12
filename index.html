@@ -161,7 +161,7 @@ function openMoneyDashboard(){
   <div style="border:1px solid #e2e8f0;padding:12px;border-radius:16px;"><b>5. 👥 GANHAR COM MUITA GENTE</b><br><span style="font-size:12px;">Manda o APP para 50 pessoas! Cada pessoa manda para mais 50! Quanto mais gente usar, mais dinheiro!</span><br><button onclick="shareAppMoney()" style="background:#059669;color:white;padding:8px 14px;border-radius:12px;font-size:12px;margin-top:6px;">📤 Partilhar APP Agora!</button></div>
   <div style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:16px;"><b>⚠️ Como fazer MUITO dinheiro?</b><br><span style="font-size:12px;">1. Põe música nova toda semana<br>2. Põe produto novo toda semana<br>3. Manda APP para muita gente<br>4. Não desistas! Dinheiro vem com tempo e muita gente!</span></div>
   </div>`);
-}
+}<script>
 function shareAppMoney(){
   let txt='🕊️ Meu mundo em paz - APP Verdadeiro! Biblioteca, Bíblia, Música, Orações, Pregações, Fé e Paz! Baixa aqui: '+window.location.href+' - Vem ganhar paz e aprender!';
   if(navigator.share){navigator.share({title:'Meu mundo em paz',text:txt,url:window.location.href})}else{navigator.clipboard.writeText(txt);alert('Link copiado! Cola no WhatsApp e manda para muita gente!')}
@@ -177,7 +177,7 @@ function openPrivacyPolicy(){
   <b>5. Contacto</b><br>Para dúvidas, usa o Atendimento Automático dentro do APP.<br><br>
   <b>Última atualização: 2026 - Meu mundo em paz - Fé, estudo e tranquilidade</b>
   </div>`);
-}
+}<script>
 function openTermsMoney(){
   openModal('📜 Termos de Uso - Ganhar Dinheiro',
   `<div style="font-size:12px;line-height:1.6;">Ao usar este APP, aceitas: 1. Os conteúdos são para fé, estudo e paz. 2. Ganhos dependem de quantas pessoas usam, ouvem, veem anúncios e compram. Não há garantia de valor fixo. 3. O criador pode mudar preços e conteúdos. 4. Usa com respeito e paz.</div>`);
