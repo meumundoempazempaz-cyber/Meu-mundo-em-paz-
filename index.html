@@ -165,7 +165,1085 @@ function openOnlineBiblesModal(){openModal('📖 Bíblias Online',`<div class="s
 function openPublicSettingsModal(){openModal('⚙️ Definições Públicas',`<p class="text-xs">Definições públicas. O código do passarinho muda só no Privado.</p>`)}
 function openBloggerStudioModal(){openModal('📝 Estúdio Blogger',`<p class="text-xs">Escreve a tua mensagem e publica no site.</p><input id="bs-titulo" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Título"/><textarea id="bs-texto" rows="4" class="w-full border rounded-xl p-2.5 text-xs" placeholder="Mensagem..."></textarea><button onclick="publishBloggerPost()" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl">Publicar</button>`)}
 function publishBloggerPost(){const t=document.getElementById('bs-titulo').value.trim(),c=document.getElementById('bs-texto').value.trim();if(!t||!c)return;items.unshift({id:String(Date.now()),categoria:'Biblioteca',titulo:t,descricao:c.slice(0,120),botao:'Ler',conteudo:c});saveData(ITEMS_KEY,items);closeModal();renderItems();renderPrivateList()}
-renderItems();syncChannelUI();renderPrivateList();
-</script>
+// === DEFINIÇÕES PESSOAIS DE CADA PESSOA - SÓ NO PÚBLICO ===
+function openPublicSettingsModal(){
+  const prefs = JSON.parse(localStorage.getItem('mmp_prefs_pessoal') || '{"tema":"claro","letra":"normal","cartoes":"normal","barra":"mostrar","idioma":"pt"}');
+  openModal('⚙️ Definições Pessoais - Só Para Ti', `
+    <div class="space-y-4 text-xs">
+      <p>Estas definições são só para o teu telemóvel. Não mostram o código do criador nem a localização.</p>
+      <div><b>🎨 Tema:</b><br>
+        <button onclick="salvarPrefsPessoal('tema','claro')" class="bg-white border px-3 py-2 rounded-xl ${prefs.tema==='claro'?'ring-2 ring-blue-500':''}">Claro</button>
+        <button onclick="salvarPrefsPessoal('tema','escuro')" class="bg-slate-900 text-white px-3 py-2 rounded-xl ${prefs.tema==='escuro'?'ring-2 ring-blue-500':''}">Escuro</button>
+        <button onclick="salvarPrefsPessoal('tema','dourado')" class="bg-amber-100 px-3 py-2 rounded-xl ${prefs.tema==='dourado'?'ring-2 ring-blue-500':''}">Dourado</button>
+      </div>
+      <div><b>🔤 Letra:</b><br>
+        <button onclick="salvarPrefsPessoal('letra','normal')" class="bg-slate-100 px-3 py-2 rounded-xl">Normal</button>
+        <button onclick="salvarPrefsPessoal('letra','grande')" class="bg-slate-100 px-3 py-2 rounded-xl">Grande</button>
+      </div>
+      <div><b>📦 Cartões:</b><br>
+        <button onclick="salvarPrefsPessoal('cartoes','normal')" class="bg-slate-100 px-3 py-2 rounded-xl">Normal</button>
+        <button onclick="salvarPrefsPessoal('cartoes','compacto')" class="bg-slate-100 px-3 py-2 rounded-xl">Compacto</button>
+      </div>
+      <div><b>👁️ Barra Rápida:</b><br>
+        <button onclick="salvarPrefsPessoal('barra','mostrar')" class="bg-slate-100 px-3 py-2 rounded-xl">Mostrar</button>
+        <button onclick="salvarPrefsPessoal('barra','esconder')" class="bg-slate-100 px-3 py-2 rounded-xl">Esconder</button>
+      </div>
+      <p class="text-[11px] text-slate-500">Nada aqui mostra o código do criador nem onde ele está. É só para ti!</p>
+    </div>
+  `);
+}
+function salvarPrefsPessoal(chave, valor){
+  const prefs = JSON.parse(localStorage.getItem('mmp_prefs_pessoal') || '{}');
+  prefs[chave] = valor;
+  localStorage.setItem('mmp_prefs_pessoal', JSON.stringify(prefs));
+  aplicarPrefsPessoal();
+  openPublicSettingsModal();
+}
+function aplicarPrefsPessoal(){
+  const prefs = JSON.parse(localStorage.getItem('mmp_prefs_pessoal') || '{}');
+  document.body.style.background = prefs.tema==='escuro' ? '#0b1320' : prefs.tema==='dourado' ? '#fdf8ee' : '#f4f8fb';
+  document.body.style.color = prefs.tema==='escuro' ? '#e2e8f0' : '#1e293b';
+  document.body.style.fontSize = prefs.letra==='grande' ? '1.08rem' : '1rem';
+}
+// === TODAS AS FUNÇÕES A ABRIR - NÃO FALTA NENHUMA ===
+function openJWModal(){ openModal('📘 Bíblia JW / jw.org', `<p class="text-xs">Acesso ao jw.org</p><a href="https://www.jw.org/pt/biblioteca/biblia/" target="_blank" class="bg-indigo-700 text-white text-xs px-4 py-2 rounded-xl inline-block">Abrir JW.org ↗</a>`); }
+function openBloggerStudioModal(){ openModal('📝 Estúdio Blogger', `<p class="text-xs">Escreve a tua mensagem e publica.</p><input id="bs-titulo" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Título"/><textarea id="bs-texto" rows="4" class="w-full border rounded-xl p-2.5 text-xs" placeholder="Mensagem..."></textarea><button onclick="publishBloggerPost()" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl">Publicar</button>`); }
+function publishBloggerPost(){ const t=document.getElementById('bs-titulo').value.trim(), c=document.getElementById('bs-texto').value.trim(); if(!t||!c) return; items.unshift({id:String(Date.now()),categoria:'Biblioteca',titulo:t,descricao:c.slice(0,120),botao:'Ler',conteudo:c}); saveData(ITEMS_KEY,items); closeModal(); renderItems(); renderPrivateList(); }
+function openManageStoreModal(){ openModal('🛍️ Vender - Gerir Loja', `<p class="text-xs">Aqui geres os teus produtos para vender no público.</p><div class="border rounded-2xl p-3"><b class="text-sm">Caderno de Estudo e Paz</b><p class="text-xs">Modelo para anotações.</p></div>`); }
+function openStoreModal(){ openModal('🛍️ Loja', `<div class="border rounded-2xl p-3"><b class="text-sm">Caderno de Estudo e Paz</b><p class="text-xs">Modelo para anotações.</p><button class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-xl mt-1">Comprar</button></div>`); }
+function openGPSModal(){ openModal('📍 GPS', `<p class="text-xs">GPS - Encontra lugares de paz perto de ti.</p><a href="https://www.google.com/maps/search/igreja+perto+de+mim" target="_blank" class="bg-slate-800 text-white text-xs px-4 py-2 rounded-xl inline-block">Abrir Mapa ↗</a>`); }
+function openPrayerModal(){ openModal('🙏 Oração', `<p class="text-xs">Senhor, dá-nos paz, sabedoria e paciência hoje. Amém.</p><button onclick="speakText('Senhor, dá-nos paz, sabedoria e paciência hoje. Amém.')" class="bg-amber-400 text-xs px-3 py-1.5 rounded-xl font-bold">🔊 Ouvir Oração</button>`); }
+function openBreathingModal(){ openModal('🌬️ Respiração Calma', `<p class="text-xs text-center">Inspira 4s • Segura 4s • Expira 4s</p><button onclick="speakText('Inspira devagar. Segura. Expira lentamente.')" class="bg-cyan-700 text-white text-xs px-4 py-2 rounded-xl">▶ Iniciar</button>`); }
+function openCalmVideosModal(){ openModal('▶️ Vídeos Calmos', `<input id="yt-q" class="w-full border rounded-xl px-3 py-2 text-xs" value="musica calma oracao fe paz"/><button onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(document.getElementById('yt-q').value),'_blank')" class="bg-rose-600 text-white text-xs px-4 py-2 rounded-xl mt-2">Pesquisar no YouTube ↗</button>`); }
+function openOnlineBiblesModal(){ openModal('📖 Bíblias Online', `<a href="https://www.bibliaonline.com.br/" target="_blank" class="block border rounded-xl p-3 text-xs font-bold">📖 Bíblia Online ↗</a><a href="https://www.jw.org/pt/biblioteca/biblia/" target="_blank" class="block border rounded-xl p-3 text-xs font-bold">📘 JW.org ↗</a>`); }
+function openPublicSettingsModal(){ openPublicSettingsModalPessoal(); }
+function openPublishItemModal(){ openModal('➕ Publicar Novo', `<input id="pub-titulo" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Título"/><select id="pub-cat" class="w-full border rounded-xl px-3 py-2 text-xs">${CATEGORIES.filter(c=>c!=='Todos').map(c=>`<option>${c}</option>`).join('')}</select><textarea id="pub-conteudo" rows="5" class="w-full border rounded-xl p-2.5 text-xs" placeholder="Conteúdo..."></textarea><button onclick="publishItem()" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl">Publicar</button>`); }
+function openFLStudioModal(){ openModal('🎹 Áudios / MP3', `<input id="fl-nome" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Nome da faixa"/><input id="fl-url" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="https://...mp3"/><button onclick="addTrack()" class="bg-amber-500 text-xs px-4 py-2 rounded-xl font-bold">➕ Adicionar Faixa</button>`); }
+function openQAManagerModal(){ openModal('💬 P&R Auto - Só no Privado', `<p class="text-xs">Aqui geres as perguntas.</p><input id="qa-nova-q" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Nova pergunta"/><textarea id="qa-nova-a" class="w-full border rounded-xl p-2.5 text-xs" placeholder="Resposta..."></textarea><button onclick="addQA()" class="bg-indigo-600 text-white text-xs px-4 py-2 rounded-xl">Adicionar</button><div>${qaList.map((q,i)=>`<div class="border rounded-xl p-2 text-xs flex justify-between"><span>${escapeHtml(q.q)}</span><button onclick="delQA(${i})" class="text-rose-600">Apagar</button></div>`).join('')}</div>`); }
+f
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-2: #eaf0ec;
+      --text: #18221d;
+      --muted: #52635a;
+      --accent: #2e6f58;
+      --accent-text: #ffffff;
+      --border: #d5e0d9;
+      --danger: #b42318;
+      --font-scale: 1;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0f1512;
+      --surface: #18211c;
+      --surface-2: #222e28;
+      --text: #edf3ef;
+      --muted: #9eb0a6;
+      --accent: #4aa382;
+      --accent-text: #0b1410;
+      --border: #2b3a32;
+    }
+
+    body[data-theme="gold"] {
+      --bg: #faf6ee;
+      --surface: #fffdf9;
+      --surface-2: #f2ead9;
+      --text: #261e12;
+      --muted: #6b5b43;
+      --accent: #9c6b19;
+      --accent-text: #ffffff;
+      --border: #e3d5ba;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button, select, input, textarea {
+      font: inherit;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 16px 48px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+    }
+
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .tag-new {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card-desc {
+      margin: 0 0 12px;
+      white-space: pre-line;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    a.link-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .ad-slot {
+      border: 1px dashed var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .ad-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .admin-panel {
+      border: 2px solid var(--accent);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .item-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--surface-2);
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .badge-on {
+      background: #d1fadf;
+      color: #027a48;
+    }
+
+    .badge-off {
+      background: #fee4e2;
+      color: #b42318;
+    }
+
+    .game-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .secret-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.82rem;
+      padding: 4px 6px;
+    }
+  </style>
+</head>
+<body data-theme="peace">
+  <header>
+    <div class="header-inner">
+      <div>
+        <div id="brandTitle" class="brand" title="Toque 5 vezes para acesso privado">Meu Mundo em Paz</div>
+        <div class="brand-sub">Espaço de música, fé, ferramentas e partilha</div>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn" data-set-theme="peace">Paz</button>
+        <button class="btn" data-set-theme="dark">Escuro</button>
+        <button class="btn" data-set-theme="gold">Dourado</button>
+        <button id="fontDownBtn" class="btn" type="button" title="Diminuir letra">A-</button>
+        <button id="fontUpBtn" class="btn" type="button" title="Aumentar letra">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Secções públicas">
+      <button class="tab-btn active" data-tab="novidades">Novidades & Fé</button>
+      <button class="tab-btn" data-tab="musica">Músicas & Áudios</button>
+      <button class="tab-btn" data-tab="ferramentas">Ferramentas & Links</button>
+      <button class="tab-btn" data-tab="jogos">Jogos Simples</button>
+      <button class="tab-btn" data-tab="gps">GPS & Partilha</button>
+    </nav>
+
+    <div id="publicFeed"></div>
+
+    <!-- Área Privada -->
+    <section id="adminSection" class="admin-panel hidden" aria-label="Área privada">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h2 style="margin:0;">Área Privada de Gestão</h2>
+        <button id="lockAdminBtn" class="btn" type="button">Sair da área privada</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.88rem;">
+        Crie itens, ligue ou desligue funções e blocos de afiliados/destaques. Para publicar para outros visitantes no GitHub, clique em <strong>Gerar dados.json</strong>, copie e guarde no ficheiro <code>dados.json</code> do repositório.
+      </p>
+
+      <h3>Adicionar novo programa / item</h3>
+      <form id="addItemForm">
+        <div class="grid-form">
+          <div>
+            <label>Secção</label>
+            <select id="itemCategory">
+              <option value="novidades">Novidades & Fé</option>
+              <option value="musica">Músicas & Áudios</option>
+              <option value="ferramentas">Ferramentas & Links</option>
+            </select>
+          </div>
+          <div>
+            <label>Título</label>
+            <input id="itemTitle" type="text" placeholder="Ex.: Oração do Dia / Faixa WAV" required />
+          </div>
+          <div>
+            <label>URL de Áudio (.wav / .mp3) ou Link</label>
+            <input id="itemUrl" type="url" placeholder="https://..." />
+          </div>
+          <div>
+            <label>Estado inicial</label>
+            <select id="itemActive">
+              <option value="true">Ativo (visível no público)</option>
+              <option value="false">Inativo (oculto no público)</option>
+            </select>
+          </div>
+          <div>
+            <label>Etiqueta Novidade</label>
+            <select id="itemIsNew">
+              <option value="true">Sim (mostrar Novidade)</option>
+              <option value="false">Não</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Texto / Descrição</label>
+          <textarea id="itemDesc" placeholder="Escreva a mensagem, leitura ou descrição..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar item</button>
+      </form>
+
+      <h3 style="margin-top:22px;">Adicionar novo bloco de link / afiliado</h3>
+      <form id="addAdForm">
+        <div class="grid-form">
+          <div>
+            <label>Título do bloco</label>
+            <input id="adTitle" type="text" placeholder="Ex.: Parceria / Link de Afiliado" required />
+          </div>
+          <div>
+            <label>URL do link</label>
+            <input id="adUrl" type="url" placeholder="https://..." />
+          </div>
+          <div>
+            <label>Texto do botão</label>
+            <input id="adCta" type="text" placeholder="Ex.: Abrir" value="Abrir" />
+          </div>
+          <div>
+            <label>Estado inicial</label>
+            <select id="adActive">
+              <option value="false">Desligado</option>
+              <option value="true">Ligado</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Descrição curta</label>
+          <input id="adText" type="text" placeholder="Descrição breve do link ou destaque..." />
+        </div>
+        <button type="submit" class="btn">Adicionar bloco de link</button>
+      </form>
+
+      <h3 style="margin-top:22px;">Interruptores de links, afiliados e destaques</h3>
+      <div id="adToggles"></div>
+
+      <h3 style="margin-top:22px;">Itens existentes</h3>
+      <div id="adminItemsList"></div>
+
+      <h3 style="margin-top:22px;">PIN e sincronização via dados.json</h3>
+      <div class="grid-form">
+        <div>
+          <label>Novo PIN privado</label>
+          <input id="newPinInput" type="password" placeholder="Mínimo 4 caracteres" />
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button id="savePinBtn" type="button" class="btn">Atualizar PIN</button>
+        </div>
+      </div>
+
+      <div class="card-actions" style="margin-top:12px;">
+        <button id="exportJsonBtn" type="button" class="btn btn-primary">Gerar dados.json</button>
+        <button id="copyJsonBtn" type="button" class="btn">Copiar JSON</button>
+        <label class="btn" style="margin:0;">
+          Carregar JSON local
+          <input id="importJsonInput" type="file" accept="application/json" style="display:none;" />
+        </label>
+      </div>
+      <textarea id="jsonPreview" style="margin-top:10px;" placeholder="Clique em 'Gerar dados.json' para exportar a configuração..."></textarea>
+    </section>
+  </main>
+
+  <footer>
+    <span>Meu Mundo em Paz</span>
+    <button id="secretAccessBtn" class="secret-btn" type="button">Acesso privado</button>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "meu_mundo_em_paz_state_v4";
+    const PIN_KEY = "meu_mundo_em_paz_pin_v4";
+
+    const DEFAULT_STATE = {
+      theme: "peace",
+      fontScale: 1,
+      activeTab: "novidades",
+      ads: [
+        {
+          id: "ad-1",
+          title: "Parceria / Link em Destaque",
+          text: "Controle este bloco com o interruptor na área privada.",
+          url: "https://example.com",
+          cta: "Abrir",
+          active: false
+        }
+      ],
+      items: [
+        {
+          id: "item-1",
+          category: "novidades",
+          title: "Oração e Reflexão do Dia",
+          desc: "Que o teu dia comece com calma, gratidão e sabedoria. Respira fundo, foca no que importa e partilha paz.",
+          url: "",
+          isNew: true,
+          active: true
+        },
+        {
+          id: "item-2",
+          category: "musica",
+          title: "Faixa de Áudio / Música",
+          desc: "Coloque aqui o link direto para o seu ficheiro .wav ou .mp3 hospedado online para ouvir e descarregar.",
+          url: "",
+          isNew: false,
+          active: true
+        },
+        {
+          id: "item-3",
+          category: "ferramentas",
+          title: "Ferramenta / Link Útil",
+          desc: "Adicione aqui links organizados ou afiliados a partir da área privada.",
+          url: "https://example.com",
+          isNew: false,
+          active: true
+        }
+      ]
+    };
+
+    const REFLECTION_CARDS = [
+      "A paz interior cresce quando escolhemos responder com calma em vez de pressa.",
+      "Um passo pequeno feito hoje vale mais do que um plano perfeito adiado para amanhã.",
+      "Gratidão simples transforma rotinas difíceis em momentos de clareza.",
+      "Cuidar da mente e da família é construir um abrigo firme para dias exigentes."
+    ];
+
+    function getPin() {
+      return localStorage.getItem(PIN_KEY) || "2026";
+    }
+
+    function normalizeState(parsed = {}) {
+      const scale = Number(parsed.fontScale);
+      return {
+        theme: ["peace", "dark", "gold"].includes(parsed.theme) ? parsed.theme : "peace",
+        fontScale: Number.isFinite(scale) && scale >= 0.85 && scale <= 1.35 ? scale : 1,
+        activeTab: ["novidades", "musica", "ferramentas", "jogos", "gps"].includes(parsed.activeTab)
+          ? parsed.activeTab
+          : "novidades",
+        ads: Array.isArray(parsed.ads) ? parsed.ads : structuredClone(DEFAULT_STATE.ads),
+        items: Array.isArray(parsed.items) ? parsed.items : structuredClone(DEFAULT_STATE.items)
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return normalizeState(JSON.parse(raw));
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadLocalState();
+    let adminUnlocked = false;
+    let tapCount = 0;
+    let tapTimer = null;
+    let lastCoords = null;
+
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyVisualSettings() {
+      document.body.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function isSafeHttpUrl(url = "") {
+      try {
+        const parsed = new URL(url.trim());
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function isAudioUrl(url = "") {
+      return /\.(mp3|wav|ogg|m4a)(\?.*)?$/i.test(url.trim());
+    }
+
+    function renderTabs() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+    }
+
+    function renderGamesSection() {
+      return `
+        <article class="card">
+          <div class="card-meta">JOGOS SIMPLES & REFLEXÃO</div>
+          <h3 class="card-title">Cartão de Paz & Calma</h3>
+          <p class="card-desc">Gere uma mensagem curta de reflexão ou faça uma pausa de respiração de 1 minuto.</p>
+          <div class="card-actions">
+            <button id="nextQuoteBtn" class="btn btn-primary" type="button">Nova mensagem de paz</button>
+            <button id="breathTimerBtn" class="btn" type="button">Iniciar pausa de 60s</button>
+          </div>
+          <div id="gameOutput" class="game-box" style="margin-top:12px;">
+            ${escapeHtml(REFLECTION_CARDS[0])}
+          </div>
+        </article>
+      `;
+    }
+
+    function bindGamesEvents() {
+      const quoteBtn = document.getElementById("nextQuoteBtn");
+      const breathBtn = document.getElementById("breathTimerBtn");
+      const out = document.getElementById("gameOutput");
+      if (!quoteBtn || !breathBtn || !out) return;
+
+      let idx = 0;
+      let timerId = null;
+
+      quoteBtn.addEventListener("click", () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        idx = (idx + 1) % REFLECTION_CARDS.length;
+        out.textContent = REFLECTION_CARDS[idx];
+      });
+
+      breathBtn.addEventListener("click", () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        let remaining = 60;
+        out.textContent = `Respiração calma: ${remaining}s restantes. Inspire devagar e solte o ar sem pressa.`;
+        timerId = setInterval(() => {
+          remaining -= 1;
+          if (remaining <= 0) {
+            clearInterval(timerId);
+            timerId = null;
+            out.textContent = "Pausa concluída. Que siga com tranquilidade.";
+          } else {
+            out.textContent = `Respiração calma: ${remaining}s restantes. Inspire devagar e solte o ar sem pressa.`;
+          }
+        }, 1000);
+      });
+    }
+
+    function renderGpsSection() {
+      return `
+        <article class="card">
+          <div class="card-meta">LOCALIZAÇÃO & PARTILHA</div>
+          <h3 class="card-title">GPS e Partilha Rápida</h3>
+          <p class="card-desc">Obtenha a sua localização atual no navegador e partilhe facilmente no WhatsApp.</p>
+          <div class="card-actions">
+            <button id="getLocationBtn" class="btn btn-primary" type="button">Obter localização</button>
+            <button id="shareWhatsAppBtn" class="btn" type="button" disabled>Partilhar no WhatsApp</button>
+          </div>
+          <p id="gpsStatus" class="card-desc" style="margin-top:12px; margin-bottom:0; color:var(--muted);">
+            Aguardando permissão de localização...
+          </p>
+        </article>
+      `;
+    }
+
+    function bindGpsEvents() {
+      const getBtn = document.getElementById("getLocationBtn");
+      const shareBtn = document.getElementById("shareWhatsAppBtn");
+      const statusEl = document.getElementById("gpsStatus");
+      if (!getBtn || !shareBtn || !statusEl) return;
+
+      getBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          statusEl.textContent = "Este navegador não suporta geolocalização.";
+          return;
+        }
+        statusEl.textContent = "A obter localização...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const { latitude, longitude } = pos.coords;
+            lastCoords = { lat: latitude.toFixed(6), lng: longitude.toFixed(6) };
+            const mapsUrl = `https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lng}`;
+            statusEl.innerHTML = `Coordenadas: <strong>${lastCoords.lat}, ${lastCoords.lng}</strong> — <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Ver no mapa</a>`;
+            shareBtn.disabled = false;
+          },
+          () => {
+            statusEl.textContent = "Não foi possível obter a localização. Verifique as permissões do navegador.";
+          }
+        );
+      });
+
+      shareBtn.addEventListener("click", () => {
+        if (!lastCoords) return;
+        const mapsUrl = `https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lng}`;
+        const text = encodeURIComponent(`Minha localização (Meu Mundo em Paz): ${mapsUrl}`);
+        window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    function renderPublicFeed() {
+      const feed = document.getElementById("publicFeed");
+      let html = "";
+
+      if (state.activeTab === "gps") {
+        html += renderGpsSection();
+      } else if (state.activeTab === "jogos") {
+        html += renderGamesSection();
+      } else {
+        const visibleItems = state.items.filter(
+          (item) => item.active && item.category === state.activeTab
+        );
+
+        if (visibleItems.length === 0) {
+          html += `<div class="card"><p class="card-desc" style="margin:0; color:var(--muted);">Nenhum item ativo nesta secção de momento.</p></div>`;
+        } else {
+          for (const item of visibleItems) {
+            const safeUrl = isSafeHttpUrl(item.url) ? item.url.trim() : "";
+            const audioBlock = safeUrl && isAudioUrl(safeUrl)
+              ? `
+                <audio controls preload="none" src="${escapeHtml(safeUrl)}"></audio>
+                <div style="margin-top:8px;">
+                  <a class="link-btn" href="${escapeHtml(safeUrl)}" download>Descarregar áudio</a>
+                </div>
+              `
+              : "";
+
+            const linkBlock = safeUrl && !isAudioUrl(safeUrl)
+              ? `<div class="card-actions"><a class="link-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Abrir link</a></div>`
+              : "";
+
+            const newTag = item.isNew ? `<span class="tag-new">Novidade</span>` : "";
+
+            html += `
+              <article class="card">
+                <div class="card-meta"><span>${escapeHtml(item.category.toUpperCase())}</span>${newTag}</div>
+                <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                <p class="card-desc">${escapeHtml(item.desc)}</p>
+                ${audioBlock}
+                ${linkBlock}
+              </article>
+            `;
+          }
+        }
+      }
+
+      const activeAds = state.ads.filter((ad) => ad.active);
+      for (const ad of activeAds) {
+        const safeAdUrl = isSafeHttpUrl(ad.url) ? ad.url.trim() : "";
+        html += `
+          <aside class="ad-slot">
+            <div class="ad-label">Destaque / Parceria</div>
+            <strong>${escapeHtml(ad.title)}</strong>
+            <p style="margin:4px 0 8px;">${escapeHtml(ad.text)}</p>
+            ${safeAdUrl ? `<a class="link-btn" href="${escapeHtml(safeAdUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ad.cta || "Abrir")}</a>` : ""}
+          </aside>
+        `;
+      }
+
+      feed.innerHTML = html;
+      if (state.activeTab === "gps") bindGpsEvents();
+      if (state.activeTab === "jogos") bindGamesEvents();
+    }
+
+    function renderAdmin() {
+      const section = document.getElementById("adminSection");
+      section.classList.toggle("hidden", !adminUnlocked);
+      if (!adminUnlocked) return;
+
+      const adToggles = document.getElementById("adToggles");
+      adToggles.innerHTML = state.ads.map((ad) => `
+        <div class="item-row">
+          <div>
+            <strong>${escapeHtml(ad.title)}</strong>
+            <span class="badge ${ad.active ? "badge-on" : "badge-off"}">${ad.active ? "ATIVO" : "INATIVO"}</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="btn" onclick="toggleAd('${escapeHtml(ad.id)}')">
+              ${ad.active ? "Desligar" : "Ligar"}
+            </button>
+            <button type="button" class="btn btn-danger" onclick="deleteAd('${escapeHtml(ad.id)}')">Remover</button>
+          </div>
+        </div>
+      `).join("");
+
+      const list = document.getElementById("adminItemsList");
+      list.innerHTML = state.items.map((item) => `
+        <div class="item-row">
+          <div>
+            <strong>${escapeHtml(item.title)}</strong>
+            <div style="font-size:0.8rem; color:var(--muted);">Secção: ${escapeHtml(item.category)}${item.isNew ? " • Novidade" : ""}</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="badge ${item.active ? "badge-on" : "badge-off"}">${item.active ? "ATIVO" : "INATIVO"}</span>
+            <button type="button" class="btn" onclick="toggleItem('${escapeHtml(item.id)}')">${item.active ? "Desligar" : "Ligar"}</button>
+            <button type="button" class="btn" onclick="toggleNewTag('${escapeHtml(item.id)}')">${item.isNew ? "Tirar Novidade" : "Marcar Novidade"}</button>
+            <button type="button" class="btn btn-danger" onclick="deleteItem('${escapeHtml(item.id)}')">Remover</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.toggleItem = function(id) {
+      const target = state.items.find((i) => i.id === id);
+      if (!target) return;
+      target.active = !target.active;
+      saveLocalState();
+      renderPublicFeed();
+      renderAdmin();
+    };
+
+    window.toggleNewTag = function(id) {
+      const target = state.items.find((i) => i.id === id);
+      if (!target) return;
+      target.isNew = !target.isNew;
+      saveLocalState();
+      renderPublicFeed();
+      renderAdmin();
+    };
+
+    window.deleteItem = function(id) {
+      state.items = state.items.filter((i) => i.id !== id);
+      saveLocalState();
+      renderPublicFeed();
+      renderAdmin();
+    };
+
+    window.toggleAd = function(id) {
+      const target = state.ads.find((a) => a.id === id);
+      if (!target) return;
+      target.active = !target.active;
+      saveLocalState();
+      renderPublicFeed();
+      renderAdmin();
+    };
+
+    window.deleteAd = function(id) {
+      state.ads = state.ads.filter((a) => a.id !== id);
+      saveLocalState();
+      renderPublicFeed();
+      renderAdmin();
+    };
+
+    function requestPrivateAccess() {
+      const entered = prompt("Introduza o PIN da área privada:");
+      if (entered === null) return;
+      if (entered === getPin()) {
+        adminUnlocked = true;
+        renderAdmin();
+        document.getElementById("adminSection").scrollIntoView({ behavior: "smooth" });
+      } else {
+        alert("PIN incorreto.");
+      }
+    }
+
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.theme = btn.dataset.setTheme;
+        saveLocalState();
+        applyVisualSettings();
+      });
+    });
+
+    document.getElementById("fontDownBtn").addEventListener("click", () => {
+      state.fontScale = Math.max(0.85, Number((state.fontScale - 0.05).toFixed(2)));
+      saveLocalState();
+      applyVisualSettings();
+    });
+
+    document.getElementById("fontUpBtn").addEventListener("click", () => {
+      state.fontScale = Math.min(1.35, Number((state.fontScale + 0.05).toFixed(2)));
+      saveLocalState();
+      applyVisualSettings();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        saveLocalState();
+        renderTabs();
+        renderPublicFeed();
+      });
+    });
+
+    document.getElementById("brandTitle").addEventListener("click", () => {
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        requestPrivateAccess();
+      }
+    });
+
+    document.getElementById("secretAccessBtn").addEventListener("click", requestPrivateAccess);
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      adminUnlocked = false;
+      renderAdmin();
+    });
+
+    document.getElementById("addItemForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rawUrl = document.getElementById("itemUrl").value.trim();
+      if (rawUrl && !isSafeHttpUrl(rawUrl)) {
+        alert("Introduza um URL válido começado por https:// ou http://.");
+        return;
+      }
+      const newItem = {
+        id: "item-" + Date.now(),
+        category: document.getElementById("itemCategory").value,
+        title: document.getElementById("itemTitle").value.trim(),
+        url: rawUrl,
+        desc: document.getElementById("itemDesc").value.trim(),
+        isNew: document.getElementById("itemIsNew").value === "true",
+        active: document.getElementById("itemActive").value === "true"
+      };
+      state.items.unshift(newItem);
+      saveLocalState();
+      e.target.reset();
+      renderPublicFeed();
+      renderAdmin();
+    });
+
+    document.getElementById("addAdForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rawAdUrl = document.getElementById("adUrl").value.trim();
+      if (rawAdUrl && !isSafeHttpUrl(rawAdUrl)) {
+        alert("Introduza um URL válido começado por https:// ou http://.");
+        return;
+      }
+      const newAd = {
+        id: "ad-" + Date.now(),
+        title: document.getElementById("adTitle").value.trim(),
+        text: document.getElementById("adText").value.trim(),
+        url: rawAdUrl,
+        cta: document.getElementById("adCta").value.trim() || "Abrir",
+        active: document.getElementById("adActive").value === "true"
+      };
+      state.ads.unshift(newAd);
+      saveLocalState();
+      e.target.reset();
+      document.getElementById("adCta").value = "Abrir";
+      renderPublicFeed();
+      renderAdmin();
+    });
+
+    document.getElementById("savePinBtn").addEventListener("click", () => {
+      const nextPin = document.getElementById("newPinInput").value.trim();
+      if (nextPin.length < 4) {
+        alert("Escolha um PIN com pelo menos 4 caracteres.");
+        return;
+      }
+      localStorage.setItem(PIN_KEY, nextPin);
+      document.getElementById("newPinInput").value = "";
+      alert("PIN atualizado neste dispositivo.");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = {
+        items: state.items,
+        ads: state.ads
+      };
+      document.getElementById("jsonPreview").value = JSON.stringify(payload, null, 2);
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      const box = document.getElementById("jsonPreview");
+      if (!box.value.trim()) {
+        box.value = JSON.stringify({ items: state.items, ads: state.ads }, null, 2);
+      }
+      try {
+        await navigator.clipboard.writeText(box.value);
+        alert("JSON copiado!");
+      } catch {
+        box.select();
+        document.execCommand("copy");
+        alert("JSON selecionado para cópia.");
+      }
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          if (!Array.isArray(imported.items) || !Array.isArray(imported.ads)) {
+            alert("JSON inválido.");
+            return;
+          }
+          state = normalizeState({ ...state, ...imported });
+          saveLocalState();
+          applyVisualSettings();
+          renderTabs();
+          renderPublicFeed();
+          renderAdmin();
+          alert("Dados carregados com sucesso.");
+        } catch {
+          alert("Não foi possível ler o ficheiro JSON.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    async function syncRemoteJsonIfAvailable() {
+      try {
+        const res = await fetch(`./dados.json?ts=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!Array.isArray(remote.items) || !Array.isArray(remote.ads)) return;
+        state = normalizeState({
+          ...state,
+          items: remote.items,
+          ads: remote.ads
+        });
+        saveLocalState();
+        renderPublicFeed();
+        renderAdmin();
+      } catch {
+        // Mantém o estado local caso dados.json ainda não exista no repositório
+      }
+    }
+
+    applyVisualSettings();
+    renderTabs();
+    renderPublicFeed();
+    renderAdmin();
+    syncRemoteJsonIfAvailable();
+  </script>
 </body>
 </html>
+
