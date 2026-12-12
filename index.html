@@ -143,7 +143,90 @@ function openTopEntry(t){if(t==='ler')selectedCategory='Textos';if(t==='jogar')s
 function openPrayers500Modal(){openModal('🙏 500 Orações - Cada Uma com Voz, Volume, Duração e Verso no Fim',`<input id="search-500" oninput="render500List('Oracao')" placeholder="Procurar oração 1 até 500..." class="w-full border rounded-xl px-3 py-2 text-xs"><div class="text-xs">Mostrando 500 orações - Espaço Ilimitado! Cada oração tem voz, volume, pausar, voltar, ir, duração.</div><div id="list-500" class="space-y-2"></div>${audioControlsHTML()}`);render500List('Oracao')}
 function openPreachings500Modal(){openModal('📖 500 Pregações - Cada Uma com Voz, Volume, Duração e Verso no Fim',`<input id="search-500" oninput="render500List('Pregacao')" placeholder="Procurar pregação 1 até 500..." class="w-full border rounded-xl px-3 py-2 text-xs"><div class="text-xs">Mostrando 500 pregações - Espaço Ilimitado!</div><div id="list-500" class="space-y-2"></div>${audioControlsHTML()}`);render500List('Pregacao')}
 function render500List(type){const q=(document.getElementById('search-500')?.value||'').toLowerCase();let arr=type==='Oracao'?PRAYERS500:PREACH500;if(q)arr=arr.filter(x=>(x.titulo+x.conteudo).toLowerCase().includes(q));const el=document.getElementById('list-500');if(!el)return;el.innerHTML=arr.slice(0,50).map(x=>`<div class="border rounded-2xl p-3 bg-slate-50"><b class="text-xs">${escapeHtml(x.titulo)} - ⏱ ${x.duracao}</b><p class="text-xs whitespace-pre-line mt-1">${escapeHtml(x.conteudo)}</p><div class="flex gap-1 flex-wrap mt-2"><button onclick="speakText('${escapeAttr(x.conteudo.slice(0,800))}')" class="bg-[#155882] text-white text-xs px-2.5 py-1.5 rounded-lg">▶ Play - Voz</button><button onclick="pauseAllAudio()" class="bg-amber-400 text-xs px-2.5 py-1.5 rounded-lg">⏸ Pausar</button><button onclick="prevTrack()" class="bg-slate-200 text-xs px-2.5 py-1.5 rounded-lg">⏮ Voltar</button><button onclick="nextTrack()" class="bg-slate-200 text-xs px-2.5 py-1.5 rounded-lg">⏭ Ir</button><button onclick="toggleRepeat()" class="bg-purple-600 text-white text-xs px-2.5 py-1.5 rounded-lg">🔁 Repetir</button></div><label class="text-xs">🔊 Volume <input type="range" min="0" max="100" value="80" oninput="setGlobalVolume(this.value)" class="w-20"></label></div>`).join('')+`<p class="text-xs text-center">Mostrando 50 de ${arr.length} - Escreve número para procurar - Ex: Oração 250</p>`}
-renderItems();syncChannelUI();renderPrivateList();aplicarPrefsPessoal();syncBusinessUI();renderDistList();
+<!-- APP VERDADEIRO - BEM PREPARADO PARA FAZER DINHEIRO -->
+<div style="position:fixed;bottom:80px;right:10px;z-index:9998;display:flex;flex-direction:column;gap:8px;">
+<button onclick="openMoneyDashboard()" style="background:#059669;color:white;padding:12px 16px;border-radius:20px;font-weight:bold;border:none;box-shadow:0 4px 15px rgba(0,0,0,0.3);font-size:13px;">💰 GANHAR DINHEIRO</button>
+<button onclick="openPrivacyPolicy()" style="background:white;color:#333;padding:8px 12px;border-radius:20px;font-size:11px;border:1px solid #ddd;">🔒 Privacidade</button>
+</div>
+<script>
+function openMoneyDashboard(){
+  let ganhos = JSON.parse(localStorage.getItem('mmp_v3_ganhos')||localStorage.getItem('mmp_final_ganhos2')||'{"total":0,"escutas":0}');
+  openModal('💰 APP VERDADEIRO - Centro de Ganhar Dinheiro - BEM PREPARADO',
+  `<div style="display:flex;flex-direction:column;gap:12px;font-size:13px;">
+  <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:14px;border-radius:16px;"><b style="font-size:16px;">💰 Teus Ganhos Até Agora: ${ganhos.total} MT</b><br><span>${ganhos.escutas} escutas / vendas</span><br><span style="font-size:11px;">Cada escuta, cada venda, cada anúncio = dinheiro para ti!</span></div>
+  <div style="border:1px solid #e2e8f0;padding:12px;border-radius:16px;"><b>1. 🎵 VENDER MÚSICA - Distribuição</b><br><span style="font-size:12px;">Vai no Privado > Distribuição & Ganhos > Põe tua música + Distribuidor + Preço. Quem escutar, tu ganhas!</span><br><button onclick="closeModal();openDistribuicaoModal()" style="background:#7c3aed;color:white;padding:8px 14px;border-radius:12px;font-size:12px;margin-top:6px;">Ir para Distribuição ➜</button></div>
+  <div style="border:1px solid #e2e8f0;padding:12px;border-radius:16px;"><b>2. 🛍️ VENDER PRODUTOS - Loja / Botão GIF</b><br><span style="font-size:12px;">Vai no Privado > Minha Página de Negócio > Escreve Título + Preço + Link. Liga o botão! Aparece no público!</span></div>
+  <div style="border:1px solid #e2e8f0;padding:12px;border-radius:16px;"><b>3. 📢 GANHAR COM ANÚNCIOS - AdSense / Adsterra / AdMob</b><br><span style="font-size:12px;">Vai no Privado > Códigos, Links, Afiliados > Cola teu código AdSense ou Adsterra. Liga! Cada pessoa que vê, tu ganhas!</span></div>
+  <div style="border:1px solid #e2e8f0;padding:12px;border-radius:16px;"><b>4. 🔗 GANHAR COM AFILIADOS</b><br><span style="font-size:12px;">Vai no Privado > Afiliado > Põe Nome + Link + Preço. Aparece em 'Tudo online aprenda mais'. Quem comprar pelo teu link, tu ganhas!</span></div>
+  <div style="border:1px solid #e2e8f0;padding:12px;border-radius:16px;"><b>5. 👥 GANHAR COM MUITA GENTE</b><br><span style="font-size:12px;">Manda o APP para 50 pessoas! Cada pessoa manda para mais 50! Quanto mais gente usar, mais dinheiro!</span><br><button onclick="shareAppMoney()" style="background:#059669;color:white;padding:8px 14px;border-radius:12px;font-size:12px;margin-top:6px;">📤 Partilhar APP Agora!</button></div>
+  <div style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:16px;"><b>⚠️ Como fazer MUITO dinheiro?</b><br><span style="font-size:12px;">1. Põe música nova toda semana<br>2. Põe produto novo toda semana<br>3. Manda APP para muita gente<br>4. Não desistas! Dinheiro vem com tempo e muita gente!</span></div>
+  </div>`);
+}
+function shareAppMoney(){
+  let txt='🕊️ Meu mundo em paz - APP Verdadeiro! Biblioteca, Bíblia, Música, Orações, Pregações, Fé e Paz! Baixa aqui: '+window.location.href+' - Vem ganhar paz e aprender!';
+  if(navigator.share){navigator.share({title:'Meu mundo em paz',text:txt,url:window.location.href})}else{navigator.clipboard.writeText(txt);alert('Link copiado! Cola no WhatsApp e manda para muita gente!')}
+}
+function openPrivacyPolicy(){
+  openModal('🔒 Política de Privacidade - APP Verdadeiro - Bem Preparado',
+  `<div style="font-size:12px;line-height:1.6;">
+  <b>Meu mundo em paz - Política de Privacidade</b><br><br>
+  <b>1. O que recolhemos?</b><br>Este APP não recolhe nome, telefone, localização ou dados do criador. O que tu guardas (músicas, textos) fica só no teu telemóvel.<br><br>
+  <b>2. Anúncios e Afiliados</b><br>Este APP pode mostrar anúncios (AdSense, Adsterra, AdMob) e links de afiliados. Quando clicas, podes ir para outro site. Esse site tem a sua própria política.<br><br>
+  <b>3. Compras</b><br>Quando compras um produto, a compra é feita no site do vendedor (loja, WhatsApp Business). Nós não vemos teu cartão.<br><br>
+  <b>4. Crianças</b><br>Este APP é para adultos e famílias. Não é feito para crianças sozinhas.<br><br>
+  <b>5. Contacto</b><br>Para dúvidas, usa o Atendimento Automático dentro do APP.<br><br>
+  <b>Última atualização: 2026 - Meu mundo em paz - Fé, estudo e tranquilidade</b>
+  </div>`);
+}
+function openTermsMoney(){
+  openModal('📜 Termos de Uso - Ganhar Dinheiro',
+  `<div style="font-size:12px;line-height:1.6;">Ao usar este APP, aceitas: 1. Os conteúdos são para fé, estudo e paz. 2. Ganhos dependem de quantas pessoas usam, ouvem, veem anúncios e compram. Não há garantia de valor fixo. 3. O criador pode mudar preços e conteúdos. 4. Usa com respeito e paz.</div>`);
+}
+<!-- TUDO AUTOMATICO BEM FEITO - Não precisa pedir, navegar, comprar -->
+<script>
+// TUDO AUTOMATICO - Liga tudo sozinho!
+window.addEventListener('load', function(){
+  // 1. AUTOMATICO - Ligar Blogger e itch.io sozinho
+  try{
+    let ch = JSON.parse(localStorage.getItem('mmp_v3_channels')||'{}');
+    ch.bloggerEnabled=true; ch.itchioEnabled=true;
+    if(!ch.bloggerUrl) ch.bloggerUrl='https://meudiaempaz.blogspot.com';
+    if(!ch.itchioUrl) ch.itchioUrl='https://meu-dia-em-paz.itch.io';
+    localStorage.setItem('mmp_v3_channels', JSON.stringify(ch));
+  }catch(e){}
+  // 2. AUTOMATICO - Ligar Negócio se tiver título
+  try{
+    let biz = JSON.parse(localStorage.getItem('mmp_v3_biz')||'{}');
+    if(biz.titulo) biz.ativo=true;
+    localStorage.setItem('mmp_v3_biz', JSON.stringify(biz));
+  }catch(e){}
+  // 3. AUTOMATICO - Mostrar botão Instalar APP sozinho em 3 segundos
+  setTimeout(()=>{
+    if(!document.getElementById('auto-tudo-btn')){
+      let b=document.createElement('button');
+      b.id='auto-tudo-btn';
+      b.textContent='📱 APP PRONTO - TUDO AUTOMATICO - Clica para Instalar!';
+      b.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99999;background:#059669;color:white;padding:14px 18px;border-radius:25px;font-weight:bold;border:none;box-shadow:0 5px 20px rgba(0,0,0,0.4);font-size:14px;';
+      b.onclick=function(){
+        if(window._deferredPrompt){window._deferredPrompt.prompt();}
+        else{alert('TUDO AUTOMATICO! Para instalar: Clica nos 3 pontinhos ⋮ > Adicionar à tela inicial > Instalar! Não precisas comprar nada!');}
+        this.textContent='✅ APP AUTOMATICO PRONTO!';
+      };
+      document.body.appendChild(b);
+    }
+  },3000);
+  // 4. AUTOMATICO - Guardar que já está programado
+  localStorage.setItem('mmp_auto_tudo','sim');
+  console.log('TUDO AUTOMATICO BEM FEITO - Ligado!');
+});
+// Guardar prompt de instalar automatico
+let _deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();window._deferredPrompt=e;});
+// AUTOMATICO - Quando abrir, já mostra tudo, sem pedir!
+function tudoAutomatico(){
+  alert('✅ TUDO AUTOMATICO BEM FEITO! Não precisas pedir, navegar, comprar! Blogger, itch.io, Músicas, Orações, Pregações, Ganhar Dinheiro - TUDO já está ligado automático!');
+}
+<<renderItems();syncChannelUI();renderPrivateList();aplicarPrefsPessoal();syncBusinessUI();renderDistList();
 </script>
 </body>
 </html>
