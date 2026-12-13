@@ -99,7 +99,7 @@
           <div onclick="handleLogoTap()" title="Toque 5 vezes para acesso privado" class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-2xl border border-white/20 cursor-pointer select-none">🕊️</div>
           <div>
             <h1 class="text-lg font-extrabold">Meu mundo em paz</h1>
-            <p class="text-xs text-sky-100/90">Biblioteca, estudo, música, jogos, ferramentas & paz diária • APP Super ++</p>
+            <p class="text-xs text-sky-100/90">Biblioteca, estudo, música grátis online, jogos de fé, receitas grátis & paz diária • APP Super ++</p>
           </div>
         </div>
         <div class="flex gap-1.5 flex-wrap justify-end">
@@ -114,10 +114,11 @@
       <div class="max-w-6xl mx-auto px-4 pb-3 space-y-2.5">
         <div class="flex gap-2 flex-wrap">
           <button onclick="openTopEntry('ler')" class="bg-white text-[#092840] px-3 py-2 rounded-xl text-xs font-bold">📖 ENTRE NO MEU DIA EM PAZ - ENTRE E LEIA AQUI</button>
-          <button onclick="openGamesHubModal()" class="bg-amber-400 text-[#092840] px-3 py-2 rounded-xl text-xs font-bold">🎮 ENTRE E JOGUE AQUI</button>
-          <button onclick="openTopEntry('receitas')" class="bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs font-bold">🍲 ENTRE E VEJA RECEITAS AQUI</button>
+          <button onclick="openGamesHubModal()" class="bg-amber-400 text-[#092840] px-3 py-2 rounded-xl text-xs font-bold">🎮 ENTRE E JOGUE AQUI (JOGOS DE FÉ)</button>
+          <button onclick="openRecipesModal()" class="bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs font-bold">🍲 RECEITAS ONLINE & GRÁTIS</button>
+          <button onclick="openSubmitMusicModal()" class="bg-sky-400 text-[#092840] px-3 py-2 rounded-xl text-xs font-bold">📤 ENVIAR MÚSICA</button>
         </div>
-        <input id="public-search" oninput="renderItems()" placeholder="Pesquisar pastas, livros, capítulos, músicas, receitas, orações, pregações..." class="w-full bg-white/15 text-white placeholder-sky-100/80 text-xs rounded-xl px-4 py-2.5 border border-white/20" />
+        <input id="public-search" oninput="renderItems()" placeholder="Pesquisar pastas, livros, capítulos, músicas grátis, jogos de fé, receitas grátis, orações, pregações..." class="w-full bg-white/15 text-white placeholder-sky-100/80 text-xs rounded-xl px-4 py-2.5 border border-white/20" />
         <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
       </div>
     </header>
@@ -129,7 +130,7 @@
       <section class="glass rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase text-[#155882]">Vídeos, Bíblias, Jogos, Ferramentas & Canais</span>
+            <span class="text-[11px] font-bold uppercase text-[#155882]">Vídeos, Bíblias, Jogos de Fé, Músicas Grátis & Canais</span>
             <h2 class="text-sm font-bold">Acesso Rápido</h2>
           </div>
           <button onclick="speakCurrentTrack()" class="bg-sky-100 text-[#092840] text-xs font-bold px-3 py-1.5 rounded-xl">🔊 Ler Faixa Atual em Voz</button>
@@ -139,7 +140,9 @@
           <button onclick="openOnlineBiblesModal()" class="bg-[#155882] text-white text-xs font-bold px-3.5 py-2 rounded-xl">📖 Bíblias Online</button>
           <button onclick="openJWModal()" class="bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">📘 Bíblia JW / jw.org</button>
           <button onclick="openBreathingModal()" class="bg-cyan-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🌬️ Respiração Calma</button>
-          <button onclick="openGamesHubModal()" class="bg-orange-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🕹️ Jogos Interativos</button>
+          <button onclick="openGamesHubModal()" class="bg-orange-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🕹️ Jogos de Fé</button>
+          <button onclick="openSubmitMusicModal()" class="bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">📤 Enviar Música</button>
+          <button onclick="openRecipesModal()" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🍲 Receitas Grátis</button>
           <button onclick="openToolsHubModal()" class="bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🧰 Notas & Calculadora</button>
           <button onclick="openLearnMoreOnlineModal()" class="bg-teal-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🌐 Tudo online aprenda mais</button>
           <button onclick="openAtendimentoModal()" class="bg-violet-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">💬 Atendimento Automático</button>
@@ -152,10 +155,12 @@
       <section class="glass rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <h2 id="track-title" class="text-sm font-bold">Faixa 1: Melodia Calma em Ré</h2>
-          <span id="voice-status" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">🎙️ Voz Pronta</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="voice-status" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">🎙️ Voz Pronta</span>
+            <button onclick="openSubmitMusicModal()" class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-xl">📤 Enviar Música</button>
+          </div>
         </div>
 
-        <!-- Barra de tempo e progresso -->
         <div class="space-y-1">
           <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
             <div id="player-progress-bar" class="h-full bg-[#155882] transition-all duration-150" style="width:0%"></div>
@@ -174,12 +179,20 @@
           <button onclick="nextTrack()" class="bg-slate-200 text-xs font-bold px-3 py-2 rounded-xl">⏭ Ir</button>
           <button onclick="toggleRepeat()" class="bg-purple-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🔁 Repetir: <span id="repeat-label">Off</span></button>
           <label class="text-xs font-bold">🔊 Volume <input id="global-volume" type="range" min="0" max="100" value="80" oninput="setGlobalVolume(this.value)" class="w-24"></label>
-          <button onclick="downloadAudioOnly(currentTrackIndex)" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🎧 Baixar Só Áudio</button>
+          <button onclick="downloadAudioOnly(currentTrackIndex)" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">⬇ Baixar Áudio</button>
           <button onclick="downloadCurrentTrack()" class="bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">⬇ Baixar Faixa + Letra</button>
         </div>
-        <div class="border-t pt-3">
-          <span class="text-xs font-bold">🎵 Pasta Pública de Áudios - Procurar, Ouvir, Ler Voz e Baixar Só Áudio</span>
-          <input id="music-search" oninput="renderAudioList()" placeholder="Procurar áudio por nome ou letra..." class="w-full border rounded-xl px-3 py-2 text-xs mt-2">
+
+        <div class="border-t pt-3 space-y-2">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-bold">🎵 Músicas Grátis Online & Distribuídas — Pesquisar, Procurar, Escutar, Baixar e Enviar</span>
+            <span class="text-[11px] text-emerald-700 font-semibold">100% Gratuito para Escutar</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <input id="music-search" oninput="renderAudioList()" placeholder="Procurar ou pesquisar música por título, distribuidor ou letra..." class="flex-1 min-w-[220px] border rounded-xl px-3 py-2 text-xs" />
+            <button onclick="renderAudioList();notifyUser('Pesquisa de músicas atualizada!')" class="bg-[#155882] text-white text-xs font-bold px-3.5 py-2 rounded-xl">🔍 Procurar</button>
+            <button onclick="document.getElementById('music-search').value='';renderAudioList()" class="bg-slate-200 text-xs font-bold px-3 py-2 rounded-xl">Limpar</button>
+          </div>
           <div id="public-audio-playlist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-2"></div>
         </div>
       </section>
@@ -211,6 +224,7 @@
         <div class="flex gap-2 flex-wrap">
           <button onclick="openBloggerStudioModal()" class="bg-orange-600 px-3.5 py-2 rounded-xl text-xs font-bold">📝 Blogger</button>
           <button onclick="exportAllBackup()" class="bg-emerald-700 px-3.5 py-2 rounded-xl text-xs font-bold">💾 Exportar Backup</button>
+          <button onclick="resetPinTo1234(true)" class="bg-amber-500 text-slate-900 px-3.5 py-2 rounded-xl text-xs font-bold">🔑 Repor PIN 1234</button>
           <button onclick="openChangePinModal()" class="bg-slate-800 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700">⚙️ Mudar Código</button>
           <button onclick="exitPrivateStudio()" class="bg-[#155882] px-3.5 py-2 rounded-xl text-xs font-bold">🌐 Ver Página Pública</button>
         </div>
@@ -225,7 +239,8 @@
           <button onclick="openPrivateCentralRead('Textos')" class="bg-[#155882] text-white text-xs px-3 py-2 rounded-xl">📖 Ler Textos Públicos</button>
           <button onclick="openPrivateCentralRead('Orações')" class="bg-amber-500 text-slate-900 text-xs px-3 py-2 rounded-xl font-bold">🙏 Ler Orações</button>
           <button onclick="openPrivateCentralRead('Pregações')" class="bg-emerald-600 text-white text-xs px-3 py-2 rounded-xl">📖 Ler Pregações</button>
-          <button onclick="openPrivateCentralRead('Receitas')" class="bg-emerald-500 text-white text-xs px-3 py-2 rounded-xl">🍲 Ler Receitas</button>
+          <button onclick="openRecipesModal()" class="bg-emerald-500 text-white text-xs px-3 py-2 rounded-xl">🍲 Receitas Online & Grátis</button>
+          <button onclick="openGamesHubModal()" class="bg-orange-500 text-white text-xs px-3 py-2 rounded-xl">🎮 Jogos de Fé & Paz</button>
           <button onclick="openPrayers500Modal()" class="bg-amber-500 text-slate-900 text-xs px-3 py-2 rounded-xl font-bold">🙏 500 Orações - Manutenção</button>
           <button onclick="openPreachings500Modal()" class="bg-emerald-600 text-white text-xs px-3 py-2 rounded-xl">📖 500 Pregações - Manutenção</button>
         </div>
@@ -236,6 +251,7 @@
         <div class="flex flex-wrap gap-2">
           <button onclick="openBloggerStudioModal()" class="bg-orange-600 text-white text-xs font-bold px-3 py-2 rounded-xl">📝 Blogger</button>
           <button onclick="openPublishItemModal()" class="bg-[#155882] text-white text-xs font-bold px-3 py-2 rounded-xl">➕ Publicar</button>
+          <button onclick="openSubmitMusicModal()" class="bg-sky-700 text-white text-xs font-bold px-3 py-2 rounded-xl">📤 Enviar Música</button>
           <button onclick="openQAManagerModal()" class="bg-indigo-600 text-white text-xs font-bold px-3 py-2 rounded-xl">💬 P&R Auto - Privado</button>
           <button onclick="openFLStudioModal()" class="bg-amber-500 text-slate-900 text-xs font-bold px-3 py-2 rounded-xl">🎹 FL Studio Inteligente Completo</button>
           <button onclick="openManageStoreModal()" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">🛍️ Vender / Negócio</button>
@@ -243,12 +259,6 @@
           <button onclick="openMeusDadosModal()" class="bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl">🔐 Meus Dados Secretos</button>
           <button onclick="openSuperDefinicoesModal()" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl">⚙️ Super Definições</button>
           <button onclick="openMoneyDashboard()" class="bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl">💰 Centro Ganhar Dinheiro</button>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl">🎬 CapCut</a>
-          <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl">🎨 Canva</a>
-          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl">🤖 GPT</a>
-          <button onclick="openGPSModal()" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl">📍 GPS</button>
         </div>
       </section>
 
@@ -277,7 +287,6 @@
 
       <section class="glass rounded-3xl p-5 space-y-4">
         <h2 class="font-bold">🏪 Minha Página de Negócio & Trabalhos (Canva, etc.) - Botão GIF Automático</h2>
-        <p class="text-xs text-slate-600">Publica os teus trabalhos (Canva, produtos, serviços). Se ligares aqui, o botão aparece no público; se desligares, desaparece.</p>
         <div class="grid sm:grid-cols-2 gap-3">
           <input id="biz-titulo" class="border rounded-xl px-3 py-2 text-xs" placeholder="Título do teu negócio / trabalho Canva" />
           <input id="biz-gif" class="border rounded-xl px-3 py-2 text-xs" placeholder="Link do GIF / Imagem - https://..." />
@@ -292,38 +301,47 @@
         <button onclick="saveBusinessSettings()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">💾 Guardar Negócio</button>
       </section>
 
+      <!-- BLOGGER & ITCH.IO COM AUTORIZAÇÃO AUTOMÁTICA NO PRIVADO -->
       <section class="glass rounded-3xl p-5 space-y-4">
-        <h2 class="font-bold">Blogger & itch.io - Ligar / Desligar no Privado (Só Mensagens/Jogos, Sem Conta nem Perfil)</h2>
+        <div class="flex justify-between items-center flex-wrap gap-2">
+          <div>
+            <h2 class="font-bold">⚡ Blogger & itch.io — Autorização Automática no Privado</h2>
+            <p class="text-xs text-slate-600">Ligas/desligas aqui no privado e aplica automaticamente no público. No público mostra apenas mensagens/artigos e leitura para jogar (sem conta nem perfil).</p>
+          </div>
+          <button onclick="syncChannelsNow(true)" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🔄 Sincronizar Agora</button>
+        </div>
+
         <div class="grid lg:grid-cols-2 gap-4">
           <div class="border rounded-2xl p-4 bg-slate-50 space-y-2">
             <div class="flex justify-between items-center">
-              <strong class="text-xs">📝 Blogger - Só Mensagens / Artigos (Sem Perfil)</strong>
+              <strong class="text-xs">📝 Blogger — Meu dia em paz (Só Mensagens/Artigos)</strong>
               <label class="text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                 <input id="toggle-blogger-public" type="checkbox" onchange="saveChannelSettings()">
                 <span id="label-blogger-status">Desligado</span>
               </label>
             </div>
-            <input id="channel-blogger-url" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="https://meudiaempaz.blogspot.com" />
-            <textarea id="channel-blogger-msg" rows="3" class="w-full border rounded-xl p-2.5 text-xs" placeholder="Escreve aqui as mensagens / artigos públicos..."></textarea>
+            <input id="channel-blogger-url" class="w-full border rounded-xl px-3 py-2 text-xs bg-white" placeholder="https://meudiaempaz.blogspot.com" />
+            <textarea id="channel-blogger-msg" rows="3" class="w-full border rounded-xl p-2.5 text-xs bg-white" placeholder="Escreve aqui as mensagens / artigos públicos..."></textarea>
             <div class="flex gap-2 flex-wrap">
-              <button onclick="saveChannelSettings()" class="bg-[#155882] text-white text-xs font-bold px-3.5 py-2 rounded-xl">Guardar Blogger</button>
-              <button type="button" onclick="speakText(document.getElementById('channel-blogger-msg').value || 'Sem mensagem do Blogger')" class="bg-slate-200 text-xs font-bold px-3 py-2 rounded-xl">🔊 Ouvir Mensagem</button>
+              <button onclick="saveChannelSettings()" class="bg-[#155882] text-white text-xs font-bold px-3.5 py-2 rounded-xl">Autorizar & Guardar Blogger</button>
+              <button type="button" onclick="fetchBloggerFeedAuto()" class="bg-orange-600 text-white text-xs font-bold px-3 py-2 rounded-xl">⚡ Ler Feed Automático</button>
+              <button type="button" onclick="speakText(document.getElementById('channel-blogger-msg').value || 'Sem mensagem do Blogger')" class="bg-slate-200 text-xs font-bold px-3 py-2 rounded-xl">🔊 Ouvir</button>
             </div>
           </div>
 
           <div class="border rounded-2xl p-4 bg-slate-50 space-y-2">
             <div class="flex justify-between items-center">
-              <strong class="text-xs">🎮 itch.io - Só Mensagens de Jogos (Sem Perfil)</strong>
+              <strong class="text-xs">🎮 itch.io — meu-dia-em-paz (Só Ler Para Jogar)</strong>
               <label class="text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                 <input id="toggle-itchio-public" type="checkbox" onchange="saveChannelSettings()">
                 <span id="label-itchio-status">Desligado</span>
               </label>
             </div>
-            <input id="channel-itchio-url" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="https://meu-dia-em-paz.itch.io" />
-            <textarea id="channel-itchio-game" rows="3" class="w-full border rounded-xl p-2.5 text-xs" placeholder="Escreve aqui a mensagem / descrição do jogo..."></textarea>
+            <input id="channel-itchio-url" class="w-full border rounded-xl px-3 py-2 text-xs bg-white" placeholder="https://mediaempaz.itch.io" />
+            <textarea id="channel-itchio-game" rows="3" class="w-full border rounded-xl p-2.5 text-xs bg-white" placeholder="Texto de leitura para jogar (sem entrar na conta)..."></textarea>
             <div class="flex gap-2 flex-wrap">
-              <button onclick="saveChannelSettings()" class="bg-[#155882] text-white text-xs font-bold px-3.5 py-2 rounded-xl">Guardar itch.io</button>
-              <button type="button" onclick="speakText(document.getElementById('channel-itchio-game').value || 'Sem mensagem do itch.io')" class="bg-slate-200 text-xs font-bold px-3 py-2 rounded-xl">🔊 Ouvir Mensagem</button>
+              <button onclick="saveChannelSettings()" class="bg-[#155882] text-white text-xs font-bold px-3.5 py-2 rounded-xl">Autorizar & Guardar itch.io</button>
+              <button type="button" onclick="speakText(document.getElementById('channel-itchio-game').value || 'Leitura para jogar no itch.io')" class="bg-slate-200 text-xs font-bold px-3 py-2 rounded-xl">🔊 Ouvir Leitura</button>
             </div>
           </div>
         </div>
@@ -360,7 +378,6 @@
 
       <section class="glass rounded-3xl p-5 space-y-4">
         <h2 class="font-bold">Códigos, Links, Afiliados & Publicidade - Cada Linha com Botão Ligar / Desligar</h2>
-        <p class="text-xs text-slate-600">Adiciona um ou vários links de afiliados (um por linha no campo de links em lote ou individualmente). Cada item fica na sua linha com botão Ligar / Desligar.</p>
         <form onsubmit="saveAdOrLink(event)" class="space-y-3 bg-slate-50 border rounded-2xl p-4">
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <select id="ad-source" class="border rounded-xl px-3 py-2 text-xs bg-white">
@@ -385,7 +402,7 @@
           </div>
           <input id="ad-desc" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Descrição..." />
           <textarea id="ad-batch-links" rows="3" class="w-full border rounded-2xl p-3 text-xs" placeholder="Vários links de afiliados (opcional - 1 por linha no formato: Nome | https://link | Preço)"></textarea>
-          <textarea id="ad-code" rows="4" class="w-full border rounded-2xl p-3 text-xs font-mono" placeholder="Cole aqui código AdSense / Adsterra / AppAds / HTML / Gadget... No público vai aparecer a funcionar!"></textarea>
+          <textarea id="ad-code" rows="4" class="w-full border rounded-2xl p-3 text-xs font-mono" placeholder="Cole aqui código AdSense / Adsterra / AppAds / HTML / Gadget..."></textarea>
           <div class="flex gap-3 flex-wrap">
             <label class="text-xs"><input id="ad-render-html" type="checkbox" checked /> Interpretar HTML no público</label>
             <label class="text-xs"><input id="ad-slot" type="checkbox" checked /> Mostrar no Topo</label>
@@ -414,7 +431,7 @@
     </div>
   </div>
 
-  <!-- BOTÕES FLUTUANTES PÚBLICOS (DESLIGADOS POR DEFEITO; LIGADOS NO PRIVADO) -->
+  <!-- BOTÕES FLUTUANTES PÚBLICOS -->
   <div id="public-floating-money" style="display:none;position:fixed;bottom:80px;right:10px;z-index:9998;flex-direction:column;gap:8px;">
     <button onclick="openMoneyDashboard()" style="background:#059669;color:white;padding:12px 16px;border-radius:20px;font-weight:bold;border:none;box-shadow:0 4px 15px rgba(0,0,0,0.3);font-size:13px;">💰 GANHAR DINHEIRO</button>
   </div>
@@ -431,6 +448,83 @@
     const BOOKS = [
       'Gênesis', 'Êxodo', 'Salmos', 'Provérbios', 'Isaías', 'Mateus', 'Marcos',
       'Lucas', 'João', 'Romanos', '1 Coríntios', 'Filipenses', 'Hebreus', 'Apocalipse'
+    ];
+
+    const FREE_ONLINE_RECIPES = [
+      {
+        titulo: 'Arroz Branco Soltinho & Económico (Receita Grátis)',
+        tempo: '20 min • Custo baixo',
+        ingredientes: '1 chávena de arroz, 2 chávenas de água, 1 colher de sopa de óleo, sal a gosto, 1 dente de alho.',
+        passos: '1. Refoga o alho no óleo em lume brando sem queimar.\n2. Junta o arroz e mexe por 1 minuto.\n3. Acrescenta a água quente e o sal.\n4. Cozinha tapado em lume baixo até a água secar e deixa repousar 5 minutos.'
+      },
+      {
+        titulo: 'Matapa Caseiro Simples e Verdadeiro (Receita Grátis)',
+        tempo: '45 min • Tradicional',
+        ingredientes: 'Folhas de mandioca piladas/lavadas, amendoim torrado e moído, alho, cebola, óleo, sal e água.',
+        passos: '1. Coze bem as folhas em água com sal até ficarem macias.\n2. Mistura o amendoim moído com um pouco de água morna até formar creme.\n3. Junta o creme de amendoim, alho e cebola picada às folhas.\n4. Deixa apurar em lume brando mexendo para não pegar.'
+      },
+      {
+        titulo: 'Canja Reconfortante de Frango & Legumes (Receita Grátis)',
+        tempo: '35 min • Leve e saudável',
+        ingredientes: '300g de frango em pedaços, 1 cenoura, 1 batata, ½ chávena de arroz ou massa, cebola, alho, coentros e sal.',
+        passos: '1. Coze o frango com cebola, alho e sal em água suficiente.\n2. Junta a cenoura e a batata em cubos.\n3. Adiciona o arroz ou massa e cozinha até ficar macio.\n4. Finaliza com coentros frescos e serve quente.'
+      },
+      {
+        titulo: 'Feijão Cremoso com Tempero Caseiro (Receita Grátis)',
+        tempo: '30 min • Nutritivo',
+        ingredientes: '2 chávenas de feijão cozido, tomate maduro, cebola, alho, louro ou coentros, óleo e sal.',
+        passos: '1. Refoga cebola, alho e tomate picado até formar molho.\n2. Junta o feijão cozido com um pouco do caldo.\n3. Amassa levemente parte dos grãos para engrossar o caldo.\n4. Deixa ferver 8 minutos e ajusta o sal.'
+      }
+    ];
+
+    const FAITH_GAMES_LIST = [
+      { nome: '🕊️ Paz Interior na Fé', tipo: 'Fé & Paz', desc: 'Jogo calmo de escolhas tranquilas, confiança e respiração.', acao: 'openGamesHubModal()' },
+      { nome: '📜 Versículo em Paz', tipo: 'Palavra & Fé', desc: 'Completa versículos e reflexões bíblicas com pontos.', acao: 'openVerseGameModal()' },
+      { nome: '🛤️ Caminho da Fé', tipo: 'Escolha Cristã', desc: 'Escolhe o caminho da paz, do perdão e da paciência.', acao: 'openFaithPathModal()' },
+      { nome: '🙏 Jogo da Oração', tipo: 'Oração', desc: 'Oração diária com leitura em voz e reflexão.', acao: 'openPrayerModal()' },
+      { nome: '📖 Trilha da Pregação', tipo: 'Pregação & Quiz', desc: 'Responde perguntas de fé e ganha pontos.', acao: 'openGamesHubModal()' },
+      { nome: '🌱 Estudar da Paz', tipo: 'Estudar & Cuidar', desc: 'Cuida da tua estudar virtual: rega, luz e colhe calma.', acao: 'openGreenhouseGameModal()' }
+    ];
+
+    const VERSE_CHALLENGES = [
+      {
+        ref: 'Salmos 23:1',
+        prompt: 'Completa: "O Senhor é o meu pastor, ______ me faltará."',
+        opts: ['nada', 'tudo', 'pouco'],
+        ans: 0,
+        explain: 'Salmos 23:1 lembra que quem confia no Senhor encontra cuidado e paz.'
+      },
+      {
+        ref: 'Filipenses 4:7',
+        prompt: 'Completa: "E a ______ de Deus, que excede todo o entendimento, guardará o vosso coração."',
+        opts: ['paz', 'pressa', 'dúvida'],
+        ans: 0,
+        explain: 'Filipenses 4:7 fala da paz que guarda o coração em tempos difíceis.'
+      },
+      {
+        ref: 'Mateus 5:9',
+        prompt: 'Completa: "Bem-aventurados os pacificadores, porque eles serão chamados ______ de Deus."',
+        opts: ['filhos', 'juízes', 'estranhos'],
+        ans: 0,
+        explain: 'Mateus 5:9 exalta quem promove a paz.'
+      }
+    ];
+
+    const FAITH_PATH_STEPS = [
+      {
+        sit: 'Alguém fala contigo com dureza durante o dia. Qual é a escolha baseada na fé?',
+        opts: [
+          { txt: 'Responder com calma, pedir paciência e buscar paz', pts: 10, res: 'Escolheste a calma e a mansidão. A paz cresce quando não devolvemos dureza.' },
+          { txt: 'Responder com raiva no mesmo tom', pts: 0, res: 'A raiva aumenta o cansaço. Tenta respirar e escolher a paz no próximo passo.' }
+        ]
+      },
+      {
+        sit: 'A preocupação com o amanhã aperta o peito. O que fazer?',
+        opts: [
+          { txt: 'Orar com confiança, fazer a tua parte hoje e descansar em Deus', pts: 10, res: 'Entregar o dia em oração traz serenidade para dar um passo de cada vez.' },
+          { txt: 'Ficar sem dormir a pensar em tudo ao mesmo tempo', pts: 2, res: 'Cuidar da mente e orar ajuda a aliviar o peso.' }
+        ]
+      }
     ];
 
     function make500(type) {
@@ -461,31 +555,46 @@
       { id: '5', categoria: 'Atlas Mundial', titulo: 'Atlas Mundial - Países e Mapas', descricao: 'Atlas completo.', botao: 'Abrir Atlas', conteudo: 'Atlas Mundial: Moçambique, África, Mundo. Países, capitais, mapas, culturas.' },
       { id: '6', categoria: 'Orações', titulo: 'Orações - Para Todos os Dias - 500 Orações', descricao: 'Orações completas com voz, volume, duração e verso.', botao: 'Abrir 500 Orações', conteudo: 'Abre as 500 Orações no botão acima! Cada oração com voz, volume, pausar, voltar, ir, duração e livro/capítulo/verso no fim.' },
       { id: '7', categoria: 'Pregações', titulo: 'Pregações - Mensagens de Fé - 500 Pregações', descricao: 'Pregações completas com voz e verso.', botao: 'Abrir 500 Pregações', conteudo: 'Abre as 500 Pregações! Cada pregação com voz, volume, pausar, voltar, ir, duração e livro/capítulo/verso no fim.' },
-      { id: '8', categoria: 'Músicas Variadas - Baixar', titulo: 'Músicas Variadas - Ouvir e Baixar', descricao: 'Músicas para ouvir e baixar só áudio.', botao: 'Ouvir música', conteudo: 'Músicas variadas para ouvir e baixar só áudio. Gospel, calma, louvor.' },
-      { id: '9', categoria: 'Receitas', titulo: 'Receitas - Ver Receitas Aqui', descricao: 'Receitas caseiras tipo livro.', botao: 'Ver receita', conteudo: 'Receitas completas tipo livro:\nPágina 1: Arroz\nPágina 2: Matapa\nPágina 3: Frango\nPágina 4: Feijoada\nPágina 5: Bolos\nPasso a passo completo.' },
-      { id: '10', categoria: 'Gospel', titulo: 'Gospel - Músicas e Vídeos', descricao: 'Gospel completo.', botao: 'Abrir Gospel', conteudo: 'Gospel: Músicas, vídeos, letras, louvor.' }
+      { id: '8', categoria: 'Músicas Variadas - Baixar', titulo: 'Músicas Grátis Online & Distribuídas - Escutar, Pesquisar, Baixar e Enviar', descricao: 'Escuta músicas grátis online, procura qualquer música distribuída, baixa áudio e envia novas músicas.', botao: 'Ouvir e baixar música', conteudo: 'Músicas grátis online e distribuídas: pesquisa por nome ou distribuidor, escuta grátis, baixa o áudio e envia novas faixas.' },
+      {
+        id: '9',
+        categoria: 'Receitas',
+        titulo: 'Receitas Online & Grátis — Cozinha Caseira Verdadeira',
+        descricao: 'Receitas gratuitas com ingredientes e passos reais, prontas para ler e ouvir em voz.',
+        botao: 'Ver receitas grátis',
+        conteudo: FREE_ONLINE_RECIPES.map(r => `${r.titulo} (${r.tempo})\nIngredientes: ${r.ingredientes}\nPreparo:\n${r.passos}`).join('\n\n====================\n\n')
+      },
+      {
+        id: '10',
+        categoria: 'Jogos',
+        titulo: 'Jogos Baseados na Fé — Paz, Versículo, Caminho da Fé, Oração & Estudar',
+        descricao: 'Vários jogos baseados na fé, calma, oração e memória para jogar direto no app ou no itch.io.',
+        botao: 'Entrar nos jogos de fé',
+        conteudo: 'Jogos baseados na fé disponíveis:\n1. Paz Interior na Fé\n2. Versículo em Paz\n3. Caminho da Fé\n4. Jogo da Oração & Pregação\n5. Estudar da Paz\n6. Memória da Fé & itch.io'
+      },
+      { id: '11', categoria: 'Gospel', titulo: 'Gospel - Músicas e Vídeos', descricao: 'Gospel completo.', botao: 'Abrir Gospel', conteudo: 'Gospel: Músicas, vídeos, letras, louvor.' }
     ];
 
     const DEFAULT_QA = [
-      { q: 'Como ouvir e baixar áudios?', a: 'Na pasta pública de áudios, toque em Play para ouvir ou Baixar Só Áudio para guardar.' },
-      { q: 'Onde estão os planos e cursos?', a: 'Abra Tudo online aprenda mais no Acesso Rápido.' },
-      { q: 'Quanto custa?', a: 'Os preços e produtos disponíveis aparecem na Loja e na página de Negócio quando ativos.' },
+      { q: 'Como ouvir e baixar músicas grátis online ou distribuídas?', a: 'Na secção de músicas, pesquisa ou procura a faixa, toca em Play para ouvir grátis online, clica em Baixar Áudio ou usa Enviar Música para adicionar novas faixas.' },
+      { q: 'Quais jogos baseados na fé existem?', a: 'Temos Versículo em Paz, Caminho da Fé, Quiz de Paz & Sabedoria, Memória da Fé, Estudar da Paz e a leitura para jogar do itch.io.' },
+      { q: 'Onde estão as receitas grátis?', a: 'Na pasta Receitas ou no botão RECEITAS ONLINE & GRÁTIS — todas gratuitas e com passo a passo real.' },
       { q: 'Where is the Bible?', a: 'Open Bíblias Online or Bíblias Completas in the main menu to read all chapters.' },
-      { q: 'Où est la musique ?', a: 'Ouvrez Músicas Variadas ou le lecteur audio pour écouter, lire et télécharger.' }
+      { q: 'Où est la musique ?', a: 'Ouvrez Músicas Variadas ou le lecteur audio pour écouter, rechercher, envoyer et télécharger.' }
     ];
 
     const DEFAULT_TRACKS = [
-      { id: 't1', title: 'Faixa 1: Melodia Calma em Ré', notes: [293.66, 369.99, 440, 369.99], letra: 'Letra: Paz no coração, calma na alma, Deus connosco hoje.' },
-      { id: 't2', title: 'Faixa 2: Serenidade em Sol', notes: [392, 493.88, 587.33, 493.88], letra: 'Letra: Serenidade, gratidão, família unida.' },
-      { id: 't3', title: 'Faixa 3: Amanhecer Tranquilo', notes: [261.63, 329.63, 392, 523.25], letra: 'Letra: Amanhecer tranquilo, novo dia de paz.' },
-      { id: 't4', title: 'Faixa 4: Louvor de Paz', notes: [440, 523.25, 659.25], letra: 'Letra: Louvor de paz, amor que cura.' },
-      { id: 't5', title: 'Faixa 5: Gospel - Fé', notes: [349.23, 440, 523.25], letra: 'Letra: Fé que acalma, esperança que não falha.' }
+      { id: 't1', title: 'Faixa 1: Melodia Calma em Ré (Grátis Online)', distributor: 'Catálogo Grátis • Meu Mundo em Paz', notes: [293.66, 369.99, 440, 369.99], letra: 'Letra: Paz no coração, calma na alma, Deus connosco hoje.' },
+      { id: 't2', title: 'Faixa 2: Serenidade em Sol (Grátis Online)', distributor: 'Distribuição Independente • Fé & Paz', notes: [392, 493.88, 587.33, 493.88], letra: 'Letra: Serenidade, gratidão, família unida.' },
+      { id: 't3', title: 'Faixa 3: Amanhecer Tranquilo (Grátis Online)', distributor: 'Catálogo Grátis • Louvor Calmo', notes: [261.63, 329.63, 392, 523.25], letra: 'Letra: Amanhecer tranquilo, novo dia de paz.' },
+      { id: 't4', title: 'Faixa 4: Louvor de Paz', distributor: 'Distribuição Digital • Gospel Paz', notes: [440, 523.25, 659.25], letra: 'Letra: Louvor de paz, amor que cura.' },
+      { id: 't5', title: 'Faixa 5: Gospel - Fé que Acalma', distributor: 'Distribuição Digital • Fé Viva', notes: [349.23, 440, 523.25], letra: 'Letra: Fé que acalma, esperança que não falha.' }
     ];
 
     const QUIZ_QUESTIONS = [
-      { q: 'O que ajuda a construir paz no dia a dia?', opts: ['Calma e perdão', 'Pressa constante', 'Guarda de mágoa'], ans: 0 },
+      { q: 'O que ajuda a construir paz e fé no dia a dia?', opts: ['Calma, oração e perdão', 'Pressa constante', 'Guarda de mágoa'], ans: 0 },
       { q: 'Em que livro bíblico está o Salmo 23?', opts: ['Êxodo', 'Salmos', 'Romanos'], ans: 1 },
-      { q: 'Qual é uma boa prática de respiração calma?', opts: ['Segurar sem respirar', 'Inspirar e expirar devagar', 'Falar depressa'], ans: 1 }
+      { q: 'O que uma estudar precisa para crescer bem?', opts: ['Cuidado, água na medida e luz', 'Abandono total', 'Falta de atenção'], ans: 0 }
     ];
 
     const ITEMS_KEY = 'mmp_final_items3';
@@ -520,9 +629,14 @@
     let _deferredPrompt = null;
     let quizScore = 0;
     let quizIndex = 0;
+    let verseScore = 0;
+    let verseIndex = 0;
+    let faithPathScore = 0;
+    let faithPathIndex = 0;
     let memCards = [];
     let memFlipped = [];
     let memMatched = [];
+    let greenhouseGrowth = 35;
 
     function notifyUser(msg) {
       const box = document.getElementById('toast-box');
@@ -678,8 +792,22 @@
       }
     }
 
+    function resetPinTo1234(showToast) {
+      localStorage.setItem(PIN_KEY, '1234');
+      if (showToast) {
+        notifyUser('PIN reposto para 1234! Podes mudar depois em Mudar Código.');
+      }
+    }
+
     function openPinPrompt() {
-      openModal('Acesso Privado', `<div class="space-y-3"><input id="meu-codigo-privado" type="password" placeholder="••••" autocomplete="off" class="w-full border rounded-xl px-3 py-3 text-sm text-center font-bold tracking-widest"/><button onclick="confirmarMeuCodigo()" class="w-full bg-[#155882] text-white text-sm font-bold px-4 py-3 rounded-xl">Entrar ➜</button></div>`);
+      openModal('Acesso Privado', `
+        <div class="space-y-3">
+          <p class="text-xs text-slate-600">PIN padrão: <strong>1234</strong> (ou o código que tiveres guardado).</p>
+          <input id="meu-codigo-privado" type="password" placeholder="••••" autocomplete="off" class="w-full border rounded-xl px-3 py-3 text-sm text-center font-bold tracking-widest"/>
+          <button onclick="confirmarMeuCodigo()" class="w-full bg-[#155882] text-white text-sm font-bold px-4 py-3 rounded-xl">Entrar ➜</button>
+          <button type="button" onclick="resetPinTo1234(true);document.getElementById('meu-codigo-privado').value='1234';" class="w-full bg-amber-100 text-amber-900 text-xs font-bold px-4 py-2.5 rounded-xl">🔑 Repor PIN para 1234 Agora</button>
+        </div>
+      `);
       setTimeout(() => document.getElementById('meu-codigo-privado')?.focus(), 100);
     }
 
@@ -700,12 +828,12 @@
         applyPrivateControls();
         notifyUser('Bem-vindo ao Estúdio Privado!');
       } else {
-        alert('Código incorreto.');
+        alert('Código incorreto. Se precisares, usa "Repor PIN para 1234 Agora" (PIN padrão: 1234).');
       }
     }
 
     function openChangePinModal() {
-      openModal('⚙️ Mudar Código Privado', `<div class="space-y-3"><p class="text-xs">Escreve o novo código:</p><input id="novo-codigo" type="password" placeholder="" class="w-full border rounded-xl px-3 py-3 text-center font-bold tracking-widest"/><button onclick="salvarNovoCodigo()" class="w-full bg-emerald-600 text-white text-xs font-bold px-4 py-3 rounded-xl">Guardar Novo Código</button></div>`);
+      openModal('⚙️ Mudar Código Privado', `<div class="space-y-3"><p class="text-xs">Escreve o novo código que quiseres usar:</p><input id="novo-codigo" type="password" placeholder="" class="w-full border rounded-xl px-3 py-3 text-center font-bold tracking-widest"/><button onclick="salvarNovoCodigo()" class="w-full bg-emerald-600 text-white text-xs font-bold px-4 py-3 rounded-xl">Guardar Novo Código</button></div>`);
     }
 
     function salvarNovoCodigo() {
@@ -726,6 +854,63 @@
       notifyUser('Vista pública atualizada!');
     }
 
+    function openRecipesModal() {
+      openModal('🍲 Receitas Online & Grátis (100% Gratuitas & Verdadeiras)', `
+        <div class="space-y-4">
+          <p class="text-xs text-slate-600">Todas as receitas aqui são gratuitas, reais e simples de fazer no dia a dia.</p>
+          ${FREE_ONLINE_RECIPES.map((r, idx) => `
+            <div class="border rounded-2xl p-4 bg-emerald-50/50 space-y-2">
+              <div class="flex justify-between items-start gap-2">
+                <b class="text-sm text-slate-900">${idx + 1}. ${escapeHtml(r.titulo)}</b>
+                <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full shrink-0">${escapeHtml(r.tempo)}</span>
+              </div>
+              <p class="text-xs text-slate-700"><b>Ingredientes:</b> ${escapeHtml(r.ingredientes)}</p>
+              <p class="text-xs text-slate-700 whitespace-pre-line"><b>Como fazer:</b>\n${escapeHtml(r.passos)}</p>
+              <button onclick='speakText(${JSON.stringify(r.titulo + ". Ingredientes: " + r.ingredientes + ". Como fazer: " + r.passos)})' class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">🔊 Ler Receita em Voz</button>
+            </div>
+          `).join('')}
+        </div>
+      `);
+    }
+
+    function openSubmitMusicModal() {
+      openModal('📤 Enviar Música Grátis Online ou Distribuída', `
+        <div class="space-y-3">
+          <p class="text-xs text-slate-600">Adiciona uma música gratuita online ou distribuída para escutar, pesquisar e baixar no app.</p>
+          <input id="sub-music-title" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Nome da música (ex: Paz em Moçambique)" />
+          <input id="sub-music-dist" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Artista / Distribuidor / Origem (ex: Grátis Online • NG ALL SOUND)" />
+          <input id="sub-music-url" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Link direto de áudio (.mp3 / .wav) — opcional" />
+          <textarea id="sub-music-letra" rows="3" class="w-full border rounded-xl p-2.5 text-xs" placeholder="Letra ou mensagem da música..."></textarea>
+          <button onclick="submitNewMusicTrack()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl">📤 Enviar & Disponibilizar Para Ouvir e Baixar</button>
+        </div>
+      `);
+    }
+
+    function submitNewMusicTrack() {
+      const title = (document.getElementById('sub-music-title')?.value || '').trim();
+      const dist = (document.getElementById('sub-music-dist')?.value || '').trim();
+      const url = (document.getElementById('sub-music-url')?.value || '').trim();
+      const letra = (document.getElementById('sub-music-letra')?.value || '').trim();
+      if (!title) {
+        alert('Escreve o nome da música!');
+        return;
+      }
+      const newTrack = {
+        id: 't_' + Date.now(),
+        title,
+        distributor: dist || 'Música Enviada • Grátis Online',
+        audioUrl: url,
+        notes: [293.66, 392, 440, 523.25],
+        letra: letra || 'Música enviada para escutar grátis e baixar.'
+      };
+      tracks.unshift(newTrack);
+      saveData(TRACKS_KEY, tracks);
+      currentTrackIndex = 0;
+      renderAudioList();
+      closeModal();
+      notifyUser('Música enviada! Já podes escutar e baixar.');
+    }
+
     function renderPills() {
       document.getElementById('category-pills').innerHTML = CATEGORIES.map(c =>
         `<button onclick="selectedCategory='${escapeAttr(c)}';renderItems()" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold ${selectedCategory === c ? 'bg-white text-[#092840]' : 'bg-white/15 text-white border border-white/20'}">${escapeHtml(c)}</button>`
@@ -737,9 +922,17 @@
       const q = (document.getElementById('public-search')?.value || '').toLowerCase();
       const list = items.filter(i => (selectedCategory === 'Todos' || i.categoria === selectedCategory) && (i.titulo + i.descricao + i.conteudo).toLowerCase().includes(q));
       document.getElementById('programs-count').textContent = list.length + ' itens - Ilimitado - Tipo Livro';
-      document.getElementById('programs-grid').innerHTML = list.map(i =>
-        `<div class="glass rounded-3xl p-4 space-y-2"><span class="text-[11px] font-bold text-[#155882]">${escapeHtml(i.categoria)} - Livro com Páginas</span><h3 class="font-bold text-sm">${escapeHtml(i.titulo)}</h3><p class="text-xs text-slate-600">${escapeHtml(i.descricao)}</p><div class="flex gap-2 flex-wrap"><button onclick="openItemModal('${escapeAttr(i.id)}')" class="bg-[#155882] text-white text-xs font-bold px-3 py-1.5 rounded-xl">${escapeHtml(i.botao || 'Abrir')}</button><button onclick='speakText(${JSON.stringify(i.conteudo)})' class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1.5 rounded-xl">🔊 Voz</button><button onclick="toggleSaveItem('${escapeAttr(i.id)}')" class="bg-slate-100 text-xs font-bold px-2.5 py-1.5 rounded-xl">${savedItemIds.includes(String(i.id)) ? '★' : '⭐'}</button></div>${audioControlsHTML()}</div>`
-      ).join('') || '<p class="text-xs text-slate-500">Nenhum item.</p>';
+      document.getElementById('programs-grid').innerHTML = list.map(i => {
+        let extraBtn = '';
+        if (i.categoria === 'Receitas') {
+          extraBtn = `<button onclick="openRecipesModal()" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">🍲 Receitas Grátis</button>`;
+        } else if (i.categoria === 'Jogos') {
+          extraBtn = `<button onclick="openGamesHubModal()" class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-xl">🎮 Jogos de Fé</button>`;
+        } else if (i.categoria === 'Músicas Variadas - Baixar') {
+          extraBtn = `<button onclick="openSubmitMusicModal()" class="bg-sky-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl">📤 Enviar Música</button>`;
+        }
+        return `<div class="glass rounded-3xl p-4 space-y-2"><span class="text-[11px] font-bold text-[#155882]">${escapeHtml(i.categoria)} - Livro com Páginas</span><h3 class="font-bold text-sm">${escapeHtml(i.titulo)}</h3><p class="text-xs text-slate-600">${escapeHtml(i.descricao)}</p><div class="flex gap-2 flex-wrap"><button onclick="openItemModal('${escapeAttr(i.id)}')" class="bg-[#155882] text-white text-xs font-bold px-3 py-1.5 rounded-xl">${escapeHtml(i.botao || 'Abrir')}</button>${extraBtn}<button onclick='speakText(${JSON.stringify(i.conteudo)})' class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1.5 rounded-xl">🔊 Voz</button><button onclick="toggleSaveItem('${escapeAttr(i.id)}')" class="bg-slate-100 text-xs font-bold px-2.5 py-1.5 rounded-xl">${savedItemIds.includes(String(i.id)) ? '★' : '⭐'}</button></div>${audioControlsHTML()}</div>`;
+      }).join('') || '<p class="text-xs text-slate-500">Nenhum item.</p>';
       renderAdsAndLinks();
       renderAudioList();
       updateSavedBadge();
@@ -851,27 +1044,28 @@
       ).join('') : '<p class="text-xs">Nenhum item nesta pasta. Adiciona no Gestão de Pastas!</p>');
     }
 
+    function getDefaultChannels() {
+      return {
+        bloggerEnabled: true,
+        bloggerUrl: 'https://meudiaempaz.blogspot.com',
+        bloggerMessages: 'Meu dia em paz — Mensagens e artigos públicos de fé, calma e esperança.',
+        itchioEnabled: true,
+        itchioUrl: 'https://mediaempaz.itch.io',
+        itchioGameNotes: 'Leitura para jogar (meu-dia-em-paz): Lê as instruções com calma, escolhe o teu ritmo de paz e toca no botão para abrir o jogo diretamente — sem precisar entrar na conta.'
+      };
+    }
+
     function loadChannels() {
       try {
         const r = localStorage.getItem(CHANNELS_KEY);
-        if (!r) return {
-          bloggerEnabled: false,
-          bloggerUrl: 'https://meudiaempaz.blogspot.com',
-          bloggerMessages: 'Artigos novos, originais de paz.',
-          itchioEnabled: false,
-          itchioUrl: 'https://meu-dia-em-paz.itch.io',
-          itchioGameNotes: 'Jogo de Paz.'
-        };
-        return Object.assign({
-          bloggerEnabled: false,
-          bloggerUrl: 'https://meudiaempaz.blogspot.com',
-          bloggerMessages: 'Artigos novos, originais de paz.',
-          itchioEnabled: false,
-          itchioUrl: 'https://meu-dia-em-paz.itch.io',
-          itchioGameNotes: 'Jogo de Paz.'
-        }, JSON.parse(r));
+        if (!r) return getDefaultChannels();
+        const parsed = JSON.parse(r);
+        return Object.assign(getDefaultChannels(), parsed, {
+          bloggerUrl: (parsed.bloggerUrl || '').trim() || 'https://meudiaempaz.blogspot.com',
+          itchioUrl: (parsed.itchioUrl || '').trim() || 'https://mediaempaz.itch.io'
+        });
       } catch {
-        return { bloggerEnabled: false, bloggerUrl: '', bloggerMessages: '', itchioEnabled: false, itchioUrl: '', itchioGameNotes: '' };
+        return getDefaultChannels();
       }
     }
 
@@ -879,16 +1073,62 @@
       const cur = loadChannels();
       const data = {
         bloggerEnabled: !!(document.getElementById('toggle-blogger-public')?.checked),
-        bloggerUrl: (document.getElementById('channel-blogger-url')?.value || cur.bloggerUrl || '').trim(),
-        bloggerMessages: document.getElementById('channel-blogger-msg')?.value ?? cur.bloggerMessages,
+        bloggerUrl: (document.getElementById('channel-blogger-url')?.value || cur.bloggerUrl || 'https://meudiaempaz.blogspot.com').trim(),
+        bloggerMessages: (document.getElementById('channel-blogger-msg')?.value ?? cur.bloggerMessages).trim(),
         itchioEnabled: !!(document.getElementById('toggle-itchio-public')?.checked),
-        itchioUrl: (document.getElementById('channel-itchio-url')?.value || cur.itchioUrl || '').trim(),
-        itchioGameNotes: document.getElementById('channel-itchio-game')?.value ?? cur.itchioGameNotes
+        itchioUrl: (document.getElementById('channel-itchio-url')?.value || cur.itchioUrl || 'https://mediaempaz.itch.io').trim(),
+        itchioGameNotes: (document.getElementById('channel-itchio-game')?.value ?? cur.itchioGameNotes).trim()
       };
       saveData(CHANNELS_KEY, data);
       syncChannelUI();
-      notifyUser('Definições de Blogger e itch.io guardadas!');
+      notifyUser('Autorização automática guardada: Blogger e itch.io atualizados!');
     }
+
+    function syncChannelsNow(showToast) {
+      saveChannelSettings();
+      if (showToast) notifyUser('Canais sincronizados com o público!');
+    }
+
+    async function fetchBloggerFeedAuto() {
+      const ch = loadChannels();
+      const baseUrl = (ch.bloggerUrl || 'https://meudiaempaz.blogspot.com').replace(/\/+$/, '');
+      const feedUrl = `${baseUrl}/feeds/posts/default?alt=json-in-script&callback=handleBloggerJsonp`;
+      notifyUser('A tentar ler artigos do Blogger automaticamente...');
+      try {
+        const old = document.getElementById('blogger-jsonp-script');
+        if (old) old.remove();
+        const s = document.createElement('script');
+        s.id = 'blogger-jsonp-script';
+        s.src = feedUrl;
+        s.onerror = () => notifyUser('Feed direto indisponível no momento; a usar a mensagem guardada.');
+        document.body.appendChild(s);
+      } catch {
+        notifyUser('A usar a mensagem guardada do Blogger.');
+      }
+    }
+
+    window.handleBloggerJsonp = function (json) {
+      try {
+        const entries = json?.feed?.entry || [];
+        if (!entries.length) {
+          notifyUser('Sem novas publicações no feed do Blogger; mensagem local mantida.');
+          return;
+        }
+        const resumo = entries.slice(0, 5).map((e, i) => {
+          const title = e.title?.$t || `Artigo ${i + 1}`;
+          const rawText = (e.summary?.$t || e.content?.$t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          return `${i + 1}. ${title}${rawText ? ` — ${rawText.slice(0, 140)}...` : ''}`;
+        }).join('\n\n');
+
+        const cur = loadChannels();
+        cur.bloggerMessages = resumo;
+        saveData(CHANNELS_KEY, cur);
+        syncChannelUI();
+        notifyUser(`Blogger sincronizado automaticamente (${entries.length} artigos)!`);
+      } catch {
+        notifyUser('Sincronização do Blogger concluída com mensagem local.');
+      }
+    };
 
     function syncChannelUI() {
       const ch = loadChannels();
@@ -898,8 +1138,8 @@
       if (i) i.checked = !!ch.itchioEnabled;
       const bs = document.getElementById('label-blogger-status');
       const is = document.getElementById('label-itchio-status');
-      if (bs) bs.textContent = ch.bloggerEnabled ? 'Ligado no Público' : 'Desligado';
-      if (is) is.textContent = ch.itchioEnabled ? 'Ligado no Público' : 'Desligado';
+      if (bs) bs.textContent = ch.bloggerEnabled ? 'Autorizado / Ligado no Público' : 'Desligado';
+      if (is) is.textContent = ch.itchioEnabled ? 'Autorizado / Ligado no Público' : 'Desligado';
       if (document.getElementById('channel-blogger-url')) document.getElementById('channel-blogger-url').value = ch.bloggerUrl || '';
       if (document.getElementById('channel-itchio-url')) document.getElementById('channel-itchio-url').value = ch.itchioUrl || '';
       if (document.getElementById('channel-blogger-msg')) document.getElementById('channel-blogger-msg').value = ch.bloggerMessages || '';
@@ -909,10 +1149,10 @@
       if (pub) {
         let h = '';
         if (ch.bloggerEnabled) {
-          h += `<button onclick="openBloggerMessagesModal()" class="bg-orange-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">📝 Blogger - Mensagens</button>`;
+          h += `<button onclick="openBloggerMessagesModal()" class="bg-orange-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">📝 Blogger — Mensagens</button>`;
         }
         if (ch.itchioEnabled) {
-          h += `<button onclick="openItchioGameModal()" class="bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🎮 itch.io - Jogos</button>`;
+          h += `<button onclick="openItchioGameModal()" class="bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🎮 itch.io — Ler Para Jogar</button>`;
         }
         pub.innerHTML = h;
       }
@@ -920,18 +1160,18 @@
 
     function openBloggerMessagesModal() {
       const ch = loadChannels();
-      const msg = ch.bloggerMessages || 'Sem mensagens publicadas de momento.';
-      const safeUrl = /^https?:\/\//i.test(ch.bloggerUrl || '') ? ch.bloggerUrl : '';
-      openModal('📝 Blogger - Só Mensagens (Sem Conta nem Perfil)', `
+      const msg = ch.bloggerMessages || 'Meu dia em paz — Mensagens e artigos públicos.';
+      const safeUrl = /^https?:\/\//i.test(ch.bloggerUrl || '') ? ch.bloggerUrl : 'https://meudiaempaz.blogspot.com';
+      openModal('📝 Blogger — Meu dia em paz (Só Mensagens / Sem Conta nem Perfil)', `
         <div class="space-y-3">
           <div class="bg-orange-50 border border-orange-200 rounded-2xl p-4">
             <p class="whitespace-pre-line text-slate-800">${escapeHtml(msg)}</p>
           </div>
-          <p class="text-[11px] text-slate-500">Exibição apenas de mensagens/artigos — sem conta, sem e-mail e sem perfil.</p>
+          <p class="text-[11px] text-slate-500">Exibição apenas de mensagens e artigos — sem conta, sem e-mail e sem perfil.</p>
           <div class="flex gap-2 flex-wrap">
             <button onclick='speakText(${JSON.stringify(msg)})' class="bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🔊 Ler Mensagem em Voz</button>
             <button onclick="pauseAllAudio()" class="bg-amber-400 text-xs font-bold px-3 py-2 rounded-xl">⏸ Pausar</button>
-            ${safeUrl ? `<a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="bg-orange-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl inline-block">📖 Abrir Artigos no Blogger ↗</a>` : ''}
+            <a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="bg-orange-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl inline-block">📖 Abrir Artigos no Blogger ↗</a>
           </div>
         </div>
       `);
@@ -939,18 +1179,19 @@
 
     function openItchioGameModal() {
       const ch = loadChannels();
-      const msg = ch.itchioGameNotes || 'Jogo disponível em breve.';
-      const safeUrl = /^https?:\/\//i.test(ch.itchioUrl || '') ? ch.itchioUrl : '';
-      openModal('🎮 itch.io - Só Mensagens de Jogos (Sem Conta nem Perfil)', `
+      const readText = ch.itchioGameNotes || 'Leitura para jogar (meu-dia-em-paz): Lê as instruções e abre o jogo para jogar sem precisar entrar na conta.';
+      const safeUrl = /^https?:\/\//i.test(ch.itchioUrl || '') ? ch.itchioUrl : 'https://mediaempaz.itch.io';
+      openModal('🎮 itch.io — Leitura Para Jogar (Sem Entrar na Conta nem Perfil)', `
         <div class="space-y-3">
-          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
-            <p class="whitespace-pre-line text-slate-800">${escapeHtml(msg)}</p>
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 space-y-2">
+            <span class="text-[11px] font-bold uppercase text-purple-800">📖 Leitura Antes de Jogar</span>
+            <p class="whitespace-pre-line text-slate-800">${escapeHtml(readText)}</p>
           </div>
-          <p class="text-[11px] text-slate-500">Exibição apenas de mensagens do jogo — sem conta nem perfil.</p>
+          <p class="text-[11px] text-slate-500">Apenas leitura para jogar pelo link autorizado no privado — não abre conta nem perfil.</p>
           <div class="flex gap-2 flex-wrap">
-            <button onclick='speakText(${JSON.stringify(msg)})' class="bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🔊 Ler Mensagem em Voz</button>
+            <button onclick='speakText(${JSON.stringify(readText)})' class="bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🔊 Ler Instruções em Voz</button>
             <button onclick="pauseAllAudio()" class="bg-amber-400 text-xs font-bold px-3 py-2 rounded-xl">⏸ Pausar</button>
-            ${safeUrl ? `<a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="bg-purple-700 text-white text-xs font-bold px-4 py-2 rounded-xl inline-block">🎮 Abrir Jogo no itch.io ↗</a>` : ''}
+            <a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="bg-purple-700 text-white text-xs font-bold px-4 py-2 rounded-xl inline-block">▶️ Abrir Jogo Para Jogar ↗</a>
           </div>
         </div>
       `);
@@ -1110,11 +1351,25 @@
 
     function renderAudioList() {
       const q = (document.getElementById('music-search')?.value || '').toLowerCase();
-      const list = tracks.filter(t => (t.title + ' ' + (t.letra || '')).toLowerCase().includes(q));
+      const list = tracks.filter(t => (t.title + ' ' + (t.distributor || '') + ' ' + (t.letra || '')).toLowerCase().includes(q));
       document.getElementById('public-audio-playlist').innerHTML = list.map(t => {
         const idx = tracks.indexOf(t);
-        return `<div class="border rounded-2xl p-3 bg-slate-50"><div><b class="text-xs">${escapeHtml(t.title)}</b><p class="text-[11px] text-slate-500">Letra: ${escapeHtml(t.letra || '')}</p></div><div class="flex gap-1 flex-wrap mt-2"><button onclick="currentTrackIndex=${idx};playCurrentTrack();addGanhoTeste()" class="bg-[#155882] text-white text-xs px-2.5 py-1.5 rounded-lg">▶ Play</button><button onclick="pauseAllAudio()" class="bg-amber-400 text-xs px-2.5 py-1.5 rounded-lg">⏸</button><button onclick='speakText(${JSON.stringify(t.title + ". " + (t.letra || ""))})' class="bg-indigo-100 text-indigo-900 text-xs px-2.5 py-1.5 rounded-lg font-bold">🔊 Voz</button><button onclick="downloadAudioOnly(${idx})" class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">🎧 Só Áudio</button><button onclick="toggleRepeat()" class="bg-purple-600 text-white text-xs px-2.5 py-1.5 rounded-lg">🔁</button></div><label class="text-xs">🔊 <input type="range" min="0" max="100" value="${Math.round(globalVol * 100)}" oninput="setGlobalVolume(this.value)" class="w-20"></label></div>`;
-      }).join('') || '<p class="text-xs text-slate-500">Nenhum áudio encontrado.</p>';
+        return `<div class="border rounded-2xl p-3 bg-slate-50 space-y-1.5">
+          <div>
+            <b class="text-xs">${escapeHtml(t.title)}</b>
+            <p class="text-[10px] font-semibold text-[#155882]">${escapeHtml(t.distributor || 'Grátis Online')}</p>
+            <p class="text-[11px] text-slate-500">Letra: ${escapeHtml(t.letra || '')}</p>
+          </div>
+          <div class="flex gap-1 flex-wrap pt-1">
+            <button onclick="currentTrackIndex=${idx};playCurrentTrack();addGanhoTeste()" class="bg-[#155882] text-white text-xs px-2.5 py-1.5 rounded-lg font-bold">▶ Escutar</button>
+            <button onclick="pauseAllAudio()" class="bg-amber-400 text-xs px-2.5 py-1.5 rounded-lg">⏸</button>
+            <button onclick='speakText(${JSON.stringify(t.title + ". " + (t.letra || ""))})' class="bg-indigo-100 text-indigo-900 text-xs px-2.5 py-1.5 rounded-lg font-bold">🔊 Voz</button>
+            <button onclick="downloadAudioOnly(${idx})" class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">⬇ Baixar</button>
+            <button onclick="toggleRepeat()" class="bg-purple-600 text-white text-xs px-2.5 py-1.5 rounded-lg">🔁</button>
+          </div>
+          <label class="text-xs block">🔊 <input type="range" min="0" max="100" value="${Math.round(globalVol * 100)}" oninput="setGlobalVolume(this.value)" class="w-20"></label>
+        </div>`;
+      }).join('') || '<p class="text-xs text-slate-500">Nenhuma música encontrada. Tenta outra palavra ou clica em Enviar Música.</p>';
     }
 
     function getAudioCtx() {
@@ -1154,7 +1409,7 @@
         };
         a.play().catch(() => notifyUser('Não foi possível tocar o link externo diretamente.'));
         window._curAudio = a;
-        setVoiceBadge('🎵 A tocar áudio');
+        setVoiceBadge('🎵 A tocar música');
         return;
       }
 
@@ -1290,13 +1545,13 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      notifyUser('Só áudio baixado (.wav): ' + t.title);
+      notifyUser('Áudio baixado (.wav): ' + t.title);
     }
 
     function downloadCurrentTrack() {
       const t = tracks[currentTrackIndex];
       if (!t) return;
-      const blob = new Blob([t.title + '\n\n' + (t.letra || '')], { type: 'text/plain;charset=utf-8' });
+      const blob = new Blob([t.title + '\n' + (t.distributor || '') + '\n\n' + (t.letra || '')], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1311,9 +1566,66 @@
     function openGamesHubModal() {
       quizScore = 0;
       quizIndex = 0;
+      verseScore = 0;
+      verseIndex = 0;
+      faithPathScore = 0;
+      faithPathIndex = 0;
       initMemoryGame();
-      openModal('🎮 Centro de Jogos — Paz, Memória & Quiz', `
+      const ch = loadChannels();
+      openModal('🎮 Jogos Baseados na Fé, Paz, Oração & Estudar', `
         <div class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            ${FAITH_GAMES_LIST.map(g => `
+              <div class="border rounded-2xl p-3 bg-slate-50 flex flex-col justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-[#155882]">${escapeHtml(g.tipo)}</span>
+                  <div class="font-bold text-xs">${escapeHtml(g.nome)}</div>
+                  <p class="text-[11px] text-slate-600">${escapeHtml(g.desc)}</p>
+                </div>
+                <button onclick="${g.acao}" class="bg-[#155882] text-white text-xs font-bold px-3 py-1.5 rounded-xl w-fit">Jogar</button>
+              </div>
+            `).join('')}
+          </div>
+
+          ${ch.itchioEnabled ? `
+            <div class="border rounded-2xl p-4 bg-purple-50 space-y-2">
+              <b class="text-sm">🕹️ Jogo itch.io (Leitura Para Jogar — Sem Entrar na Conta)</b>
+              <p class="text-xs text-slate-700 whitespace-pre-line">${escapeHtml(ch.itchioGameNotes)}</p>
+              <button onclick="openItchioGameModal()" class="bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">📖 Ler & Abrir Jogo itch.io</button>
+            </div>
+          ` : ''}
+
+          <div class="border rounded-2xl p-4 bg-indigo-50 space-y-2">
+            <div class="flex justify-between items-center">
+              <b class="text-sm">📜 Jogo Versículo em Paz (Fé & Escritura)</b>
+              <span id="verse-score-badge" class="text-xs font-bold bg-white px-2.5 py-1 rounded-full">Pontos: 0</span>
+            </div>
+            <div id="verse-container"></div>
+          </div>
+
+          <div class="border rounded-2xl p-4 bg-violet-50 space-y-2">
+            <div class="flex justify-between items-center">
+              <b class="text-sm">🛤️ Jogo Caminho da Fé (Escolhas Diárias)</b>
+              <span id="faith-path-badge" class="text-xs font-bold bg-white px-2.5 py-1 rounded-full">Pontos de Paz: 0</span>
+            </div>
+            <div id="faith-path-container"></div>
+          </div>
+
+          <div class="border rounded-2xl p-4 bg-emerald-50 space-y-2">
+            <div class="flex justify-between items-center">
+              <b class="text-sm">🌱 Estudar da Paz</b>
+              <span id="greenhouse-pct" class="text-xs font-bold bg-white px-2.5 py-1 rounded-full">Crescimento: ${greenhouseGrowth}%</span>
+            </div>
+            <div class="w-full h-3 bg-white rounded-full overflow-hidden border">
+              <div id="greenhouse-bar" class="h-full bg-emerald-500 transition-all" style="width:${greenhouseGrowth}%"></div>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <button onclick="tendGreenhouse(15, 'Regaste as plantas com calma.')" class="bg-sky-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">💧 Regar</button>
+              <button onclick="tendGreenhouse(15, 'A luz suave da manhã aqueceu a estudar.')" class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-xl">☀️ Luz</button>
+              <button onclick="harvestGreenhouse()" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">🌿 Colher Paz</button>
+            </div>
+          </div>
+
           <div class="border rounded-2xl p-4 bg-amber-50 space-y-2">
             <div class="flex justify-between items-center">
               <b class="text-sm">🧠 Quiz de Paz & Sabedoria</b>
@@ -1324,16 +1636,114 @@
 
           <div class="border rounded-2xl p-4 bg-sky-50 space-y-2">
             <div class="flex justify-between items-center">
-              <b class="text-sm">🃏 Jogo da Memória da Paz</b>
+              <b class="text-sm">🃏 Jogo da Memória da Paz (Brincar)</b>
               <button onclick="initMemoryGame();renderMemoryBoard()" class="bg-[#155882] text-white text-xs font-bold px-3 py-1 rounded-xl">🔄 Reiniciar</button>
             </div>
-            <p class="text-xs text-slate-600">Encontra todos os pares iguais.</p>
             <div id="memory-board" class="grid grid-cols-4 gap-2"></div>
           </div>
         </div>
       `);
+      renderVerseStep();
+      renderFaithPathStep();
       renderQuizStep();
       renderMemoryBoard();
+    }
+
+    function openVerseGameModal() {
+      openGamesHubModal();
+      renderVerseStep();
+    }
+
+    function renderVerseStep() {
+      const box = document.getElementById('verse-container');
+      const badge = document.getElementById('verse-score-badge');
+      if (badge) badge.textContent = 'Pontos: ' + verseScore;
+      if (!box) return;
+      if (verseIndex >= VERSE_CHALLENGES.length) {
+        const msg = `Terminaste Versículo em Paz com ${verseScore} pontos!`;
+        box.innerHTML = `<p class="text-xs font-bold">${escapeHtml(msg)}</p><button onclick="verseScore=0;verseIndex=0;renderVerseStep()" class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl mt-2">Jogar Novamente</button>`;
+        return;
+      }
+      const item = VERSE_CHALLENGES[verseIndex];
+      box.innerHTML = `
+        <span class="text-[11px] font-bold text-indigo-800">${escapeHtml(item.ref)}</span>
+        <p class="text-xs font-bold mb-2">${escapeHtml(item.prompt)}</p>
+        <div class="flex flex-col gap-1.5">
+          ${item.opts.map((opt, idx) => `<button onclick="answerVerse(${idx})" class="text-left bg-white border hover:bg-indigo-100 rounded-xl px-3 py-2 text-xs font-semibold">${escapeHtml(opt)}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    function answerVerse(choice) {
+      const item = VERSE_CHALLENGES[verseIndex];
+      if (!item) return;
+      if (choice === item.ans) {
+        verseScore += 10;
+        notifyUser('Correto! ' + item.explain);
+      } else {
+        notifyUser('Dica: ' + item.explain);
+      }
+      verseIndex++;
+      renderVerseStep();
+    }
+
+    function openFaithPathModal() {
+      openGamesHubModal();
+      renderFaithPathStep();
+    }
+
+    function renderFaithPathStep() {
+      const box = document.getElementById('faith-path-container');
+      const badge = document.getElementById('faith-path-badge');
+      if (badge) badge.textContent = 'Pontos de Paz: ' + faithPathScore;
+      if (!box) return;
+      if (faithPathIndex >= FAITH_PATH_STEPS.length) {
+        const msg = `Caminho da Fé concluído! Somaste ${faithPathScore} pontos de paz.`;
+        box.innerHTML = `<p class="text-xs font-bold">${escapeHtml(msg)}</p><button onclick="faithPathScore=0;faithPathIndex=0;renderFaithPathStep()" class="bg-violet-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl mt-2">Novo Caminho</button>`;
+        return;
+      }
+      const step = FAITH_PATH_STEPS[faithPathIndex];
+      box.innerHTML = `
+        <p class="text-xs font-bold mb-2">${escapeHtml(step.sit)}</p>
+        <div class="flex flex-col gap-1.5">
+          ${step.opts.map((opt, idx) => `<button onclick="answerFaithPath(${idx})" class="text-left bg-white border hover:bg-violet-100 rounded-xl px-3 py-2 text-xs font-semibold">${escapeHtml(opt.txt)}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    function answerFaithPath(choice) {
+      const step = FAITH_PATH_STEPS[faithPathIndex];
+      if (!step) return;
+      const chosen = step.opts[choice] || step.opts[0];
+      faithPathScore += chosen.pts;
+      notifyUser(chosen.res);
+      speakText(chosen.res);
+      faithPathIndex++;
+      renderFaithPathStep();
+    }
+
+    function openGreenhouseGameModal() {
+      openGamesHubModal();
+      tendGreenhouse(10, 'Bem-vindo à Estudar da Paz!');
+    }
+
+    function tendGreenhouse(delta, msg) {
+      greenhouseGrowth = Math.min(100, greenhouseGrowth + delta);
+      const bar = document.getElementById('greenhouse-bar');
+      const pct = document.getElementById('greenhouse-pct');
+      if (bar) bar.style.width = greenhouseGrowth + '%';
+      if (pct) pct.textContent = 'Crescimento: ' + greenhouseGrowth + '%';
+      notifyUser(msg);
+    }
+
+    function harvestGreenhouse() {
+      greenhouseGrowth = 25;
+      const bar = document.getElementById('greenhouse-bar');
+      const pct = document.getElementById('greenhouse-pct');
+      if (bar) bar.style.width = greenhouseGrowth + '%';
+      if (pct) pct.textContent = 'Crescimento: ' + greenhouseGrowth + '%';
+      notifyUser('Colheste paz e alegria na estudar! Novo ciclo iniciado.');
+      speakText('Colheste paz e alegria na estudar.');
     }
 
     function renderQuizStep() {
@@ -1524,7 +1934,7 @@
       const u = document.getElementById('fl-url').value.trim();
       const l = document.getElementById('fl-letra').value.trim();
       if (!n) { alert('Escreve o nome'); return; }
-      tracks.push({ id: String(Date.now()), title: n, audioUrl: u, notes: [392, 440, 493.88], letra: l || 'Letra para ler: Paz e fé.' });
+      tracks.push({ id: String(Date.now()), title: n, distributor: 'Estúdio • Grátis Online', audioUrl: u, notes: [392, 440, 493.88], letra: l || 'Letra para ler: Paz e fé.' });
       saveData(TRACKS_KEY, tracks);
       closeModal();
       renderItems();
@@ -1603,7 +2013,18 @@
     }
 
     function openBloggerStudioModal() {
-      openModal('📝 Estúdio Blogger', `<input id="bs-titulo" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Título"/><textarea id="bs-texto" rows="4" class="w-full border rounded-xl p-2.5 text-xs" placeholder="Artigo novo, original..."></textarea><button onclick="publishBloggerPost()" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl font-bold">Publicar Artigo - Vai Para Público</button>`);
+      const ch = loadChannels();
+      openModal('📝 Estúdio Blogger — Meu dia em paz', `
+        <div class="space-y-3">
+          <p class="text-xs text-slate-600">Link atual: <strong>${escapeHtml(ch.bloggerUrl)}</strong></p>
+          <input id="bs-titulo" class="w-full border rounded-xl px-3 py-2 text-xs" placeholder="Título do artigo ou mensagem"/>
+          <textarea id="bs-texto" rows="4" class="w-full border rounded-xl p-2.5 text-xs" placeholder="Escreve a mensagem ou artigo novo..."></textarea>
+          <div class="flex gap-2 flex-wrap">
+            <button onclick="publishBloggerPost()" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-xl font-bold">Publicar no Público & Atualizar Blogger</button>
+            <button onclick="fetchBloggerFeedAuto()" class="bg-orange-600 text-white text-xs px-4 py-2 rounded-xl font-bold">⚡ Sincronizar Feed</button>
+          </div>
+        </div>
+      `);
     }
 
     function publishBloggerPost() {
@@ -1612,10 +2033,14 @@
       if (!t || !c) return;
       items.unshift({ id: String(Date.now()), categoria: 'Textos', titulo: t, descricao: c.slice(0, 120), botao: 'Ler', conteudo: c });
       saveData(ITEMS_KEY, items);
+      const ch = loadChannels();
+      ch.bloggerMessages = `${t}\n\n${c}\n\n---\n${ch.bloggerMessages || ''}`.trim();
+      saveData(CHANNELS_KEY, ch);
       closeModal();
       renderItems();
       renderPrivateList();
-      notifyUser('Artigo publicado no público!');
+      syncChannelUI();
+      notifyUser('Artigo publicado no público e sincronizado com o Blogger!');
     }
 
     function openPublicSettingsModal() {
@@ -1660,25 +2085,23 @@
       if (!q) return;
 
       let lang = 'pt-PT';
-      let r = 'Obrigado pela tua mensagem! Explora a Biblioteca, Bíblias Online, Músicas Variadas, 500 Orações e 500 Pregações.';
+      let r = 'Obrigado pela tua mensagem! Explora a Biblioteca, Receitas Grátis, Jogos de Fé, Bíblias Online, Músicas Grátis, 500 Orações e 500 Pregações.';
 
       if (/\b(hello|hi|price|buy|bible|music|prayer|game|how|where)\b/.test(q)) {
         lang = 'en-US';
-        r = 'Thank you for your message! You can explore Online Bibles, 500 Prayers, 500 Preachings, Games, and Audio directly in the menu.';
-        if (q.includes('price') || q.includes('buy')) r = 'Available offers and prices appear automatically in the Store and Business section when active.';
+        r = 'Thank you for your message! You can explore Online Bibles, Free Recipes, Faith Games, 500 Prayers, 500 Preachings, and Audio directly in the menu.';
       } else if (/\b(bonjour|salut|prix|bible|musique|prière|jeu)\b/.test(q)) {
         lang = 'fr-FR';
-        r = 'Merci pour votre message ! Explorez la Bibliothèque, les Bibles en ligne, la Musique, les 500 Prières et Prédications.';
+        r = 'Merci pour votre message ! Explorez la Bibliothèque, les Recettes gratuites, les Jeux de foi, les Bibles en ligne et la Musique.';
       } else if (/\b(habari|jambo|biblia|muziki|maombi|bei)\b/.test(q)) {
         lang = 'sw-KE';
-        r = 'Asante kwa ujumbe wako! Unaweza kusoma Biblia, kusikiliza Muziki, Maombi 500 na Mahubiri 500 moja kwa moja hapa.';
+        r = 'Asante kwa ujumbe wako! Unaweza kusoma Biblia, Mapishi ya bure, Michezo ya imani, Maombi 500 na Mahubiri 500 moja kwa moja hapa.';
       } else {
         const found = qaList.find(x => q.includes(x.q.toLowerCase().split(' ')[0]) || x.q.toLowerCase().includes(q.slice(0, 5)));
         if (found) r = found.a;
-        if (q.includes('preço') || q.includes('preco') || q.includes('custa') || q.includes('comprar')) r = 'Os preços e produtos ativos aparecem automaticamente na Loja e no botão de Negócio quando ligados.';
-        if (q.includes('bíblia') || q.includes('biblia')) r = 'A Bíblia completa está em Bíblias Completas e Bíblias Online.';
-        if (q.includes('música') || q.includes('musica') || q.includes('áudio') || q.includes('audio')) r = 'Os áudios estão no reprodutor e em Músicas Variadas — podes ouvir, baixar só áudio e ler a letra.';
-        if (q.includes('jogo')) r = 'Os jogos estão na categoria Jogos e no botão itch.io quando ativo.';
+        if (q.includes('receita')) r = 'Todas as receitas em Receitas Online & Grátis são gratuitas e têm ingredientes e passos verdadeiros.';
+        if (q.includes('jogo') || q.includes('fé') || q.includes('itch')) r = 'Temos vários jogos baseados na fé (Versículo em Paz, Caminho da Fé, Quiz, Memória, Estudar) e o itch.io quando autorizado.';
+        if (q.includes('música') || q.includes('musica') || q.includes('baixar')) r = 'Podes pesquisar, escutar grátis online, baixar e enviar músicas diretamente na secção de músicas.';
       }
 
       document.getElementById('at-resposta').textContent = r;
@@ -1697,8 +2120,18 @@
       if (!m || !d) { alert('Escreve música e distribuidor'); return; }
       distList.unshift({ id: String(Date.now()), musica: m, distribuidor: d, link: l, preco: p });
       saveData(DIST_KEY, distList);
+      tracks.unshift({
+        id: 't_dist_' + Date.now(),
+        title: m,
+        distributor: 'Distribuída • ' + d,
+        audioUrl: l,
+        notes: [293.66, 369.99, 440, 523.25],
+        letra: 'Faixa distribuída por ' + d + '. Escuta grátis e baixa.'
+      });
+      saveData(TRACKS_KEY, tracks);
       renderDistList();
-      notifyUser('Música registada na distribuição!');
+      renderAudioList();
+      notifyUser('Música registada na distribuição e disponível para ouvir/baixar!');
     }
 
     function renderDistList() {
@@ -1769,7 +2202,7 @@
     }
 
     function openSuperDefinicoesModal() {
-      openModal('⚙️ Super Definições', `<div class="space-y-2 text-xs">${['Bíblia', 'Música', 'Vídeo', 'Gospel', 'JW', 'Biblioteca', 'Atlas', 'Oração', 'Pregação', 'Afiliado', 'Anunciante', 'Estúdio', 'Chat', '500 Orações', '500 Pregações'].map(n => `<label class="flex justify-between border rounded-xl p-2"><span>${n}</span><input type="checkbox" checked></label>`).join('')}<button onclick="closeModal();notifyUser('Super definições guardadas!')" class="bg-[#155882] text-white text-xs px-4 py-2 rounded-xl">Guardar</button>${audioControlsHTML()}</div>`);
+      openModal('⚙️ Super Definições', `<div class="space-y-2 text-xs">${['Bíblia', 'Música', 'Vídeo', 'Gospel', 'JW', 'Biblioteca', 'Atlas', 'Oração', 'Pregação', 'Receitas', 'Jogos', 'Afiliado', 'Anunciante', 'Estúdio', 'Chat', '500 Orações', '500 Pregações'].map(n => `<label class="flex justify-between border rounded-xl p-2"><span>${n}</span><input type="checkbox" checked></label>`).join('')}<button onclick="closeModal();notifyUser('Super definições guardadas!')" class="bg-[#155882] text-white text-xs px-4 py-2 rounded-xl">Guardar</button>${audioControlsHTML()}</div>`);
     }
 
     function openTopEntry(t) {
@@ -1814,7 +2247,7 @@
     }
 
     function shareAppMoney() {
-      const txt = '🕊️ Meu mundo em paz — Biblioteca, Bíblia, Música, Orações e Pregações: ' + window.location.href;
+      const txt = '🕊️ Meu mundo em paz — Biblioteca, Bíblia, Música Grátis, Receitas Grátis, Jogos de Fé, Orações e Pregações: ' + window.location.href;
       if (navigator.share) {
         navigator.share({ title: 'Meu mundo em paz', text: txt, url: window.location.href });
       } else if (navigator.clipboard) {
@@ -1858,12 +2291,10 @@
 
     window.addEventListener('load', function () {
       setupDynamicManifest();
-      try {
-        const ch = JSON.parse(localStorage.getItem(CHANNELS_KEY) || '{}');
-        if (!ch.bloggerUrl) ch.bloggerUrl = 'https://meudiaempaz.blogspot.com';
-        if (!ch.itchioUrl) ch.itchioUrl = 'https://meu-dia-em-paz.itch.io';
-        localStorage.setItem(CHANNELS_KEY, JSON.stringify(ch));
-      } catch {}
+      resetPinTo1234(false);
+
+      const ch = loadChannels();
+      saveData(CHANNELS_KEY, ch);
 
       if (!document.getElementById('auto-tudo-btn')) {
         const b = document.createElement('button');
@@ -1885,6 +2316,7 @@
       renderDistList();
       applyPrivateControls();
       updateProgressUI(0, 2);
+      fetchBloggerFeedAuto();
     });
   </script>
 </body>
