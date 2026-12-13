@@ -475,6 +475,68 @@ function openPublicSettingsModal(){
     '<br><br><button onclick="openSuperDefinicoesModal()" style="background:#155882;color:white;padding:10px 14px;border-radius:12px;font-size:12px;width:100%;">⚙️ Abrir TODAS as Definições (150 Funções)</button>'
   );
 }
+<<script>
+// ARRUMAR BOTÕES BRANCOS SEM LETRA
+setTimeout(function(){
+  var pills = document.getElementById('category-pills');
+  if(pills){
+    pills.innerHTML = 
+      '<button onclick="renderItems()" style="background:#155882;color:white;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:bold;">Todos</button> ' +
+      '<button onclick="openYouTubeMusicHubModal()" style="background:white;color:#1e293b;border:1px solid #cbd5e1;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:bold;">YouTube Músicas</button> ' +
+      '<button onclick="openCookingFullModal()" style="background:white;color:#1e293b;border:1px solid #cbd5e1;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:bold;">Cozinha</button> ' +
+      '<button onclick="openPrayers500Modal()" style="background:white;color:#1e293b;border:1px solid #cbd5e1;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:bold;">Orações</button>';
+  }
+},500);
+<<script>
+// 1. PASSARINHO SILENCIOSO - NINGUÉM DESCOBRE!
+var _taps = 0;
+var _ultimoToque = 0;
+function handleLogoTap(){
+  var agora = Date.now();
+  // Se passar 3 segundos sem tocar, começa do zero
+  if(agora - _ultimoToque > 3000) _taps = 0;
+  _ultimoToque = agora;
+  _taps++;
+  // SEM ALERT! SEM NADA! SILÊNCIO TOTAL!
+  if(_taps >= 5){
+    _taps = 0;
+    var box = document.getElementById('pin-box');
+    if(box){ box.style.display='flex'; box.classList.remove('hidden'); }
+  }
+  // 1, 2, 3, 4 toques = não acontece NADA, ninguém desconfia!
+}
+
+// 2. PASTAS ABREM DE VERDADE!
+function openItemModal(id){ openItemModal2(id); }
+function openItemModal2(t){
+  if(!t) t = 'Pasta';
+  if(t.indexOf('YouTube') > -1) return openYouTubeMusicHubModal();
+  if(t.indexOf('Cozinha') > -1) return openCookingFullModal();
+  if(t.indexOf('Jogos') > -1) return openGamesHubModal();
+  if(t.indexOf('Orações') > -1 || t.indexOf('Oracoes') > -1) return openPrayers500Modal();
+  if(t.indexOf('Pregações') > -1 || t.indexOf('Pregacoes') > -1) return openPreachings500Modal();
+  if(t.indexOf('Bíblia') > -1 || t.indexOf('Biblia') > -1) return openOnlineBiblesModal();
+  if(t.indexOf('JW') > -1) return openJWModal();
+  if(t.indexOf('Biblioteca') > -1) return openModal('📚 Biblioteca','Estudo, Escola, Brincar, Família. Tudo para aprender em paz!');
+  if(t.indexOf('Atlas') > -1) return openModal('🌍 Atlas Mundial','Países e Mapas do mundo todo!');
+  // Pasta normal - abre com texto + voz
+  openModal('📁 ' + t, '<p style="font-size:13px;white-space:pre-line;">Conteúdo de ' + t + '.\n\nA paz começa em casa. Respira, perdoa, agradece.</p><br><button onclick="speakText(\'' + t + '. A paz começa em casa.\')" style="background:#155882;color:white;padding:10px 14px;border-radius:12px;font-size:12px;">🔊 Ouvir em Voz</button>');
+}
+// Garante que o modal abre mesmo se estiver escondido
+function openModal(t,h){
+  var mt = document.getElementById('modal-title');
+  var mb = document.getElementById('modal-body');
+  var m = document.getElementById('app-modal');
+  if(mt) mt.textContent = t;
+  if(mb) mb.innerHTML = h;
+  if(m){ m.style.display='flex'; m.classList.remove('hidden'); m.classList.add('flex'); }
+}
+function closeModal(){
+  var m = document.getElementById('app-modal');
+  if(m){ m.style.display='none'; m.classList.add('hidden'); }
+}
+// Volta a desenhar as pastas com os botões a funcionar
+setTimeout(function(){ if(typeof renderItems==='function') renderItems(); }, 600);
 </script>
 </body>
 </html>
