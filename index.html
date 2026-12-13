@@ -1796,8 +1796,8 @@
             <button onclick="document.getElementById('bst-htmljs-code').value='';saveBloggerHtmlJsTab()" class="bg-rose-600 text-white font-bold px-3 py-2 rounded-xl">Remover Script</button>
           </div>
         `;
-      } else if (currentBloggerTab === 'gadgets') {
-        box.innerHTML = `
+      <}>< else if (currentBloggerTab === '><gadgets') {>
+        <box.innerHTML = `
           <b>🧩 Gadgets de "Meu dia em paz"</b>
           <div class="grid sm:grid-cols-2 gap-2">
             <input id="bst-gadget-title" class="border rounded-xl px-3 py-2" placeholder="Título do Gadget (ex: Versículo do Dia)" />
@@ -1805,19 +1805,19 @@
           </div>
           <button onclick="addBloggerGadget()" class="bg-[#155882] text-white font-bold px-4 py-2 rounded-xl">➕ Adicionar Gadget</button>
           <div class="space-y-1.5 pt-1">
-            ${(st.gadgets || []).map((g, idx) => `
+            <scri${(st.gadgets || []).map((g, idx) => `
               <div class="border rounded-xl p-2.5 bg-slate-50 flex justify-between items-center gap-2">
-                <div><b>${escapeHtml(g.title)}</b> — <span class="text-slate-600">${escapeHtml(g.content)}</span></div>
+                <div><b><${escapeHtml(g.title)}</b> — <span class="text-slate-600"><${escapeHtml(g.content)}</span></div>
                 <div class="flex gap-1">
                   <button onclick="toggleBloggerGadget(${idx})" class="px-2.5 py-1 rounded-lg font-bold ${g.active ? 'bg-emerald-600 text-white' : 'bg-slate-300'}">${g.active ? 'Ligado' : 'Desligado'}</button>
                   <button onclick="removeBloggerGadget(${idx})" class="bg-rose-600 text-white px-2.5 py-1 rounded-lg font-bold">Apagar</button>
                 </div>
-              </div>
-            `).join('')}
-          </div>
+              </><div>
+            <`).><join('')}
+          </><div>
         `;
-      } else if (currentBloggerTab === 'esquemas') {
-        box.innerHTML = `
+      <body} else if (currentBloggerTab === 'esquemas') {
+        <box.innerHTML = `
           <b>📐 Esquemas de Leitura — "Meu dia em paz"</b>
           <p class="text-slate-600">Escolhe o esquema de apresentação das mensagens:</p>
           <div class="flex gap-2 flex-wrap">
@@ -1825,8 +1825,8 @@
             <button onclick="setBloggerLayout('compacto')" class="px-3.5 py-2 rounded-xl font-bold border ${st.layoutMode === 'compacto' ? 'bg-[#155882] text-white' : 'bg-white'}">📋 Esquema Compacto (Lista Rápida)</button>
           </div>
         `;
-      } else if (currentBloggerTab === 'temas') {
-        box.innerHTML = `
+      <body<} else if (currentBloggerTab === 'temas') {
+        <box.innerHTML = `
           <b>🎨 Temas de "Meu dia em paz"</b>
           <div class="flex gap-2 flex-wrap">
             <button onclick="setBloggerTheme('sereno')" class="px-3.5 py-2 rounded-xl font-bold border ${st.themeStyle === 'sereno' ? 'bg-sky-700 text-white' : 'bg-sky-50'}">🕊️ Azul Sereno</button>
@@ -1834,8 +1834,8 @@
             <button onclick="setBloggerTheme('verde')" class="px-3.5 py-2 rounded-xl font-bold border ${st.themeStyle === 'verde' ? 'bg-emerald-700 text-white' : 'bg-emerald-50'}">🌿 Verde Paz</button>
           </div>
         `;
-      } else if (currentBloggerTab === 'lerlinks') {
-        box.innerHTML = `
+      } <else if (currentBloggerTab === 'lerlinks') {
+        <box.innerHTML = `
           <b>🔗 Ler Links — Leitor Direto de Links de "Meu dia em paz"</b>
           <div class="flex gap-2 flex-wrap">
             <input id="bst-link-title" class="border rounded-xl px-3 py-2 flex-1 min-w-[150px]" placeholder="Nome do Link" />
@@ -1843,24 +1843,22 @@
             <button onclick="addAndReadBloggerLink()" class="bg-orange-600 text-white font-bold px-4 py-2 rounded-xl">🔗 Guardar & Ler Link</button>
           </div>
           <div class="space-y-1.5 pt-1">
-            ${(st.savedLinks || []).map((lk, idx) => `
+            <${(<st>.<savedLinks || []).map((lk, idx) => `
               <div class="border rounded-xl p-2.5 bg-slate-50 flex justify-between items-center gap-2 flex-wrap">
                 <div>
-                  <b>${escapeHtml(lk.title)}</b>
+                  <b>${<escapeHtml(lk.title)}</b>
                   <p class="text-[11px] text-sky-700 break-all">${escapeHtml(lk.url)}</p>
-                </div>
+                </<div>
                 <div class="flex gap-1.5">
                   <button onclick="readSpecificBloggerLink(${idx})" class="bg-[#155882] text-white font-bold px-2.5 py-1 rounded-lg">📖 Ler Link</button>
                   <a href="${escapeAttr(lk.url)}" target="_blank" rel="noopener noreferrer" class="bg-orange-600 text-white font-bold px-2.5 py-1 rounded-lg">Abrir ↗</a>
                   <button onclick="removeBloggerLink(${idx})" class="bg-rose-600 text-white font-bold px-2.5 py-1 rounded-lg">Apagar</button>
                 </div>
               </div>
-            `).join('')}
-          </div>
+           < `).<join('')}
+          </><div>
         `;
-      }
-    }
-
+     < }<script>
     function publishNewBloggerArticle() {
       const title = (document.getElementById('bst-pub-title')?.value || '').trim();
       const body = (document.getElementById('bst-pub-body')?.value || '').trim();
