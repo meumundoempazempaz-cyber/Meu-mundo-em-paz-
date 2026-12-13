@@ -537,6 +537,40 @@ function closeModal(){
 }
 // Volta a desenhar as pastas com os botões a funcionar
 setTimeout(function(){ if(typeof renderItems==='function') renderItems(); }, 600);
+<script>
+// ARRUMAR PILLS BRANCAS DE VEZ - SOBRESCREVE renderItems
+function renderItems(){
+  var grid = document.getElementById('programs-grid');
+  if(grid){
+    var lista = [
+      {t:'Texto Novo Original - Paz Começa em Casa',c:'Textos',d:'Texto completo para ler e ouvir.',b:'Ler texto'},
+      {t:'Pasta YouTube Músicas',c:'YouTube Músicas',d:'Cânticos, Chuva, Estudar, Crianças.',b:'Abrir Pasta YouTube'},
+      {t:'Cozinha Completa',c:'Cozinha Completa',d:'Receitas passo a passo.',b:'Abrir Cozinha'},
+      {t:'Biblioteca',c:'Biblioteca',d:'Estudo, Escola, Brincar, Família.',b:'Abrir biblioteca'},
+      {t:'Bíblia Completa',c:'Bíblias Completas',d:'Ler toda Bíblia.',b:'Abrir Bíblia'},
+      {t:'JW.ORG',c:'JW.ORG',d:'Cânticos e estudo.',b:'Abrir JW'},
+      {t:'Atlas Mundial',c:'Atlas Mundial',d:'Países e Mapas.',b:'Abrir Atlas'},
+      {t:'Orações - 500 Orações',c:'Orações',d:'500 orações completas.',b:'Abrir 500 Orações'},
+      {t:'Pregações - 500 Pregações',c:'Pregações',d:'500 pregações.',b:'Abrir 500 Pregações'},
+      {t:'Jogos Baseados na Fé',c:'Jogos',d:'Jogos de fé.',b:'Entrar nos jogos'}
+    ];
+    grid.innerHTML = lista.map(function(it){
+      return '<div style="background:white;border:1px solid #e2e8f0;border-radius:20px;padding:14px;"><span style="font-size:10px;font-weight:800;color:#155882;">'+it.c+'</span><h3 style="font-weight:800;font-size:14px;color:#1e293b;">'+it.t+'</h3><p style="font-size:12px;color:#475569;">'+it.d+'</p><button onclick="openItemModal2(\''+it.t+'\')" style="background:#155882;color:white;font-size:12px;font-weight:bold;padding:7px 12px;border-radius:12px;margin-top:6px;">'+it.b+'</button></div>';
+    }).join('');
+    var cnt = document.getElementById('programs-count');
+    if(cnt) cnt.textContent = '10 pastas';
+  }
+  // PILLS COM LETRA PRETA - AGORA SIM!
+  var pills = document.getElementById('category-pills');
+  if(pills){
+    pills.innerHTML =
+      '<button onclick="renderItems()" style="background:#155882;color:white;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:bold;">Todos</button> ' +
+      '<button onclick="openYouTubeMusicHubModal()" style="background:white;color:#1e293b;border:1px solid #cbd5e1;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:bold;">YouTube Músicas</button> ' +
+      '<button onclick="openCookingFullModal()" style="background:white;color:#1e293b;border:1px solid #cbd5e1;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:bold;">Cozinha</button> ' +
+      '<button onclick="openPrayers500Modal()" style="background:white;color:#1e293b;border:1px solid #cbd5e1;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:bold;">Orações</button>';
+  }
+}
+renderItems();
 </script>
 </body>
 </html>
