@@ -623,7 +623,35 @@
     } else if(inp !== null){
       alert('Código errado! O código é 1234');
     }
-  </script>
+  </<script>
+  // ARRUMAR ABRIR - TODAS AS PASTAS ABREM
+  function openModal(title, html){
+    var m = document.getElementById('app-modal');
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').innerHTML = html;
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+    m.style.display = 'flex';
+  }
+  function closeModal(){
+    var m = document.getElementById('app-modal');
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+    m.style.display = 'none';
+  }
+  function openItemModal(id){
+    var it = items.find(function(x){ return String(x.id) === String(id); });
+    if(!it){ alert('Pasta não encontrada!'); return; }
+    if(it.categoria === 'YouTube Músicas'){ return openYouTubeMusicHubModal(); }
+    if(it.categoria === 'Cozinha Completa'){ return openCookingFullModal(); }
+    if(it.categoria === 'Jogos'){ return openGamesHubModal(); }
+    if(it.categoria === 'Orações'){ return openPrayers500Modal(); }
+    if(it.categoria === 'Pregações'){ return openPreachings500Modal(); }
+    if(it.categoria === 'Bíblias Completas'){ return openOnlineBiblesModal(); }
+    if(it.categoria === 'JW.ORG'){ return openJWModal(); }
+    openModal(it.titulo, '<div style="background:#fffdf5;border:1px solid #e7d9b0;padding:14px;border-radius:16px;font-size:13px;white-space:pre-line;">' + (it.conteudo||'Sem conteúdo') + '</div><br><button onclick="closeModal()" style="background:#155882;color:white;padding:8px 14px;border-radius:12px;font-size:12px;">Fechar</button>');
+  }
+</script>
 </body>
 </html>
 
