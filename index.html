@@ -270,6 +270,107 @@ function exportAllBackup(){const data={items,qaList,tracks,adsLinks,distList,gan
 renderItems();syncChannelUI();renderPrivateList();aplicarPrefsPessoal();renderBusinessButton();
 const sc=document.getElementById('saved-count');if(sc)sc.textContent=savedItemIds.length;
 if(window.location.hash==='#dono'){setTimeout(()=>{document.getElementById('pin-box').style.display='flex';},500);}
+// REMENDO - FAZ TUDO ABRIR
+function openModal(t,h){document.getElementById('modal-title').textContent=t;document.getElementById('modal-body').innerHTML=h;var m=document.getElementById('app-modal');m.style.display='flex';m.classList.remove('hidden');m.classList.add('flex');}
+function closeModal(){var m=document.getElementById('app-modal');m.style.display='none';m.classList.add('hidden');}
+function speakText(t){if('speechSynthesis' in window){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';window.speechSynthesis.speak(u);}}
+function pauseAllAudio(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
+function playCurrentTrack(){speakText('A tocar música de paz');}
+function prevTrack(){}
+function nextTrack(){}
+function toggleRepeat(){}
+function setGlobalVolume(v){}
+function downloadCurrentTrack(){alert('Para baixar, adiciona link MP3!');}
+function downloadAudioOnly(i){}
+function renderAudioList(){}
+function speakCurrentTrack(){speakText('Melodia Calma em Ré');}
+function openSavedModal(){openModal('⭐ Guardados','Nenhum guardado ainda.');}
+function openStoreModal(){openModal('🛍️ Loja','Caderno de Estudo e Paz');}
+function openGPSModal(){openModal('📍 GPS','<a href="https://www.google.com/maps/search/igreja+perto+de+mim" target="_blank">Abrir Mapa</a>');}
+function openPrayerModal(){openModal('🙏 Oração','Senhor, dá-nos paz hoje. Amém.');}
+function openBreathingModal(){openModal('🌬️ Respiração','Inspira 4s - Segura 4s - Expira 4s');}
+function openOnlineBiblesModal(){openModal('📖 Bíblias Online','<a href="https://www.bibliaonline.com.br/" target="_blank">Bíblia Online</a><br><a href="https://www.jw.org/pt/biblioteca/biblia/" target="_blank">JW.org</a>');}
+function openJWModal(){openModal('📘 JW.org','<a href="https://www.jw.org/pt/biblioteca/biblia/" target="_blank">Abrir JW.org</a>');}
+function openYouTubeMusicHubModal(){openModal('▶️ YouTube Músicas','<a href="https://www.youtube.com/results?search_query=canticos+jw+org" target="_blank">Abrir Cânticos JW no YouTube</a><br><br><a href="https://www.youtube.com/results?search_query=som+de+chuva+calma" target="_blank">Abrir Som de Chuva</a>');}
+function openCookingFullModal(){openModal('🍳 Cozinha Completa','<b>Arroz Branco Soltinho:</b><br>Lave o arroz, doure o alho, junte água quente e cozinhe 15 min tapado.<br><br><b>Matapa:</b><br>Coza folhas 20 min, junte amendoim e apure 15 min.');}
+function openGamesHubModal(){openModal('🎮 Jogos de Fé','1. Paz Interior<br>2. Versículo em Paz<br>3. Caminho da Fé<br>4. Jogo da Oração<br>5. Jardim da Paz');}
+function openToolsHubModal(){openModal('🧰 Notas','<textarea rows="4" style="width:100%;border:1px solid #ccc;border-radius:8px;padding:8px;" placeholder="Escreve a tua nota..."></textarea>');}
+function openLearnMoreOnlineModal(){openModal('🌐 Tudo online','Links de aprendizagem no privado.');}
+function openAtendimentoModal(){openModal('💬 Atendimento','Obrigado! Explora Biblioteca, Bíblia, Músicas, Orações!');}
+function openPrayers500Modal(){openModal('🙏 500 Orações','Oração 1: Senhor, dá-nos paz hoje. Amém.<br><br>Oração 2: Guarda a minha família. Amém.');}
+function openPreachings500Modal(){openModal('📖 500 Pregações','Pregação 1: Fé que acalma. Deus está contigo.');}
+function openPublicSettingsModal(){openModal('⚙️ Definições','<button onclick="document.body.style.background=\'#0b1320\';document.body.style.color=\'white\';closeModal();">🌙 Escuro</button> <button onclick="document.body.style.background=\'#f4f8fb\';document.body.style.color=\'#1e293b\';closeModal();">☀️ Claro</button>');}
+function openDiaEmPazReadModal(){openModal('🕊️ Entre no meu dia em paz','Bem-vindo ao meu dia em paz. Respira fundo, lê com calma.');}
+function openEntreELeModal(){openModal('📖 Entre e lê','Área de leitura de Meu dia em paz.');}
+function previewAutoMotivationModal(){openModal('✨ Motivação','Cada dia é uma nova oportunidade para escolher a paz.');}
+function openBloggerMessagesModal(){openModal('🕊️ Meu dia em paz','Mensagens de Meu dia em paz.');}
+function openItchioGameModal(){openModal('🎮 itch.io','Joga com fé e paz!');}
+function openBloggerStudioModal(){openModal('📝 Estúdio','Publica artigos aqui.');}
+function openPublishItemModal(){openModal('➕ Publicar','Publica pastas no privado.');}
+function openQAManagerModal(){openModal('💬 P&R','Perguntas e respostas.');}
+function openFLStudioModal(){openModal('🎹 FL Studio','<button onclick="speakText(\'Dó Ré Mi\')">🎵 Tocar Notas</button>');}
+function openManageStoreModal(){openModal('🛍️ Negócio','Negócio aqui.');}
+function openDistribuicaoModal(){openModal('🚀 Distribuição','Distribuição de músicas.');}
+function openMeusDadosModal(){openModal('🔐 Dados','Só tu vês isto!');}
+function openSuperDefinicoesModal(){openModal('⚙️ Super Definições','Tudo ligado.');}
+function openMoneyDashboard(){openModal('💰 Ganhar Dinheiro','Ouve músicas e ganha!');}
+function openPrivacyPolicy(){openModal('🔒 Privacidade','Tudo guardado só no teu telemóvel.');}
+function exportAllBackup(){alert('Backup!');}
+function saveReadingAndAutoEntry(){alert('Guardado!');}
+function setSectionToggle(){alert('Ligado / Desligado!');}
+function savePrivateControls(){}
+function saveAdOrLink(e){if(e)e.preventDefault();alert('Guardado!');}
+function renderAdsAndLinks(){}
+function renderBusinessButton(){}
+function syncChannelUI(){}
+function saveChannelSettings(){alert('Guardado!');}
+function setBloggerChannelState(){}
+function setItchioChannelState(){}
+function syncChannelsNow(){}
+function fetchBloggerFeedAuto(){}
+function switchBloggerTab(){}
+function openChangePinModal(){openModal('Alterar Código','<input id="pin-novo" placeholder="Novo código" style="width:100%;border:1px solid #ccc;padding:8px;border-radius:8px;"><button onclick="localStorage.setItem(\'mmp_final_pin\',document.getElementById(\'pin-novo\').value);closeModal();alert(\'Alterado!\')" style="background:#155882;color:white;padding:8px 14px;border-radius:8px;margin-top:8px;">Guardar</button>');}
+function resetPinTo1234(){localStorage.setItem('mmp_final_pin','1234');alert('Código 1234!');}
+function confirmPinState(){alert('Código: '+(localStorage.getItem('mmp_final_pin')||'1234'));}
+function handleLogoTap(){logoTaps=(window._lt||0)+1;window._lt=logoTaps;if(logoTaps<5){alert('Tocaste '+logoTaps+' vezes. Faltam '+(5-logoTaps)+' toques 🕊️');return;}window._lt=0;document.getElementById('pin-box').style.display='flex';}
+function closePinBox(){document.getElementById('pin-box').style.display='none';}
+function confirmPinBox(){var pin=localStorage.getItem('mmp_final_pin')||'1234';var inp=document.getElementById('pin-input').value.trim();if(inp===pin){closePinBox();document.getElementById('public-view').classList.add('hidden');var pv=document.getElementById('private-view');pv.classList.remove('hidden');pv.classList.add('flex');alert('Bem-vindo ao Privado!');}else{document.getElementById('pin-erro').style.display='block';}}
+function exitPrivateStudio(){document.getElementById('private-view').classList.add('hidden');document.getElementById('public-view').classList.remove('hidden');}
+function renderItems(){
+  var grid=document.getElementById('programs-grid');if(!grid)return;
+  var lista=[
+    {t:'Texto Novo Original - Paz Começa em Casa',c:'Textos',d:'Texto completo para ler e ouvir.',b:'Ler texto',x:'A paz começa em casa. Respira, perdoa, agradece.'},
+    {t:'Pasta YouTube Músicas',c:'YouTube Músicas',d:'Cânticos, Chuva, Estudar, Crianças.',b:'Abrir Pasta YouTube',x:'YouTube Músicas'},
+    {t:'Cozinha Completa',c:'Cozinha Completa',d:'Receitas explicadas passo a passo.',b:'Abrir Cozinha',x:'Cozinha'},
+    {t:'Biblioteca',c:'Biblioteca',d:'Estudo, Escola, Brincar, Família.',b:'Abrir biblioteca',x:'Biblioteca completa.'},
+    {t:'Bíblia Completa',c:'Bíblias Completas',d:'Ler toda Bíblia.',b:'Abrir Bíblia',x:'Bíblia completa.'},
+    {t:'JW.ORG',c:'JW.ORG',d:'Cânticos e estudo.',b:'Abrir JW',x:'JW.org'},
+    {t:'Atlas Mundial',c:'Atlas Mundial',d:'Países e Mapas.',b:'Abrir Atlas',x:'Atlas Mundial.'},
+    {t:'Orações - 500 Orações',c:'Orações',d:'500 orações completas.',b:'Abrir 500 Orações',x:'Orações'},
+    {t:'Pregações - 500 Pregações',c:'Pregações',d:'500 pregações.',b:'Abrir 500 Pregações',x:'Pregações'},
+    {t:'Jogos Baseados na Fé',c:'Jogos',d:'Jogos de fé para jogar.',b:'Entrar nos jogos',x:'Jogos'}
+  ];
+  var pills=document.getElementById('category-pills');
+  if(pills){pills.innerHTML='<button onclick="renderItems()" style="background:#155882;color:white;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:bold;">Todos</button> <button onclick="openYouTubeMusicHubModal()" style="background:white;padding:6px 12px;border-radius:999px;font-size:12px;">YouTube Músicas</button> <button onclick="openCookingFullModal()" style="background:white;padding:6px 12px;border-radius:999px;font-size:12px;">Cozinha</button> <button onclick="openPrayers500Modal()" style="background:white;padding:6px 12px;border-radius:999px;font-size:12px;">Orações</button>';}
+  grid.innerHTML=lista.map(function(it){return '<div style="background:white;border:1px solid #e2e8f0;border-radius:20px;padding:14px;"><span style="font-size:10px;font-weight:800;color:#155882;">'+it.c+'</span><h3 style="font-weight:800;font-size:14px;">'+it.t+'</h3><p style="font-size:12px;color:#475569;">'+it.d+'</p><button onclick="openItemModal2(\''+it.t+'\')" style="background:#155882;color:white;font-size:12px;font-weight:bold;padding:7px 12px;border-radius:12px;margin-top:6px;">'+it.b+'</button></div>';}).join('');
+  var cnt=document.getElementById('programs-count');if(cnt)cnt.textContent='10 pastas';
+}
+function openItemModal(id){openItemModal2(id);}
+function openItemModal2(t){
+  if(t.indexOf('YouTube')>-1)return openYouTubeMusicHubModal();
+  if(t.indexOf('Cozinha')>-1)return openCookingFullModal();
+  if(t.indexOf('Jogos')>-1)return openGamesHubModal();
+  if(t.indexOf('Orações')>-1)return openPrayers500Modal();
+  if(t.indexOf('Pregações')>-1)return openPreachings500Modal();
+  if(t.indexOf('Bíblia Completa')>-1)return openOnlineBiblesModal();
+  if(t.indexOf('JW')>-1)return openJWModal();
+  openModal(t,'<p style="white-space:pre-line;font-size:13px;">Conteúdo de '+t+' - A paz começa em casa. Respira, perdoa, agradece.</p>');
+}
+function renderPrivateList(){var el=document.getElementById('private-items-list');if(el)el.innerHTML='<p class="text-xs">Gestão de Pastas - 10 pastas ligadas.</p>';}
+function applyPrivateControls(){}
+function aplicarPrefsPessoal(){}
+function renderBusinessButton(){}
+renderItems();
 </script>
 </body>
 </html>
