@@ -563,6 +563,67 @@
     // ================= INÍCIO =================
     renderItems(); syncChannelUI(); renderPrivateList(); aplicarPrefsPessoal(); syncBusinessUI(); renderDistList();
     const sc=document.getElementById('saved-count'); if(sc) sc.textContent=savedItemIds.length;
+  <script>
+  // 1. CORRIGIR BOLINHAS E PASTAS
+  try{
+    var salvos = localStorage.getItem('mmp_final_items5');
+    if(salvos){
+      var arr = JSON.parse(salvos);
+      if(!arr || arr.length===0 || arr.every(x=>x.visible===false)){
+        localStorage.removeItem('mmp_final_items5');
+        location.reload();
+      }
+    }
+  }catch(e){ localStorage.removeItem('mmp_final_items5'); }
+
+  function corrigirTudo(){
+    selectedCategory = 'Todos';
+    var busca = document.getElementById('public-search');
+    if(busca) busca.value = '';
+    var pills = document.getElementById('category-pills');
+    if(pills){
+      pills.style.cssText = 'display:flex;gap:6px;overflow-x:auto;padding:4px 0;';
+      pills.innerHTML = CATEGORIES.map(function(c){
+        var ativo = (selectedCategory===c);
+        return '<button onclick="selectedCategory=\''+c+'\';renderItems();corrigirTudo()" style="background:'+(ativo?'#155882':'#ffffff')+';color:'+(ativo?'#ffffff':'#092840')+';border:1px solid #94a3b8;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;flex-shrink:0;">'+c+'</button>';
+      }).join('');
+    }
+    var grid = document.getElementById('programs-grid');
+    if(grid){
+      var lista = items.filter(function(x){ return true; });
+      grid.innerHTML = lista.map(function(it){
+        return '<div style="background:white;border:1px solid #e2e8f0;border-radius:20px;padding:14px;"><span style="font-size:10px;font-weight:800;color:#155882;">'+(it.categoria||'')+'</span><h3 style="font-weight:800;font-size:14px;margin:4px 0;">'+(it.titulo||'')+'</h3><p style="font-size:12px;color:#475569;">'+(it.descricao||'')+'</p><button onclick="openItemModal(\''+it.id+'\')" style="background:#155882;color:white;font-size:12px;font-weight:bold;padding:7px 12px;border-radius:12px;margin-top:8px;">'+(it.botao||'Abrir')+'</button></div>';
+      }).join('');
+      var cnt = document.getElementById('programs-count');
+      if(cnt) cnt.textContent = lista.length + ' pastas';
+    }
+  }
+  setTimeout(corrigirTudo, 800);
+  setTimeout(corrigirTudo, 2000);
+
+  // 2. PRIVADO - 5 TOQUES NO PASSARINHO
+  var toquesPassarinho = 0;
+  function handleLogoTap(){
+    toquesPassarinho++;
+    if(toquesPassarinho < 5){
+      alert('Tocaste ' + toquesPassarinho + ' vezes. Faltam ' + (5 - toquesPassarinho) + ' toques no passarinho 🕊️');
+      return;
+    }
+    toquesPassarinho = 0;
+    var pin = localStorage.getItem('mmp_final_pin') || '1234';
+    var inp = prompt('🔒 Escreve o teu código privado:');
+    if(inp === pin){
+      document.getElementById('public-view').classList.add('hidden');
+      var pv = document.getElementById('private-view');
+      pv.classList.remove('hidden');
+      pv.classList.add('flex');
+      applyPrivateControls();
+      renderPrivateList();
+      alert('Bem-vindo ao Privado!');
+    } else if(inp !== null){
+      alert('Código errado! O código é 1234');
+    }
   </script>
 </body>
-</html>let items=loadData(ITEMS_KEY,DEFAULT_ITEMS).map(x=>({visible:true,...x})); let qaList=loadData(QA_KEY,DEFAULT_QA); let tracks=loadData(TRACKS_KEY,DEFAULT_TRACKS); let adsLinks=loadData(ADS_KEY,[]); let savedItemIds=loadSaved(); let distList=loadData(DIST_KEY,[]); let ganhos=loadGanhos(); let _deferredPrompt=null; let quizScore=0; let quizIndex=0; let verseScore=0; let verseIndex=0; let faithPathScore=0; let faithPathIndex=0; let memCards=[]; let memFlipped=[]; let memMatched=[]; let greenhouseGrowth=35;</div></div>
+</html>
+
