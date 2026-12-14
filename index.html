@@ -197,7 +197,7 @@ function openVerseGameModal(){openModal('📜 Versículo',barraUniversal('Versí
 function openFaithPathModal(){openModal('🛤️ Caminho da Fé',barraUniversal('Caminho')+'<p class="text-xs mt-3">Escolhe paz, perdão, paciência.</p><button onclick="notifyUser(\'Escolheste paz!\')" class="bg-emerald-600 text-white px-2 py-1 rounded-lg text-xs">Escolher Paz</button>')}
 function openGreenhouseGameModal(){openModal('🌱 Jardim da Paz',barraUniversal('Jardim')+'<p class="text-xs mt-3">Rega e colhe calma.</p><button onclick="notifyUser(\'Regaste!\')" class="bg-emerald-600 text-white px-2 py-1 rounded-lg text-xs">🌱 Regar</button>')}
 function openPrayers500Modal(){let h=barraUniversal('500 Orações')+'<input oninput="filter500(\'pray\',this.value)" placeholder="🔍 Pesquisa 500 Orações..." class="w-full border p-2 rounded-lg mt-3 text-xs"><div id="list500-pray" class="mt-2 space-y-2">';PRAYERS500.slice(0,20).forEach(p=>h+='<div class="border p-2 rounded-xl"><b class="text-xs">'+escapeHtml(p.titulo)+'</b><p class="text-xs">'+escapeHtml(p.conteudo.slice(0,200))+'</p><button onclick="speakText('+JSON.stringify(p.conteudo.slice(0,1000))+')" class="bg-[#155882] text-white px-2 py-1 rounded-lg text-xs">🔊 Ouvir</button></div>');openModal('🙏 500 Orações',h+'</div><p class="text-xs">Mostra 20 de 500. Usa pesquisa!</p>')}
-function openPreachings500Modal(){let h=barraUniversal('500 Pregações')+'<input oninput="filter500(\'preach\',this.value)" placeholder="🔍 Pesquisa 500 Pregações..." class="w-full border p-2 rounded-lg mt-3 text-xs"><div id="list500-preach" class="mt-2 space-y-2">';PREACH500.slice(0,20).forEach(p=>h+='<div class="border p-2 rounded-xl"><b class="text-xs">'+escapeHtml(p.titulo)+'</b><p class="text-xs">'+escapeHtml(p.conteudo.slice(0,200))+'</p><button onclick="speakText('+JSON.stringify(p.conteudo.slice(0,1000))+')" class="bg-[#155882] text-white px-2 py-1 rounded-lg text-xs">🔊 Ouvir</button></div>');openModal('📖 500 Pregações',h+'</div><p class="text-xs">Mostra 20 de 500.</p>')}
+function openPreachings500Modal(){let h=barraUniversal('500 Pregações')+'<input oninput="filter500(\'preach\',this.value)" placeholder="🔍 Pesquisa 500 Pregações..." class="w-full border p-2 rounded-lg mt-3 text-xs"><div id="list500-preach" class="mt-2 space-y-2">';PREACH500.slice(0,20).forEach(p=>h+='<div class="border p-2 round-xl"><b class="text-xs">'+escapeHtml(p.titulo)+'</b><p class="text-xs">'+escapeHtml(p.conteudo.slice(0,200))+'</p><button onclick="speakText('+JSON.stringify(p.conteudo.slice(0,1000))+')" class="bg-[#155882] text-white px-2 py-1 rounded-lg text-xs">🔊 Ouvir</button></div>');openModal('📖 500 Pregações',h+'</div><p class="text-xs">Mostra 20 de 500.</p>')}
 function filter500(t,v){v=(v||'').toLowerCase();let arr=t=='pray'?PRAYERS500:PREACH500,list=arr.filter(p=>(p.titulo+p.conteudo).toLowerCase().includes(v)).slice(0,20),el=document.getElementById(t=='pray'?'list500-pray':'list500-preach');if(!el)return;el.innerHTML=list.map(p=>'<div class="border p-2 rounded-xl"><b class="text-xs">'+escapeHtml(p.titulo)+'</b><button onclick="speakText('+JSON.stringify(p.conteudo.slice(0,1000))+')" class="bg-[#155882] text-white px-2 py-1 rounded-lg text-xs">🔊 Ouvir</button></div>').join('')}
 function openPrayerModal(){openModal('🙏 Oração',barraUniversal('Oração')+'<p class="text-xs mt-3">Senhor, dá-nos paz. Amém.</p><button onclick="speakText(\'Senhor, dá-nos paz\')" class="bg-[#155882] text-white px-2 py-1 rounded-lg text-xs">🔊 Ouvir</button>')}
 function openOnlineBiblesModal(){openModal('📖 Bíblias',barraUniversal('Bíblias')+'<a href="https://www.bibliaonline.com.br/" target="_blank" class="bg-[#155882] text-white px-2 py-1 rounded-lg text-xs mt-3 inline-block">Bíblia Online</a>')}
@@ -226,6 +226,81 @@ function mudarLingua(l){localStorage.setItem('mmp_lang',l);speakText('Teste nest
 function openPublicSettingsModal(){let f=[];for(let i=1;i<=150;i++)f.push(i+' Função Pública '+(i==3?'Entre e Lê':i==4?'Meu Dia em Paz':i==10?'500 Orações':i==11?'500 Pregações':i==29?'YouTube':i==50?'Cozinha':i==64?'Jogos':i==70?'itch.io':'Pública'));openModal('⚙️ Definições Públicas - 150',barraUniversal('Definições Públicas')+'<p class="text-xs mt-3"><b>🌍 Todas as Línguas:</b><br>'+todasLinguasHTML()+'</p><div class="mt-2">'+f.map(x=>'<label class="flex justify-between border p-2 rounded-lg text-xs my-1"><span>'+x+'</span><input type="checkbox" checked></label>').join('')+'</div>')}
 function openSuperDefinicoesModal(){let f=[];for(let i=1;i<=150;i++)f.push(i+' Função Privada '+(i==5?'Gerir Blog':i==12?'Gerir Código':i==21?'Ganhar Dinheiro':i==61?'FL Studio':i==146?'itch.io Gerir':'Privada'));openModal('⚙️ Super Definições - 150 Privadas',barraUniversal('Definições Privadas')+'<p class="text-xs mt-3"><b>🌍 Todas as Línguas:</b><br>'+todasLinguasHTML()+'</p><div class="mt-2">'+f.map(x=>'<label class="flex justify-between border p-2 rounded-lg text-xs my-1"><span>'+x+'</span><input type="checkbox" checked></label>').join('')+'</div>')}
 renderItems();applyPrivateControls();switchBloggerTab('mensagens');
+</<script>
+// === CORREÇÃO A - COR, VOZ, PASTAS NO PRIVADO ===
+function corrigirCor(modo){
+  if(modo==='escuro'){
+    document.body.style.background='#0b1320';
+    document.body.style.color='white';
+    document.querySelectorAll('.glass').forEach(e=>{e.style.background='#1e293b';e.style.color='white';e.style.borderColor='#334155'});
+    document.querySelectorAll('header').forEach(e=>{e.style.background='#0f172a'});
+    localStorage.setItem('mmp_tema','escuro');
+  }else{
+    document.body.style.background='#f4f8fb';
+    document.body.style.color='#1e293b';
+    document.querySelectorAll('.glass').forEach(e=>{e.style.background='white';e.style.color='#1e293b';e.style.borderColor='#e2e8f0'});
+    localStorage.setItem('mmp_tema','claro');
+  }
+  notifyUser(modo==='escuro'?'🌙 Modo Escuro ligado!':'☀️ Modo Claro ligado!');
+}
+function lerVozAgora(texto){
+  if(!texto) texto='Bem-vindo ao meu dia em paz. Paz, fé e tranquilidade.';
+  try{
+    window.speechSynthesis.cancel();
+    let u=new SpeechSynthesisUtterance(texto.slice(0,1500));
+    u.lang='pt-PT'; u.rate=0.95;
+    window.speechSynthesis.speak(u);
+  }catch(e){ notifyUser('🔊 Toca em Ouvir para ouvir!'); }
+}
+// Voz automática ao abrir mensagens
+let _oldDia=openDiaEmPazReadModal;
+openDiaEmPazReadModal=function(){ _oldDia(); setTimeout(()=>lerVozAgora(getBloggerContent()),600); };
+let _oldEntre=openEntreELeModal;
+openEntreELeModal=function(){ _oldEntre(); setTimeout(()=>lerVozAgora(getBloggerContent()),600); };
+let _oldBlog=openBloggerMessagesModal;
+openBloggerMessagesModal=function(){ _oldBlog(); setTimeout(()=>lerVozAgora(getBloggerContent()),600); };
+// Pastas do público dentro do privado - mostra tudo
+function mostrarPastasPrivado(){
+  let el=document.getElementById('private-items-list');
+  if(!el) return;
+  el.innerHTML='<h3 class="font-bold text-sm">📁 Todas as Pastas do Público - '+items.length+'</h3>'+items.map((it,i)=>'<div class="border p-3 rounded-xl bg-white"><b class="text-xs">'+escapeHtml(it.titulo)+' - '+escapeHtml(it.categoria)+'</b><p class="text-xs">'+escapeHtml((it.descricao||'').slice(0,120))+'</p><p class="text-xs whitespace-pre-line">'+escapeHtml((it.conteudo||'').slice(0,300))+'</p><div class="flex gap-1 mt-1"><button onclick="openItemModal(\''+escapeAttr(it.id)+'\')" class="bg-[#155882] text-white px-2 py-1 rounded-lg text-xs">Abrir</button><button onclick="speakText('+JSON.stringify((it.conteudo||'').slice(0,800))+')" class="bg-sky-100 px-2 py-1 rounded-lg text-xs">🔊 Ouvir</button><button onclick="toggleItemVisible('+i+')" class="bg-emerald-600 text-white px-2 py-1 rounded-lg text-xs">'+(it.visible===false?'Mostrar':'Desligar')+'</button></div></div>').join('');
+}
+// Troca a função antiga
+renderPrivateList=mostrarPastasPrivado;
+// Aplica tema guardado
+if(localStorage.getItem('mmp_tema')==='escuro'){ setTimeout(()=>corrigirCor('escuro'),500); }
+// Botões de cor novos
+function abrirCoresModal(){
+  openModal('🎨 Mudar Cor', barraUniversal('Cores')+'<div class="flex gap-2 mt-3"><button onclick="corrigirCor(\'claro\');closeModal()" class="bg-white border px-4 py-2 rounded-xl text-xs font-bold">☀️ Claro - Branco</button><button onclick="corrigirCor(\'escuro\');closeModal()" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold">🌙 Escuro - Preto</button><button onclick="corrigirCor(\'azul\');closeModal()" class="bg-sky-200 px-4 py-2 rounded-xl text-xs font-bold">💙 Azul Paz</button></div><p class="text-xs mt-2">A cor muda em todo o site, não só no fundo!</p>');
+<div style="background:#092840;color:white;padding:18px;border-radius:18px;text-align:center;margin-top:16px">
+  <p style="font-weight:bold;font-size:14px">🕊️ Meu mundo em paz — Estúdio Privado</p>
+  <p style="font-size:12px">Área Privada - #dono - Só Tu - Fé, Paz, Tranquilidade</p>
+  <p style="font-size:12px">✨ Escolhe a paz todos os dias. Deus está contigo. ✨</p>
+  <p style="font-size:11px">Meu dia em paz • Entre e lê • Blogger • itch.io • FL Studio • Ganhar Dinheiro</p>
+  <button onclick="exitPrivateStudio()" style="background:white;color:#092840;padding:8px 14px;border-radius:12px;font-weight:bold;margin-top:8px">🌐 Ver Página Pública</button>
+<<script>
+// === CORREÇÃO - MÚSICAS EM BAIXO + FRASE FINAL ===
+function mostrarMusicasEmBaixo(){
+  let fim=document.getElementById('public-ads-bottom');
+  if(!fim) return;
+  let musicas=tracks.map((t,i)=>'<div style="border:1px solid #ddd;background:white;padding:10px;border-radius:14px"><b style="font-size:12px">'+t.title+'</b><p style="font-size:11px">'+(t.letra||'')+'</p><button onclick="currentTrackIndex='+i+';playCurrentTrack()" style="background:#155882;color:white;padding:6px 10px;border-radius:8px;font-size:12px">▶️ Play</button> <button onclick="speakText(\''+(t.letra||t.title).replace(/'/g,'')+'\')" style="background:#e0f2fe;padding:6px 10px;border-radius:8px;font-size:12px">🔊 Ouvir</button></div>').join('');
+  fim.innerHTML='<div style="background:white;padding:14px;border-radius:18px"><h3 style="font-weight:bold">🎵 Todas as Músicas - Em Baixo Também</h3><div style="display:grid;gap:8px;margin-top:8px">'+musicas+'</div><div style="margin-top:10px"><button onclick="openYouTubeMusicHubModal()" style="background:#e11d48;color:white;padding:8px 12px;border-radius:12px;font-weight:bold">▶️ YOUTUBE MÚSICAS</button></div></div>'
+  +'<div style="background:#092840;color:white;padding:16px;border-radius:18px;text-align:center;margin-top:12px"><p style="font-weight:bold">🕊️ Meu mundo em paz — Fé, estudo e tranquilidade</p><p style="font-size:12px">✨ Escolhe a paz todos os dias. Deus está contigo. ✨</p><p style="font-size:11px">Meu dia em paz • Entre e lê • YouTube Músicas • Cozinha Completa • Jogos de Fé • 500 Orações • 500 Pregações</p></div>';
+}
+setTimeout(mostrarMusicasEmBaixo,800);
+setTimeout(mostrarMusicasEmBaixo,2000);
+// Frase final do privado - força a aparecer
+function mostrarFrasePrivado(){
+  let pv=document.getElementById('private-view');
+  if(!pv) return;
+  if(document.getElementById('frase-final-privado')) return;
+  let d=document.createElement('div');
+  d.id='frase-final-privado';
+  d.innerHTML='<div style="background:#092840;color:white;padding:18px;border-radius:18px;text-align:center;margin:16px"><p style="font-weight:bold">🕊️ Meu mundo em paz — Estúdio Privado</p><p style="font-size:12px">Área Privada - #dono - Só Tu - Fé, Paz, Tranquilidade</p><p style="font-size:12px">✨ Escolhe a paz todos os dias. Deus está contigo. ✨</p><button onclick="exitPrivateStudio()" style="background:white;color:#092840;padding:8px 14px;border-radius:12px;font-weight:bold;margin-top:8px">🌐 Ver Página Pública</button></div>';
+  pv.appendChild(d);
+}
+setTimeout(mostrarFrasePrivado,1000);
 </script>
 </body>
 </html>
+
