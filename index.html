@@ -410,6 +410,44 @@ function openSuperDefinicoesModal(){ openSettingsModal(); }
 function openPublicSettingsModal(){ openSettingsModal(); }
 setTimeout(()=>{ try{ let pv=document.getElementById('public-view'); if(pv){ pv.style.marginTop="0px"; pv.style.paddingTop="8px"; pv.style.paddingBottom="120px"; } let h=document.querySelector('header'); if(h){ h.style.position="sticky"; h.style.top="0"; h.style.zIndex="50"; } window.scrollTo(0,0); }catch(e){} },600);
 window.onload=()=>{ let savedPin=localStorage.getItem('pin'); if(savedPin) currentPin=savedPin; let savedBiz=localStorage.getItem('biz'); if(savedBiz) businessData=JSON.parse(savedBiz); let savedWelcome=localStorage.getItem('welcome'); if(savedWelcome) publicWelcomeAuto=JSON.parse(savedWelcome); let savedG=localStorage.getItem('ganhos'); if(savedG) totalGanhos=parseInt(savedG); try{switchBloggerTab('mensagens');}catch(e){} try{renderItems();}catch(e){} try{renderAudioList();}catch(e){} try{renderPublicBusiness();}catch(e){} try{renderPublicAds();}catch(e){} try{renderDistList();}catch(e){} try{updateToggleLabels();}catch(e){} };
+// === 1º TEXTO QUE MANDASTE - LIGAR BOTÕES À FORÇA ===
+setTimeout(()=>{
+  let btns=[...document.querySelectorAll('button, a')];
+  btns.forEach(b=>{
+    let t=(b.textContent||"").toLowerCase();
+    if(t.includes("youtube")){
+      b.onclick=(e)=>{ e.preventDefault(); openYouTubeMusicHubModal(); };
+    }
+    if(t.includes("privado") || t.includes("meu espaço")){
+      b.onclick=(e)=>{ e.preventDefault(); enterPrivate(); };
+    }
+    if(t.includes("defini") || t.includes("⚙")){
+      b.onclick=(e)=>{ e.preventDefault(); openSettingsModal(); };
+    }
+  });
+  console.log("Botões ligados ✅");
+},1000);
+
+// === 2º TEXTO QUE MANDASTE - YOUTUBE 30 COM PESQUISA EM CADA PASTA ===
+function openYouTubeMusicHubModal(){
+  let velho=document.getElementById('yt30box');
+  if(velho){ velho.remove(); return; }
+  let pastas=[
+    ["1 - Códigos JW.org","jw.org"],["2 - Amapiano Gospel","amapiano gospel"],["3 - Músicas para Estudar","musicas para estudar"],["4 - Som de Juva","som de juva"],["5 - Família Unida","familia unida"],["6 - Pregações","pregacoes"],["7 - Música Infantil","musica infantil crista"],["8 - Músicas Religiosas","musicas religiosas"],["9 - Músicas Relaxantes","musicas relaxantes"],["10 - Sem Palavrão","musica sem palavrão"],["11 - Gospel","gospel"],["12 - Louvor","louvor"],["13 - Adoração","adoracao"],["14 - Paz","musica de paz"],["15 - Salmos","salmos"],["16 - Esperança","esperanca"],["17 - Fé","fe"],["18 - Amor de Deus","amor de deus"],["19 - Oração","oracao"],["20 - Vida em Paz","vida em paz"],["21 - Igreja","igreja"],["22 - Crianças","musica criancas"],["23 - Natal Gospel","natal gospel"],["24 - Ano Novo","ano novo gospel"],["25 - Calma","musica calma"],["26 - Zouk Gospel","zouk gospel"],["27 - Hip Hop Gospel","hip hop gospel"],["28 - Reggae Gospel","reggae gospel"],["29 - R&B Gospel","rb gospel"],["30 - Teu Canal","meu mundo em paz"]
+  ];
+  let box=document.createElement('div');
+  box.id='yt30box';
+  box.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:white;z-index:9999;overflow-y:auto;padding:16px;padding-bottom:80px;';
+  box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>▶️ YouTube - 30 Pastas</b><button onclick="document.getElementById('yt30box').remove()" style="background:red;color:white;padding:8px 14px;border-radius:10px;font-weight:bold">✖ Fechar</button></div><p style="font-size:12px;color:grey">Toca no nome azul para ler, ou pesquisa dentro da pasta!</p>`+pastas.map((p,i)=>`
+  <div style="border:1px solid #ddd;border-radius:14px;padding:12px;margin-top:10px;background:#f8fafc">
+    <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(p[1])}" target="_blank" style="font-size:14px;font-weight:bold;color:#2563eb;text-decoration:underline">${p[0]} - Toca aqui para ler ▶️</a>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <input id="pesqYt${i}" placeholder="🔍 Pesquisar dentro desta pasta... ex: ${p[1]}" style="flex:1;border:1px solid #ccc;border-radius:10px;padding:8px;font-size:12px">
+      <button onclick="let v=document.getElementById('pesqYt${i}').value.trim()||'${p[1]}';window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(v),'_blank')" style="background:#155882;color:white;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:12px">🔍 Pesquisar</button>
+    </div>
+  </div>`).join('');
+  document.body.appendChild(box);
+}
 </script>
 </body>
 </html>
