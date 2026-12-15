@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin:0;padding:0;max-width:100%;overflow-x:hidden}
+html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
 .glass{background:#fff;border:1px solid #e2e8f0}
 .no-scrollbar::-webkit-scrollbar{display:none}
 .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
@@ -22,35 +22,39 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
 .p-key:active{background:#fde68a}
 .p-key.black{height:70px;background:#222;color:#fff;margin:0 -12px;z-index:2;min-width:28px}
 #app-modal{z-index:99999}
-/* Correção de ecrã e scroll separado */
 .safe-bottom-space{padding-bottom:105px}
 .scroll-pane{max-height:420px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col w-full">
 <div id="toast-box"></div>
 
 <!-- VISTA PÚBLICA -->
-<div id="public-view" class="flex-1 flex flex-col min-w-0">
-  <header class="bg-gradient-to-r from-[#092840] via-[#0f3d5e] to-[#155882] text-white sticky top-0 z-30 shadow-lg w-full">
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div onclick="handleLogoTap()" title="Toque 5 vezes" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-2xl bg-white/15 flex items-center justify-center text-2xl border border-white/20 cursor-pointer select-none">🕊️</div>
-        <div class="min-w-0">
-          <h1 id="ui-brand-title" class="text-base sm:text-lg font-extrabold truncate">Meu mundo em paz</h1>
-          <p id="ui-brand-sub" class="text-[11px] sm:text-xs text-sky-100/90 line-clamp-2">Biblioteca, estudo, YouTube musical, cozinha completa, jogos de fé & paz diária • APP Super ++</p>
+<div id="public-view" class="flex-1 flex flex-col w-full min-w-0">
+  <header class="bg-gradient-to-r from-[#092840] via-[#0f3d5e] to-[#155882] text-white sticky top-0 z-30 shadow-lg w-full min-h-[72px]">
+    <div class="w-full max-w-6xl mx-auto px-3 sm:px-4 pt-3 pb-2 space-y-2.5">
+      <!-- LINHA 1: Só a pomba + título -->
+      <div class="flex items-center gap-3 min-w-0 w-full">
+        <div onclick="handleLogoTap()" title="Toque 5 vezes" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-white/15 flex items-center justify-center text-2xl border border-white/20 cursor-pointer select-none">🕊️</div>
+        <div class="min-w-0 flex-1">
+          <h1 id="ui-brand-title" class="text-base sm:text-lg font-extrabold leading-tight truncate">Meu mundo em paz</h1>
+          <p id="ui-brand-sub" class="text-[11px] sm:text-xs text-sky-100/90 line-clamp-2 leading-snug">Biblioteca, estudo, YouTube musical, cozinha completa, jogos de fé & paz diária • APP Super ++</p>
         </div>
       </div>
-      <div class="flex gap-1.5 flex-wrap justify-end shrink-0">
-        <button onclick="openSavedModal()" class="bg-white/15 px-2.5 py-2 rounded-xl text-xs font-semibold border border-white/20 whitespace-nowrap">⭐ <span data-i18n="saved">Guardados</span> (<span id="saved-count">0</span>)</button>
-        <button onclick="openStoreModal()" class="bg-emerald-500 px-2.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap">🛍️ <span data-i18n="store">Loja</span></button>
-        <button onclick="openGPSModal()" class="bg-white/15 px-2.5 py-2 rounded-xl text-xs font-semibold border border-white/20 whitespace-nowrap">📍 GPS</button>
-        <button onclick="openPrayerModal()" class="bg-amber-400 text-[#092840] px-2.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap">🙏 <span data-i18n="prayer">Oração</span></button>
-        <button onclick="openSettingsModal()" class="bg-white/15 px-2.5 py-2 rounded-xl text-xs border border-white/20 whitespace-nowrap">⚙️</button>
+
+      <!-- LINHA 2: Botões Guardados / Loja / GPS / Oração / Voz com scroll horizontal -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full">
+        <button onclick="openSavedModal()" class="bg-white/15 px-3 py-2 rounded-xl text-xs font-semibold border border-white/20 whitespace-nowrap shrink-0">⭐ <span data-i18n="saved">Guardados</span> (<span id="saved-count">0</span>)</button>
+        <button onclick="openStoreModal()" class="bg-emerald-500 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0">🛍️ <span data-i18n="store">Loja</span></button>
+        <button onclick="openGPSModal()" class="bg-white/15 px-3 py-2 rounded-xl text-xs font-semibold border border-white/20 whitespace-nowrap shrink-0">📍 GPS</button>
+        <button onclick="openPrayerModal()" class="bg-amber-400 text-[#092840] px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0">🙏 <span data-i18n="prayer">Oração</span></button>
+        <button onclick="speakCurrentTrack()" class="bg-sky-200 text-[#092840] px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0">🔊 <span data-i18n="speakTrack">Ler Faixa Atual em Voz</span></button>
+        <button onclick="openSettingsModal()" class="bg-white/15 px-3 py-2 rounded-xl text-xs border border-white/20 whitespace-nowrap shrink-0">⚙️</button>
       </div>
     </div>
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 pb-3 space-y-2.5">
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+
+    <div class="w-full max-w-6xl mx-auto px-3 sm:px-4 pb-3 space-y-2.5">
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5 w-full">
         <button id="pub-btn-dia-paz" onclick="openDiaEmPazReadModal()" class="bg-white text-[#092840] px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0">🕊️ ENTRE NO MEU DIA EM PAZ</button>
         <button id="pub-btn-entre-le" onclick="openEntreELeModal()" class="bg-sky-200 text-[#092840] px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0">📖 ENTRE E LÊ</button>
         <button id="pub-btn-yt" onclick="openYouTubeMusicHubModal()" class="bg-rose-600 text-white px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0">▶️ YOUTUBE MÚSICAS</button>
@@ -168,7 +172,7 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
 
 <!-- VISTA PRIVADA -->
 <div id="private-view" class="hidden flex-1 flex-col min-w-0">
-  <header class="bg-slate-900 text-white sticky top-0 z-30 border-b border-slate-800">
+  <header class="bg-slate-900 text-white sticky top-0 z-30 border-b border-slate-800 w-full">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between flex-wrap gap-3">
       <div><span class="text-[11px] font-bold uppercase text-amber-400">🕊️ Espaço de paz - Só para ti</span><h1 class="text-lg font-extrabold">Meu mundo em paz — Estúdio Privado</h1></div>
       <div class="flex gap-2 flex-wrap">
@@ -770,7 +774,6 @@ function getDict(lang) {
   if (l.includes("eng")) return I18N_MAP["English"];
   if (l.includes("fran")) return I18N_MAP["Français"];
   if (l.includes("esp")) return I18N_MAP["Español"];
-  // Adaptação dinâmica para qualquer uma das 254+ línguas selecionadas no aparelho do utilizador
   return {
     ...I18N_MAP["Português"],
     brandTitle: `Meu mundo em paz • ${lang}`,
@@ -953,7 +956,6 @@ function openCookingFullModal(folder = activeRecipeFolder, page = 1, searchQ = "
 
   openModal(`🍳 ${d.cozinhaBtn} — ${ALL_RECIPES_500.length} Receitas`, `
     <div class="space-y-3">
-      <!-- 3 Pastas dentro de Receitas -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <button onclick="openCookingFullModal('saudaveis', 1, '')" class="p-3 rounded-2xl text-left border-2 transition ${activeRecipeFolder === 'saudaveis' ? 'bg-emerald-600 text-white border-emerald-700 shadow' : 'bg-emerald-50 text-emerald-950 border-emerald-200'}">
           <b class="block text-xs">🥗 ${d.recHealthy}</b>
@@ -1359,7 +1361,6 @@ function updateAutoSystemStats() {
 function runAutoSystemNow(showNotice = true) {
   if (!autoSystemActive) return;
   let updated = false;
-  // Auto-ativa qualquer link ou código preenchido sem demora
   links30.forEach((l, idx) => {
     if ((l.titulo && l.titulo.trim()) || (l.url && l.url.trim())) {
       if (!l.codigo || !l.codigo.trim()) {
@@ -1470,7 +1471,6 @@ function applyPublicModulesState() {
     });
   });
 
-  // Controlo específico de Canva, GPT e CapCut: só aparecem no Público se permitidos no Privado
   const toolBtnMap = {
     capcut: 'pub-btn-capcut',
     canva: 'pub-btn-canva',
@@ -2210,7 +2210,6 @@ function openToolsHubModal() {
   `);
 }
 
-// 4. PÚBLICO - Pasta Tudo Online Aprenda Aqui: SEM mostrar a palavra "afiliados" em lado nenhum
 function openLearnMoreOnlineModal() {
   const d = getDict(activeLang);
   openModal(d.subTudo, `<div id="learnmore-list" class="space-y-2"></div>`);
@@ -2242,7 +2241,6 @@ function responderAtendimento() {
   speakFullText(r);
 }
 
-// 1. MODAL DE MÚSICAS ONLINE: Lista completa das 520 músicas sem escrever "500" no quadrado
 let modalMusicPage = 1;
 const MODAL_MUSIC_PER_PAGE = 20;
 
@@ -2501,6 +2499,7 @@ function flSaveBeat() {
   localStorage.setItem('beat-' + Date.now(), 'beat paz');
 }
 
+// 2. DEFINIÇÕES COMPLETAS DEVOLVIDAS + LÍNGUA POR APARELHO
 function openSettingsModal() {
   let langs = ALL_LANGS.map((l, i) => `<option value="${l}" ${l === activeLang ? 'selected' : ''}>${i + 1} - ${l}</option>`).join('');
   openModal("⚙️ Definições Completas (254 Línguas • Este Aparelho)", `
@@ -2746,7 +2745,6 @@ function renderAdsList(onlyPublic = false) {
   }
   let lm = document.getElementById('learnmore-list');
   if (lm) {
-    // 4. PÚBLICO: Nunca exibir a palavra "afiliados" ou "afiliado"
     const sanitizePublicText = (txt) => String(txt || "").replace(/afiliad[oa]s?/gi, "parceiros");
     lm.innerHTML = adsItems.filter(a => a.ativo).map(a => `
       <div class="border rounded-xl p-3">
