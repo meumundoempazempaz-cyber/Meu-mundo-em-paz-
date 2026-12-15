@@ -271,8 +271,8 @@ body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b}
     </div>
 
     <div class="glass rounded-3xl p-5 space-y-3">
-      <h2 class="font-bold">🔗 30 Anunciantes + Ilimitado - Automático no Público</h2>
-      <p class="text-xs">30 fixos + Ilimitado! Guarda, aparece logo no Público!</p>
+      <h2 class="font-bold">🔗 30 Anunciantes & códigos + Ilimitado - Automático no Público</h2>
+      <p class="text-xs">30 fixos + Ilimitado!com botao eliminar, dislicar, editar,renomeat, Guarda, aparece logo no Público automaticamente, sem ver onde vem anuncio!</p>
       <div id="links30-area" class="space-y-2"></div>
       <button onclick="adicionarLinkExtra()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">➕ Adicionar Mais Ilimitado</button>
     </div>
@@ -409,7 +409,7 @@ let items = JSON.parse(localStorage.getItem('items') || '[]');
 if (!items.length) {
   items = [
     { id: 1, cat: "Pastas & Bíblia", title: "Bíblia Completa", desc: "66 livros, pesquisa, voz, páginas", type: "bible", tags: "biblia" },
-    { id: 2, cat: "YouTube Musical", title: "Pasta YouTube 1 - Músicas de Paz", desc: "Músicas de paz no YouTube", type: "youtube", tags: "youtube musica" },
+    { id: 2, cat: "YouTube tudo aqui & all sound", title: "Pasta YouTube 1 - Músicas de Paz", desc: "Músicas de paz no YouTube", type: "youtube", tags: "youtube musica" },
     { id: 3, cat: "Cozinha Completa", title: "Receita 1 - Arroz de Paz", desc: "Arroz saboroso, família", type: "cooking", tags: "cozinha receita arroz" },
     { id: 4, cat: "Jogos de Fé", title: "Jogo 1 - Memória da Fé", desc: "Jogo memória", type: "game", tags: "jogo fe" },
     { id: 5, cat: "Orações", title: "Oração 1 - Paz no Lar", desc: "Oração família", type: "prayer", tags: "oracao" },
@@ -420,7 +420,7 @@ if (!items.length) {
     { id: 10, cat: "GPT", title: "GPT - Ajuda", desc: "Perguntar", type: "gpt", tags: "gpt" }
   ];
 }
-let allCats = ["Todas", "Pastas & Bíblia", "YouTube Musical", "Cozinha Completa", "Jogos de Fé", "Orações", "Pregações", "Biblioteca", "CapCut", "Canva", "GPT"];
+let allCats = ["Todas", "Pastas & Bíblia", "YouTube tudo aqui & all sound", "Cozinha Completa", "Jogos de Fé", "Orações", "Pregações", "Biblioteca", "CapCut", "Canva", "GPT"];
 let activeCat = "Todas";
 
 let ALL_LANGS = [
