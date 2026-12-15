@@ -87,9 +87,9 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
         <button id="grid-btn-jogos" onclick="openGamesHubModal()" class="bg-orange-500 text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">🕹️ Jogos (100)</button>
         <button id="grid-btn-oracoes" onclick="openPrayers500Modal()" class="bg-amber-500 text-slate-900 text-xs font-bold px-3 py-2.5 rounded-xl text-left">🙏 Orações (500)</button>
         <button id="grid-btn-pregacoes" onclick="openPreachings500Modal()" class="bg-emerald-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">📖 Pregações (500)</button>
-        <button onclick="openExternalFolderModal('CapCut','https://www.capcut.com','Editor de vídeo CapCut para criar vídeos de paz e estudo.')" class="bg-slate-800 text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">🎬 CapCut</button>
-        <button onclick="openExternalFolderModal('Canva','https://www.canva.com','Design gráfico no Canva para capas, cartazes e estudos.')" class="bg-cyan-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">🎨 Canva</button>
-        <button onclick="openExternalFolderModal('GPT','https://chatgpt.com','Assistente GPT para estudo, perguntas, resumos e ideias.')" class="bg-indigo-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">🤖 GPT</button>
+        <button id="pub-btn-capcut" onclick="openExternalFolderModal('CapCut','https://www.capcut.com','Editor de vídeo CapCut para criar vídeos de paz e estudo.')" class="bg-slate-800 text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">🎬 CapCut</button>
+        <button id="pub-btn-canva" onclick="openExternalFolderModal('Canva','https://www.canva.com','Design gráfico no Canva para capas, cartazes e estudos.')" class="bg-cyan-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">🎨 Canva</button>
+        <button id="pub-btn-gpt" onclick="openExternalFolderModal('GPT','https://chatgpt.com','Assistente GPT para estudo, perguntas, resumos e ideias.')" class="bg-indigo-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">🤖 GPT</button>
         <button id="grid-btn-yt" onclick="openYouTubeMusicHubModal()" class="bg-rose-600 text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">▶️ YouTube Músicas (30)</button>
         <button id="grid-btn-biblias" onclick="openOnlineBiblesModal()" class="bg-[#155882] text-white text-xs font-bold px-3 py-2.5 rounded-xl text-left">📘 Bíblias & JW</button>
       </div>
@@ -202,6 +202,15 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
           <button onclick="toggleAutoSystem(false)" class="bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">🛑 Desligar Automático</button>
           <button onclick="autoCleanAndSyncAll()" class="bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-xl">🧹 Otimizar & Sincronizar Tudo</button>
         </div>
+      </div>
+
+      <!-- Controlo Canva, GPT e CapCut no Privado (Permitir / Não Permitir + Ler/Abrir) -->
+      <div class="bg-white text-slate-900 rounded-2xl p-4 space-y-3">
+        <div class="flex justify-between items-center flex-wrap gap-2">
+          <b class="text-xs uppercase text-[#155882]">🎨🤖🎬 Canva, GPT & CapCut — Ler / Abrir no Privado & Permitir / Não Permitir no Público</b>
+          <span class="text-[11px] text-slate-500">Se Não Permitir, fica oculto no Público</span>
+        </div>
+        <div id="private-creative-tools-grid" class="grid sm:grid-cols-3 gap-2.5"></div>
       </div>
 
       <!-- Botões individuais para CADA elemento do Público -->
@@ -446,6 +455,13 @@ let logoTaps = 0, logoTapTimer = null;
 let offlineSavedTrackIds = JSON.parse(localStorage.getItem('offlineTracks') || '[]');
 let localMusicObjectUrls = [];
 
+// Controlo Canva, GPT e CapCut no Privado -> Público
+let creativeToolsControl = JSON.parse(localStorage.getItem('creativeToolsControl') || 'null') || {
+  capcut: { name: "CapCut", icon: "🎬", url: "https://www.capcut.com", desc: "Ler guia e abrir CapCut para editar vídeos de paz e estudo.", allowPublic: false },
+  canva:  { name: "Canva",  icon: "🎨", url: "https://www.canva.com",  desc: "Ler guia e abrir Canva para criar capas, cartazes e estudos.", allowPublic: false },
+  gpt:    { name: "GPT",    icon: "🤖", url: "https://chatgpt.com",    desc: "Ler guia e abrir GPT para estudar, tirar dúvidas e organizar textos.", allowPublic: false }
+};
+
 // 1. GERADOR DE 520 MÚSICAS ONLINE (5 a 6 min, sem palavrão, sem escrever "500" no quadrado)
 const BASE_AUDIO_URLS = [
   "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
@@ -557,9 +573,9 @@ if (!items.length) {
     { id: 5, cat: "Orações", title: "500 Orações Completas", desc: "500 orações com capítulo, versículo e voz", chapter: "Oração 1", verse: "Filipenses 4:6", date: "2026-12-15", type: "prayer", tags: "oracao", active: true },
     { id: 6, cat: "Pregações", title: "500 Pregações Completas", desc: "500 pregações completas com leitura de voz", chapter: "Pregação 1", verse: "Mateus 17:20", date: "2026-12-15", type: "preaching", tags: "pregacao", active: true },
     { id: 7, cat: "Biblioteca", title: "Livro 1 - Vida em Paz", desc: "Livro de estudo e tranquilidade", chapter: "Livro 1 • Cap. 1", verse: "Provérbios 3:5", date: "2026-12-15", type: "library", tags: "biblioteca livro", active: true },
-    { id: 8, cat: "CapCut", title: "CapCut - Editar Vídeo", desc: "Editar vídeo com calma e clareza", chapter: "Estúdio Vídeo", verse: "Guia 1", date: "2026-12-15", type: "capcut", tags: "capcut", active: true },
-    { id: 9, cat: "Canva", title: "Canva - Design", desc: "Criar cartazes, capas e apresentações", chapter: "Estúdio Design", verse: "Guia 1", date: "2026-12-15", type: "canva", tags: "canva", active: true },
-    { id: 10, cat: "GPT", title: "GPT - Ajuda & Estudo", desc: "Perguntar, estudar e organizar ideias", chapter: "Assistente", verse: "Guia 1", date: "2026-12-15", type: "gpt", tags: "gpt", active: true }
+    { id: 8, cat: "CapCut", title: "CapCut - Editar Vídeo", desc: "Editar vídeo com calma e clareza", chapter: "Estúdio Vídeo", verse: "Guia 1", date: "2026-12-15", type: "capcut", tags: "capcut", active: false },
+    { id: 9, cat: "Canva", title: "Canva - Design", desc: "Criar cartazes, capas e apresentações", chapter: "Estúdio Design", verse: "Guia 1", date: "2026-12-15", type: "canva", tags: "canva", active: false },
+    { id: 10, cat: "GPT", title: "GPT - Ajuda & Estudo", desc: "Perguntar, estudar e organizar ideias", chapter: "Assistente", verse: "Guia 1", date: "2026-12-15", type: "gpt", tags: "gpt", active: false }
   ];
 }
 let allCats = ["Todas", "Pastas & Bíblia", "YouTube tudo aqui & all sound", "Cozinha Completa", "Jogos de Fé", "Orações", "Pregações", "Biblioteca", "CapCut", "Canva", "GPT"];
@@ -1225,16 +1241,17 @@ function handleLogoTap() {
 }
 
 function askPrivateSecret() {
-  openModal("🕊️", `
-    <form onsubmit="submitSecretCode(event)" class="space-y-3">
-      <input id="secret-code-input" type="password" inputmode="numeric" autocomplete="off" autofocus class="w-full border rounded-xl px-3 py-2.5 text-sm" placeholder="••••">
-      <button type="submit" class="bg-[#092840] text-white text-xs font-bold px-4 py-2 rounded-xl">Entrar</button>
+  openModal("🔐", `
+    <form onsubmit="submitSecretCode(event)" class="space-y-3 relative z-30">
+      <label for="secret-code-input" class="block text-xs font-extrabold text-[#092840]">Digita o código secreto:</label>
+      <input id="secret-code-input" type="password" inputmode="numeric" autocomplete="off" autofocus class="w-full border-2 border-[#155882] bg-white rounded-xl px-3.5 py-3 text-sm font-bold text-slate-900 focus:outline-none" placeholder="••••">
+      <button type="submit" class="bg-[#092840] text-white text-xs font-bold px-4 py-2.5 rounded-xl">Entrar</button>
     </form>
   `);
   setTimeout(() => {
     let inp = document.getElementById('secret-code-input');
     if (inp) inp.focus();
-  }, 50);
+  }, 60);
 }
 
 function submitSecretCode(e) {
@@ -1255,6 +1272,7 @@ function enterPrivate() {
   let pv = document.getElementById('private-view');
   if (pub) { pub.classList.add('hidden'); pub.classList.remove('flex'); }
   if (pv) { pv.classList.remove('hidden'); pv.classList.add('flex'); }
+  renderPrivateCreativeTools();
   renderPrivatePublicModules();
   renderPrivateItems();
   renderLinks30();
@@ -1275,6 +1293,45 @@ function exitPrivateStudio() {
   renderItems();
   renderPublicBusiness();
   renderPublicAds();
+}
+
+// Controlo Canva, GPT e CapCut no Privado -> Público
+function renderPrivateCreativeTools() {
+  const grid = document.getElementById('private-creative-tools-grid');
+  if (!grid) return;
+  const keys = ["canva", "gpt", "capcut"];
+  grid.innerHTML = keys.map(k => {
+    const tool = creativeToolsControl[k];
+    const allowed = Boolean(tool.allowPublic);
+    return `
+      <div class="border rounded-2xl p-3.5 bg-slate-50 space-y-2.5">
+        <div class="flex justify-between items-center gap-2">
+          <b class="text-xs text-slate-900">${tool.icon} ${tool.name}</b>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${allowed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${allowed ? 'Permitido no Público' : 'Não Permitido'}</span>
+        </div>
+        <p class="text-[11px] text-slate-600">${tool.desc}</p>
+        <div class="flex gap-1.5 flex-wrap">
+          <button onclick="openExternalFolderModal('${tool.name}','${tool.url}','${tool.desc.replace(/'/g, "\\'")}')" class="bg-[#155882] text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">📖 Ler / Abrir</button>
+          <button onclick="setCreativeToolPublicPermission('${k}', true)" class="bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">✅ Permitir</button>
+          <button onclick="setCreativeToolPublicPermission('${k}', false)" class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">🚫 Não Permitir</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setCreativeToolPublicPermission(key, allow) {
+  if (!creativeToolsControl[key]) return;
+  creativeToolsControl[key].allowPublic = Boolean(allow);
+  localStorage.setItem('creativeToolsControl', JSON.stringify(creativeToolsControl));
+  items.forEach(it => {
+    if (it.type === key) it.active = Boolean(allow);
+  });
+  localStorage.setItem('items', JSON.stringify(items));
+  applyPublicModulesState();
+  renderPrivateCreativeTools();
+  renderItems();
+  toast(allow ? `✅ ${creativeToolsControl[key].name} PERMITIDO no Público` : `🚫 ${creativeToolsControl[key].name} NÃO PERMITIDO no Público`);
 }
 
 // 3. SISTEMA AUTOMÁTICO / COMPUTADOR NO PRIVADO
@@ -1328,7 +1385,9 @@ function autoCleanAndSyncAll() {
   localStorage.setItem('links30', JSON.stringify(links30));
   localStorage.setItem('ads', JSON.stringify(adsItems));
   localStorage.setItem('publicModulesState', JSON.stringify(publicModulesState));
+  localStorage.setItem('creativeToolsControl', JSON.stringify(creativeToolsControl));
   runAutoSystemNow(false);
+  renderPrivateCreativeTools();
   renderPrivatePublicModules();
   renderPrivateItems();
   renderLinks30();
@@ -1410,6 +1469,21 @@ function applyPublicModulesState() {
       if (el) el.style.display = (m.active && !m.hidden) ? "" : "none";
     });
   });
+
+  // Controlo específico de Canva, GPT e CapCut: só aparecem no Público se permitidos no Privado
+  const toolBtnMap = {
+    capcut: 'pub-btn-capcut',
+    canva: 'pub-btn-canva',
+    gpt: 'pub-btn-gpt'
+  };
+  Object.keys(toolBtnMap).forEach(k => {
+    const btnEl = document.getElementById(toolBtnMap[k]);
+    const allowed = Boolean(creativeToolsControl[k]?.allowPublic);
+    if (btnEl) btnEl.style.display = allowed ? "" : "none";
+    items.forEach(it => {
+      if (it.type === k) it.active = allowed;
+    });
+  });
 }
 
 function openChangePinModal() {
@@ -1452,7 +1526,13 @@ function renderItems() {
   const d = getDict(activeLang);
 
   let list = items
-    .filter(i => i.active !== false)
+    .filter(i => {
+      if (i.active === false) return false;
+      if (i.type === 'canva' && !creativeToolsControl.canva?.allowPublic) return false;
+      if (i.type === 'gpt' && !creativeToolsControl.gpt?.allowPublic) return false;
+      if (i.type === 'capcut' && !creativeToolsControl.capcut?.allowPublic) return false;
+      return true;
+    })
     .map(getTranslatedItem)
     .filter(i =>
       (activeCat === "Todas" || i.cat === activeCat) &&
@@ -1480,7 +1560,12 @@ function renderItems() {
 
   let pills = document.getElementById('category-pills');
   if (pills) {
-    pills.innerHTML = allCats.map(c => {
+    pills.innerHTML = allCats.filter(c => {
+      if (c === "CapCut" && !creativeToolsControl.capcut?.allowPublic) return false;
+      if (c === "Canva" && !creativeToolsControl.canva?.allowPublic) return false;
+      if (c === "GPT" && !creativeToolsControl.gpt?.allowPublic) return false;
+      return true;
+    }).map(c => {
       const label = d.cats?.[c] || c;
       return `<button onclick="setCat('${c}')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 ${activeCat === c ? 'bg-white text-[#092840]' : 'bg-white/15 text-white border border-white/20'}">${label}</button>`;
     }).join('');
@@ -2879,7 +2964,7 @@ function openQAManagerModal() {
 }
 
 function exportAllBackup() {
-  let data = { items, links30, adsItems, distData, totalGanhos, businessData, activeLang, bloggerUrl, itchioUrl, offlineSavedTrackIds, publicModulesState };
+  let data = { items, links30, adsItems, distData, totalGanhos, businessData, activeLang, bloggerUrl, itchioUrl, offlineSavedTrackIds, publicModulesState, creativeToolsControl };
   let blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   let a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
