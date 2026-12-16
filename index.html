@@ -104,6 +104,7 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
         <button id="sub-btn-notas" onclick="openToolsHubModal()" class="bg-slate-100 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-xl">🧰 Notas & Calculadora</button>
         <button id="sub-btn-tudo" onclick="openLearnMoreOnlineModal()" class="bg-teal-100 text-teal-900 text-xs font-bold px-3 py-1.5 rounded-xl">🌐 Tudo online aprenda aqui</button>
         <button id="sub-btn-atend" onclick="openAtendimentoModal()" class="bg-violet-100 text-violet-900 text-xs font-bold px-3 py-1.5 rounded-xl">💬 Atendimento Automático</button>
+        <button id="sub-btn-milagre" onclick="openCanalMilagreModal()" class="bg-rose-100 text-rose-900 text-xs font-bold px-3 py-1.5 rounded-xl">✨ Milagre e Louvor da Paz</button>
       </div>
     </section>
 
@@ -164,9 +165,13 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
     <div id="public-ads-bottom" class="space-y-3"></div>
   </main>
 
-  <footer class="bg-white border-t py-4 text-center text-xs text-slate-500 space-x-3 mt-auto">
-    <span>🕊️ <strong>Meu mundo em paz</strong> — <span data-i18n="footerTag">Fé, estudo e tranquilidade</span></span>
-    <button onclick="openPrivacyPolicy()" class="underline text-slate-600">🔒 <span data-i18n="privacy">Privacidade</span></button>
+  <footer class="bg-white border-t py-4 text-center text-xs text-slate-500 space-y-1.5 mt-auto">
+    <div class="space-x-3">
+      <span>🕊️ <strong>Meu mundo em paz</strong> — <span data-i18n="footerTag">Fé, estudo e tranquilidade</span></span>
+      <button onclick="openPrivacyPolicy()" class="underline text-slate-600">🔒 <span data-i18n="privacy">Privacidade</span></button>
+    </div>
+    <!-- 3. AUTOR NUNES (área pública controlada por mostrarNunes) -->
+    <div id="autor-nunes-publico" style="display:none" class="text-xs font-bold text-[#155882]">Autor: Nunes</div>
   </footer>
 </div>
 
@@ -331,6 +336,7 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
         <button onclick="openMeusDadosModal()" class="bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl">🔐 Dados</button>
         <button onclick="openSettingsModal()" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl">⚙️ Definições 254 Línguas</button>
         <button onclick="exportAllBackup()" class="bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl">💾 Backup</button>
+        <button onclick="if(window.mostrarNunes){var vis=document.getElementById('autor-nunes-publico')?.style.display!=='block';window.mostrarNunes(vis);toast(vis?'Autor: Nunes visível no Público':'Autor: Nunes oculto');}" class="bg-sky-700 text-white text-xs font-bold px-3 py-2 rounded-xl">✍️ Mostrar/Ocultar Autor: Nunes</button>
       </div>
     </section>
 
@@ -564,7 +570,8 @@ let publicModulesState = JSON.parse(localStorage.getItem('publicModulesState') |
   { key: "musicasOnline", label: "🎵 Músicas Online", active: true, hidden: false },
   { key: "oracoes500", label: "🙏 500 Orações", active: true, hidden: false },
   { key: "pregacoes500", label: "📖 500 Pregações", active: true, hidden: false },
-  { key: "tudoOnline", label: "🌐 Tudo online aprenda aqui", active: true, hidden: false }
+  { key: "tudoOnline", label: "🌐 Tudo online aprenda aqui", active: true, hidden: false },
+  { key: "milagreLouvor", label: "✨ Milagre e Louvor da Paz", active: true, hidden: false }
 ];
 
 // BIBLIOTECA PREENCHIDA COM LIVROS COMPLETOS DE ESTUDO, PAZ E FÉ + PASTAS PRINCIPAIS
@@ -646,6 +653,35 @@ if (!items.length) {
   }
 }
 
+// 1. BIBLIOTECA — Itens adicionais (901–904) no local onde pertencem
+try {
+  const extraLibraryItems = [
+    { id: 901, cat: "Biblioteca", title: "Biblia para Ler", desc: "Leitura bíblica diária com paz e clareza.", fullText: "Biblia para Ler — Explora passagens bíblicas com tranquilidade, reflexão e leitura em voz.", chapter: "Bíblia", verse: "Leitura", date: "2026-12-15", type: "library", tags: "biblioteca biblia", active: true },
+    { id: 902, cat: "Biblioteca", title: "Livros da Escola", desc: "Apoio escolar, estudo e leitura organizada.", fullText: "Livros da Escola — Conteúdos de apoio ao estudo, leitura e aprendizagem diária.", chapter: "Escola", verse: "Estudo", date: "2026-12-15", type: "library", tags: "biblioteca escola", active: true },
+    { id: 903, cat: "Biblioteca", title: "Historias para Criancas e Jovens", desc: "Histórias educativas e inspiradoras para crianças e jovens.", fullText: "Historias para Criancas e Jovens — Histórias com valores, bondade, coragem e sabedoria.", chapter: "Histórias", verse: "Juventude", date: "2026-12-15", type: "library", tags: "biblioteca historias", active: true },
+    { id: 904, cat: "Biblioteca", title: "Livros de Paz e Deus", desc: "Leituras de fé, esperança e serenidade no dia a dia.", fullText: "Livros de Paz e Deus — Reflexões para fortalecer a fé, acalmar a mente e viver em paz.", chapter: "Paz e Deus", verse: "Fé", date: "2026-12-15", type: "library", tags: "biblioteca paz deus", active: true }
+  ];
+  extraLibraryItems.forEach(extra => {
+    if (!items.some(existing => existing.id === extra.id)) {
+      items.push(extra);
+    }
+  });
+} catch (e) {}
+
+// 2. CANAL MILAGRE E LOUVOR DA PAZ
+function openCanalMilagreModal() {
+  openModal("Milagre e Louvor da Paz", `
+    <div class="book-page rounded-2xl p-4 space-y-3 text-xs">
+      <p class="font-bold text-sm text-[#092840]">Milagre e Louvor da Paz</p>
+      <p>Assistir Videos de Deus - Ouvir Louvores - Escutar Pregacoes</p>
+      <div class="flex gap-2 flex-wrap pt-1">
+        <a href="https://www.youtube.com/results?search_query=louvores+e+pregacoes+de+paz" target="_blank" rel="noopener noreferrer" class="bg-rose-600 text-white font-bold px-3.5 py-2 rounded-xl">▶️ Abrir Vídeos e Louvores</a>
+        <button onclick="speakFullText('Milagre e Louvor da Paz. Assistir Videos de Deus, Ouvir Louvores e Escutar Pregacoes.')" class="bg-sky-100 font-bold px-3.5 py-2 rounded-xl">🔊 Ouvir</button>
+      </div>
+    </div>
+  `);
+}
+
 let allCats = ["Todas", "Pastas & Bíblia", "YouTube tudo aqui & all sound", "Cozinha Completa", "Jogos de Fé", "Orações", "Pregações", "Biblioteca", "CapCut", "Canva", "GPT"];
 let activeCat = "Todas";
 
@@ -725,6 +761,7 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Entre no Meu Dia Em Paz (Blogger)", subItch: "🎮 Entre e Jogue Aqui (itch.io)",
     subResp: "🌬️ Respiração Calma", subNotas: "🧰 Notas & Calculadora",
     subTudo: "🌐 Tudo online aprenda aqui", subAtend: "💬 Atendimento Automático",
+    subMilagre: "✨ Milagre e Louvor da Paz",
     cats: {
       "Todas": "Todas", "Pastas & Bíblia": "Pastas & Bíblia", "YouTube tudo aqui & all sound": "YouTube tudo aqui & all sound",
       "Cozinha Completa": "Cozinha Completa", "Jogos de Fé": "Jogos de Fé", "Orações": "Orações",
@@ -758,6 +795,7 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Enter My Day In Peace (Blogger)", subItch: "🎮 Enter and Play Here (itch.io)",
     subResp: "🌬️ Calm Breathing", subNotas: "🧰 Notes & Calculator",
     subTudo: "🌐 Everything online learn here", subAtend: "💬 Automatic Support",
+    subMilagre: "✨ Miracle and Praise of Peace",
     cats: {
       "Todas": "All", "Pastas & Bíblia": "Folders & Bible", "YouTube tudo aqui & all sound": "YouTube all here & all sound",
       "Cozinha Completa": "Full Kitchen", "Jogos de Fé": "Faith Games", "Orações": "Prayers",
@@ -791,6 +829,7 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Entrer dans Ma Journée en Paix (Blogger)", subItch: "🎮 Entrer et Jouer Ici (itch.io)",
     subResp: "🌬️ Respiration Calme", subNotas: "🧰 Notes & Calculatrice",
     subTudo: "🌐 Tout en ligne apprenez ici", subAtend: "💬 Assistance Automatique",
+    subMilagre: "✨ Miracle et Louange de la Paix",
     cats: {
       "Todas": "Toutes", "Pastas & Bíblia": "Dossiers & Bible", "YouTube tudo aqui & all sound": "YouTube tout ici & all sound",
       "Cozinha Completa": "Cuisine Complète", "Jogos de Fé": "Jeux de Foi", "Orações": "Prières",
@@ -824,6 +863,7 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Entra en Mi Día En Paz (Blogger)", subItch: "🎮 Entra y Juega Aquí (itch.io)",
     subResp: "🌬️ Respiración Calmada", subNotas: "🧰 Notas y Calculadora",
     subTudo: "🌐 Todo online aprende aquí", subAtend: "💬 Atención Automática",
+    subMilagre: "✨ Milagro y Alabanza de la Paz",
     cats: {
       "Todas": "Todas", "Pastas & Bíblia": "Carpetas y Biblia", "YouTube tudo aqui & all sound": "YouTube todo aquí y all sound",
       "Cozinha Completa": "Cocina Completa", "Jogos de Fé": "Juegos de Fe", "Orações": "Oraciones",
@@ -955,6 +995,7 @@ function applyLanguageNow(lang) {
   setTxt('sub-btn-notas', d.subNotas);
   setTxt('sub-btn-tudo', d.subTudo);
   setTxt('sub-btn-atend', d.subAtend);
+  setTxt('sub-btn-milagre', d.subMilagre);
 
   const sInput = document.getElementById('public-search');
   if (sInput) sInput.placeholder = d.searchPh;
@@ -1546,7 +1587,8 @@ function applyPublicModulesState() {
     musicasOnline: ['pub-btn-musicas'],
     oracoes500: ['grid-btn-oracoes'],
     pregacoes500: ['grid-btn-pregacoes'],
-    tudoOnline: ['sub-btn-tudo']
+    tudoOnline: ['sub-btn-tudo'],
+    milagreLouvor: ['sub-btn-milagre']
   };
   publicModulesState.forEach(m => {
     const ids = mapIds[m.key] || [];
@@ -3065,6 +3107,16 @@ function exportAllBackup() {
   toast("💾 Backup baixado ✅");
 }
 
+// 3. AUTOR NUNES — Controlo de visibilidade no público
+try {
+  window.mostrarNunes = function(m) {
+    var divNunes = document.getElementById("autor-nunes-publico");
+    if (divNunes) {
+      divNunes.style.display = m ? "block" : "none";
+    }
+  };
+} catch (e) {}
+
 window.addEventListener('online', updateNetworkBadge);
 window.addEventListener('offline', updateNetworkBadge);
 
@@ -3093,7 +3145,7 @@ window.addEventListener('DOMContentLoaded', () => {
   updateToggleLabels();
   loadBloggerPostsLive(false);
 });
-</script>   
+</script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
