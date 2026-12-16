@@ -831,8 +831,26 @@ const I18N_MAP = {
     }
   }
 };
-
 function getDict(lang) {
+  const MOZ = {
+    'Emakhuwa / Makhuwa': { brandTitle: 'Elapo Aka Ka Mtendere', saved: 'Yohalenxe', store: 'Esitoro', diaPazBtn: 'OKELA MWIHIKU AKA WA MTENDERE' },
+    'Elomwe / Lomwe': { brandTitle: 'Elapo Aka Ka Mtendere', saved: 'Yohalenxe', store: 'Esitoro', diaPazBtn: 'OKELA MWIHIKU AKA WA MTENDERE' },
+    'Echuwabo / Chuwabo': { brandTitle: 'Elapo Yanga Ya Mtendere', saved: 'Yohalenxe', store: 'Esitoro', diaPazBtn: 'OKELA MWIHIKU WANGA WA MTENDERE' },
+    'Cinyanja / Nyanja': { brandTitle: 'Dziko Langa La Mtendere', saved: 'Zosungidwa', store: 'Sitoro', diaPazBtn: 'LOWA MU TSIKU LANGA LA MTENDERE' },
+    'Masena / Sena': { brandTitle: 'Dziko Langa La Mtendere', saved: 'Zosungidwa', store: 'Sitoro', diaPazBtn: 'LOWA MU TSIKU LANGA LA MTENDERE' },
+    'Cindau / Ndau': { brandTitle: 'Nyika Yangu Yo Runyararo', saved: 'Zvakachengetwa', store: 'Chitoro', diaPazBtn: 'PINDIRA MU ZUVA RANGU RO RUNYARARO' },
+    'Xichangana / Changana': { brandTitle: 'Tiko Ranga Ra Ku Rhula', saved: 'Leswi Hlayisiweke', store: 'Sitoro', diaPazBtn: 'NGHENA NI SIKU RA KU RHULA' },
+    'Xironga / Ronga': { brandTitle: 'Tiko Ranga Ra Ku Rhula', saved: 'Leswi Hlayisiweke', store: 'Sitoro', diaPazBtn: 'NGHENA NI SIKU RA KU RHULA' },
+    'Xitsonga / Tsonga': { brandTitle: 'Tiko Ranga Ra Ku Rhula', saved: 'Leswi Hlayisiweke', store: 'Sitoro', diaPazBtn: 'NGHENA NI SIKU RA KU RHULA' },
+    'Ciyao / Yao': { brandTitle: 'Chilambo Changu Cha Mtendere', saved: 'Yisungidwe', store: 'Sitoro', diaPazBtn: 'JINJILA MU LISIKU LYANGU LYA MTENDERE' },
+    'Shimakonde / Makonde': { brandTitle: 'Chilambo Changu Cha Amtendere', saved: 'Yivikidwe', store: 'Sitoro', diaPazBtn: 'JINJILA MU LISIKU LYANGU LYA AMTENDERE' },
+    'Kimwani / Mwani': { brandTitle: 'Nti Wangu Wa Amani', saved: 'Yavikidwe', store: 'Sitoro', diaPazBtn: 'INGIA MU SIKU YANGU YA AMANI' },
+    'Kiswahili / Swahili': { brandTitle: 'Dunia Yangu Ya Amani', saved: 'Yaliyohifadhiwa', store: 'Duka', diaPazBtn: 'INGIA KATIKA SIKU YANGU YA AMANI' },
+    'Gitonga / Tonga': { brandTitle: 'Tiko Ranga Ra Ku Rhula', saved: 'Leswi Hlayisiweke', store: 'Sitoro', diaPazBtn: 'NGHENA NI SIKU RA KU RHULA' },
+    'Cicopi / Chopi': { brandTitle: 'Tiko Ranga Ra Ku Rhula', saved: 'Leswi Hlayisiweke', store: 'Sitoro', diaPazBtn: 'NGHENA NI SIKU RA KU RHULA' },
+    'Cimakwe / Makwe': { brandTitle: 'Chilambo Changu Cha Mtendere', saved: 'Yisungidwe', store: 'Sitoro', diaPazBtn: 'JINJILA MU LISIKU LYANGU LYA MTENDERE' }
+  };
+  if (MOZ[lang]) return { ...I18N_MAP["Português"], ...MOZ[lang] };
   if (I18N_MAP[lang]) return I18N_MAP[lang];
   const l = (lang || "").toLowerCase();
   if (l.includes("eng")) return I18N_MAP["English"];
