@@ -104,7 +104,6 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
         <button id="sub-btn-notas" onclick="openToolsHubModal()" class="bg-slate-100 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-xl">🧰 Notas & Calculadora</button>
         <button id="sub-btn-tudo" onclick="openLearnMoreOnlineModal()" class="bg-teal-100 text-teal-900 text-xs font-bold px-3 py-1.5 rounded-xl">🌐 Tudo online aprenda aqui</button>
         <button id="sub-btn-atend" onclick="openAtendimentoModal()" class="bg-violet-100 text-violet-900 text-xs font-bold px-3 py-1.5 rounded-xl">💬 Atendimento Automático</button>
-        <button id="sub-btn-milagre" onclick="openCanalMilagreModal()" class="bg-rose-100 text-rose-900 text-xs font-bold px-3 py-1.5 rounded-xl">✨ Milagre e Louvor da Paz</button>
       </div>
     </section>
 
@@ -165,12 +164,9 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
     <div id="public-ads-bottom" class="space-y-3"></div>
   </main>
 
-  <footer class="bg-white border-t py-4 text-center text-xs text-slate-500 space-y-1.5 mt-auto">
-    <div class="space-x-3">
-      <span>🕊️ <strong>Meu mundo em paz</strong> — <span data-i18n="footerTag">Fé, estudo e tranquilidade</span></span>
-      <button onclick="openPrivacyPolicy()" class="underline text-slate-600">🔒 <span data-i18n="privacy">Privacidade</span></button>
-    </div>
-    <div id="autor-nunes-publico" style="display:none" class="text-xs font-bold text-[#155882]">Autor: Nunes</div>
+  <footer class="bg-white border-t py-4 text-center text-xs text-slate-500 space-x-3 mt-auto">
+    <span>🕊️ <strong>Meu mundo em paz</strong> — <span data-i18n="footerTag">Fé, estudo e tranquilidade</span></span>
+    <button onclick="openPrivacyPolicy()" class="underline text-slate-600">🔒 <span data-i18n="privacy">Privacidade</span></button>
   </footer>
 </div>
 
@@ -335,7 +331,6 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
         <button onclick="openMeusDadosModal()" class="bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl">🔐 Dados</button>
         <button onclick="openSettingsModal()" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl">⚙️ Definições 254 Línguas</button>
         <button onclick="exportAllBackup()" class="bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl">💾 Backup</button>
-        <button onclick="if(window.mostrarNunes){var vis=document.getElementById('autor-nunes-publico')?.style.display!=='block';window.mostrarNunes(vis);toast(vis?'Autor: Nunes visível no Público':'Autor: Nunes oculto');}" class="bg-sky-700 text-white text-xs font-bold px-3 py-2 rounded-xl">✍️ Mostrar/Ocultar Autor: Nunes</button>
       </div>
     </section>
 
@@ -456,18 +451,22 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
 
 <script>
 let currentPin = localStorage.getItem('pin') || "1234";
+// Língua guardada individualmente por aparelho/utilizador no localStorage
 let activeLang = localStorage.getItem('user_device_lang') || localStorage.getItem('lang') || "Português";
 let logoTaps = 0, logoTapTimer = null;
 
+// Modo Offline / Cópia Local de Músicas
 let offlineSavedTrackIds = JSON.parse(localStorage.getItem('offlineTracks') || '[]');
 let localMusicObjectUrls = [];
 
+// Controlo Canva, GPT e CapCut no Privado -> Público
 let creativeToolsControl = JSON.parse(localStorage.getItem('creativeToolsControl') || 'null') || {
   capcut: { name: "CapCut", icon: "🎬", url: "https://www.capcut.com", desc: "Ler guia e abrir CapCut para editar vídeos de paz e estudo.", allowPublic: false },
   canva:  { name: "Canva",  icon: "🎨", url: "https://www.canva.com",  desc: "Ler guia e abrir Canva para criar capas, cartazes e estudos.", allowPublic: false },
   gpt:    { name: "GPT",    icon: "🤖", url: "https://chatgpt.com",    desc: "Ler guia e abrir GPT para estudar, tirar dúvidas e organizar textos.", allowPublic: false }
 };
 
+// 1. GERADOR DE 520 MÚSICAS ONLINE (5 a 6 min, sem palavrão, sem escrever "500" no quadrado)
 const BASE_AUDIO_URLS = [
   "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
   "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
@@ -497,7 +496,7 @@ const MUSIC_THEMES_PT = [
 let tracks = [];
 for (let idx = 0; idx < 520; idx++) {
   const num = idx + 1;
-  const sec = 305 + ((idx * 17) % 55);
+  const sec = 305 + ((idx * 17) % 55); // entre 5:05 e 5:59
   const mins = Math.floor(sec / 60);
   const rem = sec % 60;
   const durLabel = `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
@@ -554,6 +553,7 @@ for (let i = 0; i < 30; i++) {
 }
 let adsItems = JSON.parse(localStorage.getItem('ads') || '[]');
 
+// Sistema Automático Privado & Controlo de Módulos Públicos
 let autoSystemActive = JSON.parse(localStorage.getItem('autoSystemActive') ?? 'true');
 let publicModulesState = JSON.parse(localStorage.getItem('publicModulesState') || 'null') || [
   { key: "diaPaz", label: "🕊️ Meu Dia Em Paz (Blogger)", active: true, hidden: false },
@@ -564,10 +564,10 @@ let publicModulesState = JSON.parse(localStorage.getItem('publicModulesState') |
   { key: "musicasOnline", label: "🎵 Músicas Online", active: true, hidden: false },
   { key: "oracoes500", label: "🙏 500 Orações", active: true, hidden: false },
   { key: "pregacoes500", label: "📖 500 Pregações", active: true, hidden: false },
-  { key: "tudoOnline", label: "🌐 Tudo online aprenda aqui", active: true, hidden: false },
-  { key: "milagreLouvor", label: "✨ Milagre e Louvor da Paz", active: true, hidden: false }
+  { key: "tudoOnline", label: "🌐 Tudo online aprenda aqui", active: true, hidden: false }
 ];
 
+// BIBLIOTECA PREENCHIDA COM LIVROS COMPLETOS DE ESTUDO, PAZ E FÉ + PASTAS PRINCIPAIS
 const DEFAULT_LIBRARY_BOOKS = [
   {
     id: 7,
@@ -638,38 +638,12 @@ if (!items.length) {
     { id: 10, cat: "GPT", title: "GPT - Ajuda & Estudo", desc: "Perguntar, estudar e organizar ideias", fullText: "GPT — Assistente para estudo, perguntas, resumos e organização de textos.", chapter: "Assistente", verse: "Guia 1", date: "2026-12-15", type: "gpt", tags: "gpt", active: false }
   ];
 } else {
+  // Garante que a biblioteca tenha livros preenchidos mesmo em dados antigos guardados
   const hasLibrary = items.some(x => x.cat === "Biblioteca" || x.type === "library");
   if (!hasLibrary) {
     items = [...items, ...DEFAULT_LIBRARY_BOOKS];
     localStorage.setItem('items', JSON.stringify(items));
   }
-}
-
-try {
-  const extraLibraryItems = [
-    { id: 901, cat: "Biblioteca", title: "Biblia para Ler", desc: "Leitura bíblica diária com paz e clareza.", fullText: "Biblia para Ler — Explora passagens bíblicas com tranquilidade, reflexão e leitura em voz.", chapter: "Bíblia", verse: "Leitura", date: "2026-12-15", type: "library", tags: "biblioteca biblia", active: true },
-    { id: 902, cat: "Biblioteca", title: "Livros da Escola", desc: "Apoio escolar, estudo e leitura organizada.", fullText: "Livros da Escola — Conteúdos de apoio ao estudo, leitura e aprendizagem diária.", chapter: "Escola", verse: "Estudo", date: "2026-12-15", type: "library", tags: "biblioteca escola", active: true },
-    { id: 903, cat: "Biblioteca", title: "Historias para Criancas e Jovens", desc: "Histórias educativas e inspiradoras para crianças e jovens.", fullText: "Historias para Criancas e Jovens — Histórias com valores, bondade, coragem e sabedoria.", chapter: "Histórias", verse: "Juventude", date: "2026-12-15", type: "library", tags: "biblioteca historias", active: true },
-    { id: 904, cat: "Biblioteca", title: "Livros de Paz e Deus", desc: "Leituras de fé, esperança e serenidade no dia a dia.", fullText: "Livros de Paz e Deus — Reflexões para fortalecer a fé, acalmar a mente e viver em paz.", chapter: "Paz e Deus", verse: "Fé", date: "2026-12-15", type: "library", tags: "biblioteca paz deus", active: true }
-  ];
-  extraLibraryItems.forEach(extra => {
-    if (!items.some(existing => existing.id === extra.id)) {
-      items.push(extra);
-    }
-  });
-} catch (e) {}
-
-function openCanalMilagreModal() {
-  openModal("Milagre e Louvor da Paz", `
-    <div class="book-page rounded-2xl p-4 space-y-3 text-xs">
-      <p class="font-bold text-sm text-[#092840]">Milagre e Louvor da Paz</p>
-      <p>Assistir Videos de Deus - Ouvir Louvores - Escutar Pregacoes</p>
-      <div class="flex gap-2 flex-wrap pt-1">
-        <a href="https://www.youtube.com/results?search_query=louvores+e+pregacoes+de+paz" target="_blank" rel="noopener noreferrer" class="bg-rose-600 text-white font-bold px-3.5 py-2 rounded-xl">▶️ Abrir Vídeos e Louvores</a>
-        <button onclick="speakFullText('Milagre e Louvor da Paz. Assistir Videos de Deus, Ouvir Louvores e Escutar Pregacoes.')" class="bg-sky-100 font-bold px-3.5 py-2 rounded-xl">🔊 Ouvir</button>
-      </div>
-    </div>
-  `);
 }
 
 let allCats = ["Todas", "Pastas & Bíblia", "YouTube tudo aqui & all sound", "Cozinha Completa", "Jogos de Fé", "Orações", "Pregações", "Biblioteca", "CapCut", "Canva", "GPT"];
@@ -722,6 +696,7 @@ let ALL_LANGS = [
   "Alur", "Jonam", "Kumam", "Teso", "Karamojong", "Dodoth", "Jie", "Pokot do Uganda", "Sebei", "Ik"
 ];
 
+// DICIONÁRIO COMPLETO MULTILÍNGUE POR UTILIZADOR (LOCALSTORAGE)
 const I18N_MAP = {
   "Português": {
     brandTitle: "Meu mundo em paz",
@@ -750,7 +725,6 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Entre no Meu Dia Em Paz (Blogger)", subItch: "🎮 Entre e Jogue Aqui (itch.io)",
     subResp: "🌬️ Respiração Calma", subNotas: "🧰 Notas & Calculadora",
     subTudo: "🌐 Tudo online aprenda aqui", subAtend: "💬 Atendimento Automático",
-    subMilagre: "✨ Milagre e Louvor da Paz",
     cats: {
       "Todas": "Todas", "Pastas & Bíblia": "Pastas & Bíblia", "YouTube tudo aqui & all sound": "YouTube tudo aqui & all sound",
       "Cozinha Completa": "Cozinha Completa", "Jogos de Fé": "Jogos de Fé", "Orações": "Orações",
@@ -784,7 +758,6 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Enter My Day In Peace (Blogger)", subItch: "🎮 Enter and Play Here (itch.io)",
     subResp: "🌬️ Calm Breathing", subNotas: "🧰 Notes & Calculator",
     subTudo: "🌐 Everything online learn here", subAtend: "💬 Automatic Support",
-    subMilagre: "✨ Miracle and Praise of Peace",
     cats: {
       "Todas": "All", "Pastas & Bíblia": "Folders & Bible", "YouTube tudo aqui & all sound": "YouTube all here & all sound",
       "Cozinha Completa": "Full Kitchen", "Jogos de Fé": "Faith Games", "Orações": "Prayers",
@@ -818,7 +791,6 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Entrer dans Ma Journée en Paix (Blogger)", subItch: "🎮 Entrer et Jouer Ici (itch.io)",
     subResp: "🌬️ Respiration Calme", subNotas: "🧰 Notes & Calculatrice",
     subTudo: "🌐 Tout en ligne apprenez ici", subAtend: "💬 Assistance Automatique",
-    subMilagre: "✨ Miracle et Louange de la Paix",
     cats: {
       "Todas": "Toutes", "Pastas & Bíblia": "Dossiers & Bible", "YouTube tudo aqui & all sound": "YouTube tout ici & all sound",
       "Cozinha Completa": "Cuisine Complète", "Jogos de Fé": "Jeux de Foi", "Orações": "Prières",
@@ -852,7 +824,6 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Entra en Mi Día En Paz (Blogger)", subItch: "🎮 Entra y Juega Aquí (itch.io)",
     subResp: "🌬️ Respiración Calmada", subNotas: "🧰 Notas y Calculadora",
     subTudo: "🌐 Todo online aprende aquí", subAtend: "💬 Atención Automática",
-    subMilagre: "✨ Milagro y Alabanza de la Paz",
     cats: {
       "Todas": "Todas", "Pastas & Bíblia": "Carpetas y Biblia", "YouTube tudo aqui & all sound": "YouTube todo aquí y all sound",
       "Cozinha Completa": "Cocina Completa", "Jogos de Fé": "Juegos de Fe", "Orações": "Oraciones",
@@ -860,7 +831,6 @@ const I18N_MAP = {
     }
   }
 };
-
 function getDict(lang) {
   const MOZ = {
     'Emakhuwa / Makhuwa': { brandTitle: 'Elapo Aka Ka Mtendere', saved: 'Yohalenxe', store: 'Esitoro', diaPazBtn: 'OKELA MWIHIKU AKA WA MTENDERE' },
@@ -943,6 +913,7 @@ function getTranslatedItem(it) {
   };
 }
 
+// Aplica a língua SOMENTE no aparelho/telemóvel desta pessoa (localStorage)
 function applyLanguageNow(lang) {
   activeLang = lang || activeLang || "Português";
   localStorage.setItem('user_device_lang', activeLang);
@@ -984,7 +955,6 @@ function applyLanguageNow(lang) {
   setTxt('sub-btn-notas', d.subNotas);
   setTxt('sub-btn-tudo', d.subTudo);
   setTxt('sub-btn-atend', d.subAtend);
-  setTxt('sub-btn-milagre', d.subMilagre);
 
   const sInput = document.getElementById('public-search');
   if (sInput) sInput.placeholder = d.searchPh;
@@ -1003,6 +973,7 @@ function applyLanguageNow(lang) {
   renderAudioList();
 }
 
+// 2. RECEITAS: MAIS DE 500 RECEITAS DIVIDIDAS EM 3 PASTAS (SAUDÁVEIS, PARA ENGORDAR, PARA EMAGRECER)
 const HEALTHY_BASES = [
   ["Salada Completa de Grão-de-Bico e Legumes", "Grão-de-bico cozido, tomate maduro, pepino, cebola roxa, azeite virgem, sumo de limão, salsa fresca e pitada de sal.", "1. Lava bem todos os legumes frescos em água corrente. 2. Escorre o grão-de-bico cozido e coloca numa taça grande. 3. Corta o tomate, o pepino e a cebola em cubos pequenos e mistura tudo. 4. Tempera com azeite, limão natural e salsa picada. 5. Deixa repousar 10 minutos para apurar o sabor e serve fresco."],
   ["Peixe Grelhado com Batata-Doce e Espinafres", "Posta de peixe fresco, batata-doce, folhas de espinafre, alho picado, limão, azeite e ervas aromáticas.", "1. Tempera o peixe com alho, sumo de limão e ervas por 20 minutos. 2. Coze a batata-doce cortada às rodelas em água até ficar macia. 3. Grelha o peixe em lume médio 5 minutos de cada lado sem queimar. 4. Salteia rapidamente os espinafres com um fio de azeite e alho. 5. Serve tudo quente no prato."],
@@ -1027,6 +998,7 @@ const WEIGHT_LOSS_BASES = [
   ["Omelete de Claras e Espinafres sem Óleo", "3 claras de ovo e 1 ovo inteiro, 1 chávena de folhas de espinafres frescos, tomate cereja, cebola picada e pimenta suave.", "1. Bate as claras com o ovo inteiro e tempera com ervas finas. 2. Aquece uma frigideira antiaderente limpa em lume baixo. 3. Coloca os espinafres e o tomate picado, despeja os ovos por cima e cozinha tapado por 4 minutos até ficar fofo e leve."]
 ];
 
+// Gera 510 receitas completas (170 por pasta) com explicação detalhada
 const ALL_RECIPES_500 = [];
 for (let i = 0; i < 510; i++) {
   const num = i + 1;
@@ -1262,6 +1234,7 @@ function closeModal() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// Modo Offline / Cópia Local de Músicas
 function updateNetworkBadge() {
   const badge = document.getElementById('offline-status-badge');
   if (!badge) return;
@@ -1343,6 +1316,7 @@ function handleLocalMusicUpload(event) {
   toast(`📂 Música local "${cleanName}" adicionada para tocar offline ✅`);
 }
 
+// Privado - acesso oculto após 5 toques
 function handleLogoTap() {
   logoTaps++;
   clearTimeout(logoTapTimer);
@@ -1408,6 +1382,7 @@ function exitPrivateStudio() {
   renderPublicAds();
 }
 
+// Controlo Canva, GPT e CapCut no Privado -> Público
 function renderPrivateCreativeTools() {
   const grid = document.getElementById('private-creative-tools-grid');
   if (!grid) return;
@@ -1446,6 +1421,7 @@ function setCreativeToolPublicPermission(key, allow) {
   toast(allow ? `✅ ${creativeToolsControl[key].name} PERMITIDO no Público` : `🚫 ${creativeToolsControl[key].name} NÃO PERMITIDO no Público`);
 }
 
+// 3. SISTEMA AUTOMÁTICO / COMPUTADOR NO PRIVADO
 function toggleAutoSystem(state) {
   autoSystemActive = Boolean(state);
   localStorage.setItem('autoSystemActive', JSON.stringify(autoSystemActive));
@@ -1570,8 +1546,7 @@ function applyPublicModulesState() {
     musicasOnline: ['pub-btn-musicas'],
     oracoes500: ['grid-btn-oracoes'],
     pregacoes500: ['grid-btn-pregacoes'],
-    tudoOnline: ['sub-btn-tudo'],
-    milagreLouvor: ['sub-btn-milagre']
+    tudoOnline: ['sub-btn-tudo']
   };
   publicModulesState.forEach(m => {
     const ids = mapIds[m.key] || [];
@@ -1628,6 +1603,7 @@ function confirmPinState() {
   toast("Código confirmado ✅");
 }
 
+// Público
 function renderItems() {
   let q = (document.getElementById('public-search')?.value || "").toLowerCase();
   let grid = document.getElementById('programs-grid');
@@ -1806,6 +1782,7 @@ function openPrayerModal() {
   `);
 }
 
+// Player
 function playCurrentTrack() {
   let t = tracks[currentTrackIndex];
   if (!t) return;
@@ -1914,6 +1891,7 @@ function renderAudioList(pageOverride = null) {
   }
 }
 
+// Blogger ao vivo + posts
 async function loadBloggerPostsLive(forceToast = false) {
   const base = (bloggerUrl || "https://meudiaempaz.blogspot.com").replace(/\/+$/, "");
   const feedUrl = `${base}/feeds/posts/default?alt=json`;
@@ -2615,6 +2593,7 @@ function flSaveBeat() {
   localStorage.setItem('beat-' + Date.now(), 'beat paz');
 }
 
+// 2. DEFINIÇÕES COMPLETAS DEVOLVIDAS + LÍNGUA POR APARELHO
 function openSettingsModal() {
   let langs = ALL_LANGS.map((l, i) => `<option value="${l}" ${l === activeLang ? 'selected' : ''}>${i + 1} - ${l}</option>`).join('');
   openModal("⚙️ Definições Completas (254 Línguas • Este Aparelho)", `
@@ -3086,15 +3065,6 @@ function exportAllBackup() {
   toast("💾 Backup baixado ✅");
 }
 
-try {
-  window.mostrarNunes = function(m) {
-    var divNunes = document.getElementById("autor-nunes-publico");
-    if (divNunes) {
-      divNunes.style.display = m ? "block" : "none";
-    }
-  };
-} catch (e) {}
-
 window.addEventListener('online', updateNetworkBadge);
 window.addEventListener('offline', updateNetworkBadge);
 
@@ -3123,7 +3093,7 @@ window.addEventListener('DOMContentLoaded', () => {
   updateToggleLabels();
   loadBloggerPostsLive(false);
 });
-</script>
+</script>   
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
