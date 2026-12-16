@@ -1,0 +1,11 @@
+{
+  "name": "Meu mundo em paz — APP Super ++",
+  "short_name": "Meu Mundo em Paz",
+  "description": "Biblioteca, estudo, YouTube musical, cozinha completa, jogos de fé, orações e pregações.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fb",
+  "theme_color": "#0f3d5e",
+  "lang": "pt-PT"
+}
