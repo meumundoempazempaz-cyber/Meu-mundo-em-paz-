@@ -3098,6 +3098,39 @@ window.addEventListener('DOMContentLoaded', () => {
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
 }
+<script>
+// 1 BIBLIOTECA
+try {
+  items.push(
+    { id: 901, cat: "Biblioteca", title: "Biblia para Ler", type: "library", tags: "biblioteca biblia", active: true },
+    { id: 902, cat: "Biblioteca", title: "Livros da Escola", type: "library", tags: "biblioteca escola", active: true },
+    { id: 903, cat: "Biblioteca", title: "Historias para Criancas e Jovens", type: "library", tags: "biblioteca historias", active: true },
+    { id: 904, cat: "Biblioteca", title: "Livros de Paz e Deus", type: "library", tags: "biblioteca paz deus", active: true }
+  );
+} catch(e) {}
+
+// 2 CANAL MILAGRE E LOUvor DA PAZ
+function openCanalMilagreModal() {
+  openModal("Milagre e Louvor da Paz", "Assistir Videos de Deus - Ouvir Louvores - Escutar Pregacoes");
+}
+try {
+  var btnCanal = document.createElement("button");
+  btnCanal.textContent = "Milagre e Louvor da Paz";
+  btnCanal.onclick = openCanalMilagreModal;
+  document.body.appendChild(btnCanal);
+} catch(e) {}
+
+// 3 AUTOR NUNES
+try {
+  var divNunes = document.createElement("div");
+  divNunes.id = "autor-nunes-publico";
+  divNunes.textContent = "Autor: Nunes";
+  divNunes.style.display = "none";
+  document.body.appendChild(divNunes);
+  window.mostrarNunes = function(m) {
+    divNunes.style.display = m ? "block" : "none";
+  };
+} catch(e) {}
 </script>
 </body>
 </html>
