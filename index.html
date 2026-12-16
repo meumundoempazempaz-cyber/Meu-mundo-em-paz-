@@ -567,21 +567,85 @@ let publicModulesState = JSON.parse(localStorage.getItem('publicModulesState') |
   { key: "tudoOnline", label: "🌐 Tudo online aprenda aqui", active: true, hidden: false }
 ];
 
+// BIBLIOTECA PREENCHIDA COM LIVROS COMPLETOS DE ESTUDO, PAZ E FÉ + PASTAS PRINCIPAIS
+const DEFAULT_LIBRARY_BOOKS = [
+  {
+    id: 7,
+    cat: "Biblioteca",
+    title: "Livro 1 - Vida em Paz e Serenidade",
+    desc: "Guia de leitura calma para cultivar tranquilidade, paciência e confiança no dia a dia.",
+    fullText: "Livro 1 — Vida em Paz e Serenidade. Capítulo 1, Versículo 1 a 6. A paz começa quando desaceleramos a mente, ouvimos com atenção e entregamos as preocupações que não podemos controlar. Praticar gratidão diária fortalece o coração e traz clareza.",
+    chapter: "Livro 1 • Cap. 1",
+    verse: "Provérbios 3:5–6",
+    date: "2026-12-15",
+    type: "library",
+    tags: "biblioteca livro paz serenidade",
+    active: true
+  },
+  {
+    id: 11,
+    cat: "Biblioteca",
+    title: "Livro 2 - Sabedoria para Ler e Estudar",
+    desc: "Método simples de leitura diária, notas de estudo e reflexão com paz interior.",
+    fullText: "Livro 2 — Sabedoria para Ler e Estudar. Capítulo 2, Versículo 1 a 8. Ler um pouco todos os dias com foco vale mais do que tentar ler tudo de uma vez com pressa. Anota as ideias principais, revê com calma e aplica na prática.",
+    chapter: "Livro 2 • Cap. 2",
+    verse: "Salmos 119:105",
+    date: "2026-12-15",
+    type: "library",
+    tags: "biblioteca livro estudo leitura",
+    active: true
+  },
+  {
+    id: 12,
+    cat: "Biblioteca",
+    title: "Livro 3 - Família Unida e Coração Grato",
+    desc: "Leituras sobre diálogo, perdão, respeito mútuo e união dentro de casa.",
+    fullText: "Livro 3 — Família Unida e Coração Grato. Capítulo 3, Versículo 1 a 7. Um lar em paz constrói-se com palavras suaves, tempo de qualidade e disposição para perdoar depressa. Cada gesto de cuidado semeia harmonia duradoura.",
+    chapter: "Livro 3 • Cap. 3",
+    verse: "Colossenses 3:12–14",
+    date: "2026-12-15",
+    type: "library",
+    tags: "biblioteca livro familia gratidao",
+    active: true
+  },
+  {
+    id: 13,
+    cat: "Biblioteca",
+    title: "Livro 4 - Esperança em Tempos de Mudança",
+    desc: "Reflexões encorajadoras para recomeçar com firmeza, fé e esperança.",
+    fullText: "Livro 4 — Esperança em Tempos de Mudança. Capítulo 4, Versículo 1 a 6. Mesmo quando os caminhos mudam ou parecem estreitos, a esperança mantém o passo firme. Respira fundo, olha para o essencial e avança um dia de cada vez.",
+    chapter: "Livro 4 • Cap. 4",
+    verse: "Romanos 15:13",
+    date: "2026-12-15",
+    type: "library",
+    tags: "biblioteca livro esperanca fe",
+    active: true
+  }
+];
+
 let items = JSON.parse(localStorage.getItem('items') || '[]');
 if (!items.length) {
   items = [
-    { id: 1, cat: "Pastas & Bíblia", title: "Bíblia Completa", desc: "66 livros, pesquisa, voz, páginas", chapter: "Salmos 23", verse: "v. 1–6", date: "2026-12-15", type: "bible", tags: "biblia", active: true },
-    { id: 2, cat: "YouTube tudo aqui & all sound", title: "Pasta YouTube 1 - Músicas de Paz", desc: "Músicas de paz no YouTube", chapter: "Cânticos 1", verse: "v. 1–4", date: "2026-12-15", type: "youtube", tags: "youtube musica", active: true },
-    { id: 3, cat: "Cozinha Completa", title: "Receitas Saudáveis, Engordar e Emagrecer", desc: "Mais de 500 receitas completas com explicação detalhada", chapter: "Cozinha Cap. 1", verse: "Receitas", date: "2026-12-15", type: "cooking", tags: "cozinha receita saudavel engordar emagrecer", active: true },
-    { id: 4, cat: "Jogos de Fé", title: "100 Jogos de Fé e Paz", desc: "Quiz Bíblia, memória, caça-palavras e mais", chapter: "Jogos Cap. 1", verse: "Jogo 1–100", date: "2026-12-15", type: "game", tags: "jogo fe", active: true },
-    { id: 5, cat: "Orações", title: "500 Orações Completas", desc: "500 orações com capítulo, versículo e voz", chapter: "Oração 1", verse: "Filipenses 4:6", date: "2026-12-15", type: "prayer", tags: "oracao", active: true },
-    { id: 6, cat: "Pregações", title: "500 Pregações Completas", desc: "500 pregações completas com leitura de voz", chapter: "Pregação 1", verse: "Mateus 17:20", date: "2026-12-15", type: "preaching", tags: "pregacao", active: true },
-    { id: 7, cat: "Biblioteca", title: "Livro 1 - Vida em Paz", desc: "Livro de estudo e tranquilidade", chapter: "Livro 1 • Cap. 1", verse: "Provérbios 3:5", date: "2026-12-15", type: "library", tags: "biblioteca livro", active: true },
-    { id: 8, cat: "CapCut", title: "CapCut - Editar Vídeo", desc: "Editar vídeo com calma e clareza", chapter: "Estúdio Vídeo", verse: "Guia 1", date: "2026-12-15", type: "capcut", tags: "capcut", active: false },
-    { id: 9, cat: "Canva", title: "Canva - Design", desc: "Criar cartazes, capas e apresentações", chapter: "Estúdio Design", verse: "Guia 1", date: "2026-12-15", type: "canva", tags: "canva", active: false },
-    { id: 10, cat: "GPT", title: "GPT - Ajuda & Estudo", desc: "Perguntar, estudar e organizar ideias", chapter: "Assistente", verse: "Guia 1", date: "2026-12-15", type: "gpt", tags: "gpt", active: false }
+    { id: 1, cat: "Pastas & Bíblia", title: "Bíblia Completa", desc: "66 livros, pesquisa, voz, páginas", fullText: "Bíblia Completa. 66 livros de sabedoria, história, salmos e ensinamentos para leitura e estudo diário.", chapter: "Salmos 23", verse: "v. 1–6", date: "2026-12-15", type: "bible", tags: "biblia", active: true },
+    { id: 2, cat: "YouTube tudo aqui & all sound", title: "Pasta YouTube 1 - Músicas de Paz", desc: "Músicas de paz no YouTube", fullText: "Pasta YouTube 1 — Músicas de Paz. Acede às 30 pastas musicais para ouvir, estudar e relaxar.", chapter: "Cânticos 1", verse: "v. 1–4", date: "2026-12-15", type: "youtube", tags: "youtube musica", active: true },
+    { id: 3, cat: "Cozinha Completa", title: "Receitas Saudáveis, Engordar e Emagrecer", desc: "Mais de 500 receitas completas com explicação detalhada", fullText: "Cozinha Completa — Mais de 500 receitas organizadas em Receitas Saudáveis, Receitas Para Engordar e Receitas Para Emagrecer.", chapter: "Cozinha Cap. 1", verse: "Receitas", date: "2026-12-15", type: "cooking", tags: "cozinha receita saudavel engordar emagrecer", active: true },
+    { id: 4, cat: "Jogos de Fé", title: "100 Jogos de Fé e Paz", desc: "Quiz Bíblia, memória, caça-palavras e mais", fullText: "100 Jogos de Fé e Paz. Joga rondas interativas de perguntas, memória, sabedoria e paz.", chapter: "Jogos Cap. 1", verse: "Jogo 1–100", date: "2026-12-15", type: "game", tags: "jogo fe", active: true },
+    { id: 5, cat: "Orações", title: "500 Orações Completas", desc: "500 orações com capítulo, versículo e voz", fullText: "500 Orações Completas com leitura em voz alta, capítulos, versículos e paginação.", chapter: "Oração 1", verse: "Filipenses 4:6", date: "2026-12-15", type: "prayer", tags: "oracao", active: true },
+    { id: 6, cat: "Pregações", title: "500 Pregações Completas", desc: "500 pregações completas com leitura de voz", fullText: "500 Pregações Completas com leitura em voz alta, capítulos, versículos e paginação.", chapter: "Pregação 1", verse: "Mateus 17:20", date: "2026-12-15", type: "preaching", tags: "pregacao", active: true },
+    ...DEFAULT_LIBRARY_BOOKS,
+    { id: 8, cat: "CapCut", title: "CapCut - Editar Vídeo", desc: "Editar vídeo com calma e clareza", fullText: "CapCut — Editor de vídeo para criar vídeos de estudo, música e paz.", chapter: "Estúdio Vídeo", verse: "Guia 1", date: "2026-12-15", type: "capcut", tags: "capcut", active: false },
+    { id: 9, cat: "Canva", title: "Canva - Design", desc: "Criar cartazes, capas e apresentações", fullText: "Canva — Design gráfico para capas, cartazes e materiais de leitura.", chapter: "Estúdio Design", verse: "Guia 1", date: "2026-12-15", type: "canva", tags: "canva", active: false },
+    { id: 10, cat: "GPT", title: "GPT - Ajuda & Estudo", desc: "Perguntar, estudar e organizar ideias", fullText: "GPT — Assistente para estudo, perguntas, resumos e organização de textos.", chapter: "Assistente", verse: "Guia 1", date: "2026-12-15", type: "gpt", tags: "gpt", active: false }
   ];
+} else {
+  // Garante que a biblioteca tenha livros preenchidos mesmo em dados antigos guardados
+  const hasLibrary = items.some(x => x.cat === "Biblioteca" || x.type === "library");
+  if (!hasLibrary) {
+    items = [...items, ...DEFAULT_LIBRARY_BOOKS];
+    localStorage.setItem('items', JSON.stringify(items));
+  }
 }
+
 let allCats = ["Todas", "Pastas & Bíblia", "YouTube tudo aqui & all sound", "Cozinha Completa", "Jogos de Fé", "Orações", "Pregações", "Biblioteca", "CapCut", "Canva", "GPT"];
 let activeCat = "Todas";
 
@@ -819,12 +883,15 @@ function getTranslatedTrack(t) {
 function getTranslatedItem(it) {
   const d = getDict(activeLang);
   const catName = d.cats?.[it.cat] || it.cat;
-  if (activeLang === "Português") return { ...it, displayCat: catName, displayTitle: it.title, displayDesc: it.desc };
+  if (activeLang === "Português") {
+    return { ...it, displayCat: catName, displayTitle: it.title, displayDesc: it.desc, displayFullText: it.fullText || it.desc };
+  }
   return {
     ...it,
     displayCat: catName,
     displayTitle: `[${activeLang}] ${it.title}`,
-    displayDesc: `${it.desc} (${activeLang})`
+    displayDesc: `${it.desc} (${activeLang})`,
+    displayFullText: `${it.fullText || it.desc} (${activeLang})`
   };
 }
 
@@ -1536,7 +1603,7 @@ function renderItems() {
     .map(getTranslatedItem)
     .filter(i =>
       (activeCat === "Todas" || i.cat === activeCat) &&
-      (i.displayTitle.toLowerCase().includes(q) || i.displayDesc.toLowerCase().includes(q) || i.displayCat.toLowerCase().includes(q))
+      (i.displayTitle.toLowerCase().includes(q) || i.displayDesc.toLowerCase().includes(q) || i.displayCat.toLowerCase().includes(q) || (i.displayFullText || "").toLowerCase().includes(q))
     );
 
   grid.innerHTML = list.map(i => `
@@ -1549,7 +1616,7 @@ function renderItems() {
       <p class="text-xs text-slate-600">${i.displayDesc}</p>
       <div class="flex gap-2 flex-wrap">
         <button onclick="openItemAction(${i.id})" class="bg-[#155882] text-white text-xs font-bold px-3 py-1.5 rounded-xl">${d.openBtn}</button>
-        <button onclick="speakFullText('${i.displayTitle.replace(/'/g, "")}. ${i.displayDesc.replace(/'/g, "")}')" class="bg-sky-100 text-xs font-bold px-3 py-1.5 rounded-xl">${d.listenBtn}</button>
+        <button onclick="speakFullText('${(i.displayTitle + '. ' + (i.displayFullText || i.displayDesc)).replace(/'/g, "")}')" class="bg-sky-100 text-xs font-bold px-3 py-1.5 rounded-xl">${d.listenBtn}</button>
         <button onclick="toggleSave(${i.id})" class="bg-amber-100 text-xs font-bold px-3 py-1.5 rounded-xl">${d.saveBtn}</button>
       </div>
     </article>
@@ -1606,12 +1673,12 @@ function openItemRead(id) {
   let raw = items.find(x => x.id === id);
   if (!raw) return;
   let it = getTranslatedItem(raw);
-  const fullMsg = `${it.displayTitle}. ${it.displayDesc}. Lê com calma, respira fundo, Deus está contigo.`;
+  const fullMsg = `${it.displayTitle}. ${it.displayFullText || it.displayDesc}. Lê com calma, respira fundo, Deus está contigo.`;
   openModal(it.displayTitle, `
     <div class="book-page rounded-2xl p-4 space-y-2">
-      <p class="text-[11px] font-bold text-[#155882]">${it.displayCat} • ${it.chapter || "Cap. 1"} • ${it.verse || "v. 1"}</p>
-      <p class="text-xs font-semibold text-slate-700">${it.displayDesc}</p>
-      <p class="text-xs text-slate-600">📖 ${fullMsg}</p>
+      <p class="text-[11px] font-bold text-[#155882]">${it.displayCat} • ${it.chapter || "Cap. 1"} • ${it.verse || "v. 1"} • ${it.date || "2026-12-15"}</p>
+      <p class="text-xs font-semibold text-slate-800">${it.displayDesc}</p>
+      <p class="text-xs text-slate-700 leading-relaxed">📖 ${it.displayFullText || it.displayDesc}</p>
     </div>
     <div class="flex gap-2 flex-wrap items-center">
       <button onclick="speakFullText('${fullMsg.replace(/'/g, "")}', false)" class="bg-[#155882] text-white px-3 py-1.5 rounded-xl text-xs font-bold">▶ Play Voz</button>
@@ -1624,16 +1691,25 @@ function openItemRead(id) {
 
 function openLibraryFolderModal() {
   const books = items.filter(x => x.cat === "Biblioteca" || x.type === "library").map(getTranslatedItem);
-  openModal("📚 Biblioteca", `
+  openModal(`📚 Biblioteca (${activeLang})`, `
     <div class="space-y-3">
-      ${books.map(b => `
-        <div class="book-page rounded-2xl p-4 space-y-2">
-          <b class="text-sm">${b.displayTitle}</b>
-          <p class="text-xs text-slate-500">${b.chapter || "Cap. 1"} • ${b.verse || "v. 1"} • ${b.date || ""}</p>
-          <p class="text-xs text-slate-700">${b.displayDesc} — Este livro convida à reflexão calma, à sabedoria prática e à paz interior em cada etapa do dia.</p>
-          <button onclick="speakFullText('${b.displayTitle.replace(/'/g, "")}. ${b.displayDesc.replace(/'/g, "")}')" class="bg-sky-100 text-xs font-bold px-3 py-1.5 rounded-xl">🔊 Ler Livro em Voz</button>
-        </div>
-      `).join('')}
+      ${books.map(b => {
+        const speechTxt = `${b.displayTitle}. ${b.displayFullText || b.displayDesc}`;
+        return `
+          <div class="book-page rounded-2xl p-4 space-y-2">
+            <div class="flex justify-between items-start gap-2 flex-wrap">
+              <b class="text-sm text-[#092840]">${b.displayTitle}</b>
+              <span class="text-[11px] font-bold text-[#155882]">${b.chapter || "Cap. 1"} • ${b.verse || "v. 1"} • ${b.date || ""}</span>
+            </div>
+            <p class="text-xs font-semibold text-slate-800">${b.displayDesc}</p>
+            <p class="text-xs text-slate-700 leading-relaxed">${b.displayFullText || b.displayDesc}</p>
+            <div class="flex gap-2 flex-wrap pt-1">
+              <button onclick="speakFullText('${speechTxt.replace(/'/g, "")}', false)" class="bg-sky-100 text-xs font-bold px-3 py-1.5 rounded-xl">🔊 Ler Livro em Voz</button>
+              <button onclick="toggleSave(${b.id})" class="bg-amber-100 text-xs font-bold px-3 py-1.5 rounded-xl">${savedIds.includes(b.id) ? "⭐ Guardado" : "☆ Guardar"}</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
     </div>
   `);
 }
@@ -2219,7 +2295,7 @@ function openLearnMoreOnlineModal() {
 function openAtendimentoModal() {
   openModal("💬 Atendimento Automático", `
     <div class="space-y-2">
-      <p class="text-xs">Olá! Como posso ajudar? 🕊️</p>
+      <p class="text-xs">Olá! Como posso ajudar ti ajudar o dia de hoje? 🕊️</p>
       <div class="flex gap-2">
         <input id="atend-q" class="flex-1 border rounded-xl px-3 py-2 text-xs" placeholder="Escreve pergunta...">
         <button onclick="responderAtendimento()" class="bg-violet-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Enviar</button>
@@ -2231,8 +2307,8 @@ function openAtendimentoModal() {
 
 function responderAtendimento() {
   let q = (document.getElementById('atend-q')?.value || "").toLowerCase();
-  let r = "Obrigado pela tua pergunta! Respira, lê com calma, Deus está contigo.";
-  if (q.includes('paz')) r = "Paz: Respira fundo, ouve música calma, lê Salmo 23.";
+  let r = "Obrigado pela tua pergunta! Respira, lê com calma, Deus está contigo para em todo mento, que deus ti abençoe pela fé que tens em abrir a nossa página.";
+  if (q.includes('paz')) r = "Paz: Respira fundo, ouve música calma, lê Salmo 23, pregações, orações,e que Deus ti abençoe em tudo de fé.";
   else if (q.includes('musica') || q.includes('música')) r = "Música: Vai em YOUTUBE MÚSICAS ou MÚSICAS ONLINE, escolhe uma faixa e ouve.";
   else if (q.includes('receita')) r = "Receita: Vai em COZINHA COMPLETA, tens mais de 500 receitas prontas.";
   else if (q.includes('jogo')) r = "Jogos: Vai em 100 JOGOS ou abre meu-dia-em-paz.itch.io.";
@@ -2884,7 +2960,7 @@ function organizarTextoConstrutor() {
 function guardarTextoConstrutor() {
   let org = document.getElementById('txt-organizado-preview')?.innerText || "";
   if (!org.trim() || org === "Aqui aparece organizado...") return toast("Organiza o texto primeiro");
-  items.push({ id: Date.now(), cat: "Biblioteca", title: "Texto Organizado " + new Date().toLocaleDateString(), desc: org.slice(0, 220), chapter: "Cap. 1", verse: "Nota 1", date: new Date().toISOString().slice(0, 10), type: "library", tags: "texto", active: true });
+  items.push({ id: Date.now(), cat: "Biblioteca", title: "Texto Organizado " + new Date().toLocaleDateString(), desc: org.slice(0, 220), fullText: org, chapter: "Cap. 1", verse: "Nota 1", date: new Date().toISOString().slice(0, 10), type: "library", tags: "texto", active: true });
   localStorage.setItem('items', JSON.stringify(items));
   renderPrivateItems();
   renderItems();
@@ -2944,7 +3020,7 @@ function openPublishItemModal() {
   let t = prompt("Título do novo item:");
   if (!t || !t.trim()) return;
   let d = prompt("Descrição:") || "";
-  items.push({ id: Date.now(), cat: "Biblioteca", title: t.trim(), desc: d.trim(), chapter: "Cap. 1", verse: "v. 1", date: new Date().toISOString().slice(0, 10), type: "library", tags: "novo", active: true });
+  items.push({ id: Date.now(), cat: "Biblioteca", title: t.trim(), desc: d.trim(), fullText: d.trim(), chapter: "Cap. 1", verse: "v. 1", date: new Date().toISOString().slice(0, 10), type: "library", tags: "novo", active: true });
   localStorage.setItem('items', JSON.stringify(items));
   renderPrivateItems();
   renderItems();
