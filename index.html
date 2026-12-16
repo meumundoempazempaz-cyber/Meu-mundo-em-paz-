@@ -3093,7 +3093,43 @@ window.addEventListener('DOMContentLoaded', () => {
   updateToggleLabels();
   loadBloggerPostsLive(false);
 });
-</script>   
+<script>
+// 1 BIBLIOTECA - SEGURO
+setTimeout(function(){
+  try {
+    if (window.items) {
+      window.items.push(
+        { id: 901, cat: "Biblioteca", title: "Biblia para Ler", type: "library", tags: "biblioteca biblia", active: true },
+        { id: 902, cat: "Biblioteca", title: "Livros da Escola", type: "library", tags: "biblioteca escola", active: true },
+        { id: 903, cat: "Biblioteca", title: "Historias para Criancas e Jovens", type: "library", tags: "biblioteca historias", active: true },
+        { id: 904, cat: "Biblioteca", title: "Livros de Paz e Deus", type: "library", tags: "biblioteca paz deus", active: true }
+      );
+    }
+  } catch(e) {}
+}, 500);
+
+// 2 CANAL-MILAGRE E LOUVOR DE PAZ
+setTimeout(function(){
+  try {
+    var b = document.createElement("button");
+    b.textContent = "Milagre e Louvor da Paz";
+    b.style.cssText = "position:fixed;bottom:20px;right:20px;z-index:9999;padding:12px;background:#FFD700;";
+    b.onclick = function(){ alert("Milagre e Louvor da Paz - Assistir - Ouvir - Escutar Deus"); };
+    document.body.appendChild(b);
+  } catch(e) {}
+}, 500);
+
+// 3 AUTOR NUNES - SEGURO
+setTimeout(function(){
+  try {
+    var d = document.createElement("div");
+    d.textContent = "Autor: Nunes";
+    d.style.display = "none";
+    document.body.appendChild(d);
+    window.mostrarNunes = function(m){ d.style.display = m ? "block" : "none"; };
+  } catch(e) {}
+}, 500);
+</script> 
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
