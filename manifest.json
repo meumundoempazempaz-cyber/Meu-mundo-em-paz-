@@ -1,19 +1,26 @@
 
 {
-  "name": "Meu mundo em paz — APP Super ++",
+  "name": "Meu Mundo em Paz",
   "short_name": "Meu Mundo em Paz",
-  "description": "Biblioteca, estudo, YouTube e muito mais",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Meu Mundo em Paz - Paz, fé e esperança para o teu dia!",
+  "start_url": "/Meu-mundo-em-paz-/",
+  "scope": "/Meu-mundo-em-paz-/",
   "display": "standalone",
-  "background_color": "#f4f8fb",
-  "theme_color": "#0f3d5e",
-  "lang": "pt-PT",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f5132",
   "icons": [
     {
-      "src": "IMG-20261212-WA4901.jpg",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
