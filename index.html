@@ -672,7 +672,122 @@ mostrarBib();
 <div id="autorNunesPublicoFim" style="display:none; text-align:center; background:white; padding:10px; border-radius:8px; margin-top:20px;">
   <b id="textoAutorFim">Autor: Nunes</b>
 </div>
+<!-- VOZ DA FÉ - FINAL COMPLETO -->
+<div style="margin:10px; font-family:Arial;">
 
+  <!-- PÚBLICO -->
+  <div id="pasta-publica" style="display:none; background:linear-gradient(135deg,#6A00FF,#FF6600); padding:25px; border-radius:20px; text-align:center;">
+    <div style="font-size:60px;">🎤📁</div>
+    <h2 style="color:white; margin:5px;">VOZ DA FÉ</h2>
+    <p style="color:white; margin:0;">Nunesco Moz</p><br>
+    <button onclick="window.open('https://mdundo.com/a/723662','_blank')" style="background:white; color:#6A00FF; padding:14px 20px; border:none; border-radius:30px; font-weight:bold; width:95%; font-size:17px;">▶️ ABRIR E OUVIR MINHAS MÚSICAS</button>
+  </div>
+
+  <div id="pasta-fechada-publico" style="display:none; background:#eee; padding:15px; border-radius:15px; text-align:center;">
+    <p style="font-size:50px; margin:0;">🔒</p>
+    <p style="font-weight:bold; margin:0;">Pasta VOZ DA FÉ fechada</p>
+  </div>
+
+  <!-- ENTRAR PRIVADO -->
+  <div style="text-align:center; margin-top:12px;">
+    <button onclick="document.getElementById('tela-login').style.display='block'" style="background:#222; color:white; padding:11px 20px; border:none; border-radius:20px;">🔒 ENTRAR NO MEU PRIVADO</button>
+  </div>
+
+  <div id="tela-login" style="display:none; background:#222; padding:18px; border-radius:15px; margin-top:12px; text-align:center;">
+    <p style="color:white; font-weight:bold;">🔒 PRIVADO - SÓ NUNESCO</p>
+    <input id="senha-privada" type="password" placeholder="Tua senha" style="padding:12px; border-radius:8px; border:none; text-align:center; width:80%;"><br><br>
+    <button onclick="entrarPrivado()" style="background:#FF6600; color:white; padding:12px 20px; border:none; border-radius:10px; font-weight:bold;">ENTRAR 🔓</button>
+    <p id="erro-senha" style="color:#ff7777; display:none;">❌ Senha errada!</p>
+  </div>
+
+  <!-- DENTRO DO PRIVADO - TUDO AQUI -->
+  <div id="dentro-privado" style="display:none; background:#111; padding:15px; border-radius:15px; margin-top:12px; border:2px solid #FF6600;">
+    <p style="color:white; text-align:center; font-weight:bold;">✅ BEM-VINDO, NUNESCO!</p>
+    <div style="background:linear-gradient(135deg,#6A00FF,#FF6600); padding:18px; border-radius:15px; text-align:center;">
+      <div style="font-size:40px;">🎤📁</div>
+      <b style="color:white; font-size:20px;">VOZ DA FÉ</b><br>
+      <span style="color:white; font-size:13px;">mdundo.com/a/723662</span><br><br>
+      <p id="estado-dentro" style="color:yellow; font-weight:bold;">Estado: TUDO DESLIGADO 🚫</p>
+      <button onclick="ligar()" style="background:green; color:white; padding:11px 10px; border:none; border-radius:8px; font-weight:bold;">✅ LIGAR</button>
+      <button onclick="desligar()" style="background:red; color:white; padding:11px 10px; border:none; border-radius:8px; font-weight:bold;">❌ DESLIGAR</button>
+      <button onclick="desligarTudo()" style="background:black; color:white; padding:11px 10px; border:none; border-radius:8px; font-weight:bold;">🚫 DESLIGAR TUDO</button>
+      <button onclick="eliminar()" style="background:#555; color:white; padding:11px 10px; border:none; border-radius:8px; font-weight:bold; margin-top:8px;">🗑️ ELIMINAR</button>
+    </div>
+
+    <!-- COMO O PÚBLICO VÊ QUANDO ESTÁ DESLIGADO -->
+    <div style="background:white; padding:12px; border-radius:10px; margin-top:12px; text-align:center;">
+      <p style="color:black; font-weight:bold; margin:0;">Quando desligado, público vê como?</p><br>
+      <button onclick="mostrarCadeado()" style="background:#222; color:white; padding:10px 10px; border:none; border-radius:8px; font-weight:bold;">🔒 CADEADO</button>
+      <button onclick="mostrarPastaFechada()" style="background:#FF6600; color:white; padding:10px 10px; border:none; border-radius:8px; font-weight:bold;">📁 PASTA FECHADA</button>
+      <button onclick="mostrarNada()" style="background:#999; color:white; padding:10px 10px; border:none; border-radius:8px; font-weight:bold;">🚫 NADA</button>
+      <p id="modo-escolhido" style="font-size:12px; color:#555;">Modo agora: NADA 🚫</p>
+    </div>
+
+    <button onclick="document.getElementById('dentro-privado').style.display='none'" style="background:white; color:black; padding:10px; border:none; border-radius:8px; margin-top:12px; width:100%; font-weight:bold;">SAIR DO PRIVADO</button>
+  </div>
+</div>
+
+<script>
+var PASTA_LIGADA = false;
+var SENHA = "1234";
+var MODO = "nada";
+function entrarPrivado() {
+  if (document.getElementById('senha-privada').value === SENHA) {
+    document.getElementById('tela-login').style.display = 'none';
+    document.getElementById('dentro-privado').style.display = 'block';
+  } else { document.getElementById('erro-senha').style.display = 'block'; }
+}
+function ligar() {
+  PASTA_LIGADA = true;
+  document.getElementById('pasta-publica').style.display = 'block';
+  document.getElementById('pasta-fechada-publico').style.display = 'none';
+  document.getElementById('estado-dentro').innerText = 'Estado: LIGADA ✅';
+  alert('✅ LIGADA! Público vê a pasta VOZ DA FÉ!');
+}
+function desligar() {
+  PASTA_LIGADA = false;
+  document.getElementById('pasta-publica').style.display = 'none';
+  if (MODO === "nada") {
+    document.getElementById('pasta-fechada-publico').style.display = 'none';
+  } else {
+    document.getElementById('pasta-fechada-publico').style.display = 'block';
+  }
+  document.getElementById('estado-dentro').innerText = 'Estado: DESLIGADA ❌';
+  alert('❌ DESLIGADA! Público vê como escolheste!');
+}
+function desligarTudo() {
+  PASTA_LIGADA = false;
+  document.getElementById('pasta-publica').style.display = 'none';
+  document.getElementById('pasta-fechada-publico').style.display = 'none';
+  document.getElementById('estado-dentro').innerText = 'Estado: TUDO DESLIGADO 🚫 Nada aparece!';
+  alert('🚫 TUDO DESLIGADO! Não aparece NADA até ligares!');
+}
+function eliminar() {
+  if (confirm('Eliminar pasta VOZ DA FÉ?')) {
+    document.getElementById('pasta-publica').style.display = 'none';
+    document.getElementById('pasta-fechada-publico').style.display = 'none';
+    document.getElementById('dentro-privado').style.display = 'none';
+    alert('🗑️ Eliminada!');
+  }
+}
+function mostrarCadeado() {
+  MODO = "cadeado";
+  document.getElementById('modo-escolhido').innerText = 'Modo agora: CADEADO 🔒';
+  document.getElementById('pasta-fechada-publico').innerHTML = '<p style="font-size:50px; margin:0;">🔒</p><p style="font-weight:bold; margin:0;">Pasta VOZ DA FÉ fechada</p>';
+  alert('🔒 Quando desligares, público vê CADEADO!');
+}
+function mostrarPastaFechada() {
+  MODO = "pasta";
+  document.getElementById('modo-escolhido').innerText = 'Modo agora: PASTA FECHADA 📁';
+  document.getElementById('pasta-fechada-publico').innerHTML = '<p style="font-size:40px; margin:0;">📁🔒</p><p style="font-weight:bold; margin:0;">VOZ DA FÉ - Pasta fechada pelo artista</p><p style="font-size:12px; color:#666;">Volta mais tarde!</p>';
+  alert('📁 Quando desligares, público vê PASTA FECHADA!');
+}
+function mostrarNada() {
+  MODO = "nada";
+  document.getElementById('modo-escolhido').innerText = 'Modo agora: NADA 🚫';
+  document.getElementById('pasta-fechada-publico').style.display = 'none';
+  alert('🚫 Quando desligares, público não vê NADA!');
+}
 <script>
 function trocarAutorPublico(){
   let v = localStorage.getItem("mostrarAutorPublico");
