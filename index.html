@@ -74,6 +74,7 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
   <div id="public-blogger-gadgets-area" class="max-w-6xl mx-auto w-full px-3 sm:px-4 pt-3 space-y-2"></div>
   <div id="public-ads-top" class="max-w-6xl mx-auto w-full px-3 sm:px-4 pt-3 space-y-3"></div>
   <div id="public-business-btn-area" class="max-w-6xl mx-auto w-full px-3 sm:px-4 pt-3"></div>
+
   <main class="flex-1 max-w-6xl mx-auto w-full px-3 sm:px-4 py-5 space-y-6 safe-bottom-space">
     <!-- Pastas do Meio -->
     <section class="glass rounded-3xl p-4 space-y-3">
@@ -103,7 +104,6 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
         <button id="sub-btn-notas" onclick="openToolsHubModal()" class="bg-slate-100 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-xl">🧰 Notas & Calculadora</button>
         <button id="sub-btn-tudo" onclick="openLearnMoreOnlineModal()" class="bg-teal-100 text-teal-900 text-xs font-bold px-3 py-1.5 rounded-xl">🌐 Tudo online aprenda aqui</button>
         <button id="sub-btn-atend" onclick="openAtendimentoModal()" class="bg-violet-100 text-violet-900 text-xs font-bold px-3 py-1.5 rounded-xl">💬 Atendimento Automático</button>
-        <button id="sub-btn-milagre" onclick="openCanalMilagreModal()" class="bg-rose-100 text-rose-900 text-xs font-bold px-3 py-1.5 rounded-xl">✨ Milagre e Louvor da Paz</button>
       </div>
     </section>
 
@@ -164,15 +164,10 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
     <div id="public-ads-bottom" class="space-y-3"></div>
   </main>
 
-  <footer class="bg-white border-t py-4 text-center text-xs text-slate-500 space-y-1.5 mt-auto">
-    <div class="space-x-3">
-      <span>🕊️ <strong>Meu mundo em paz</strong> — <span data-i18n="footerTag">Fé, estudo e tranquilidade</span></span>
-      <button onclick="openPrivacyPolicy()" class="underline text-slate-600">🔒 <span data-i18n="privacy">Privacidade</span></button>
-    </div>
-    
-  <div id="autorPublico" style="display:none; text-align:center; margin-bottom:20px;">
-  Autor: Nunes
-</div>
+  <footer class="bg-white border-t py-4 text-center text-xs text-slate-500 space-x-3 mt-auto">
+    <span>🕊️ <strong>Meu mundo em paz</strong> — <span data-i18n="footerTag">Fé, estudo e tranquilidade</span></span>
+    <button onclick="openPrivacyPolicy()" class="underline text-slate-600">🔒 <span data-i18n="privacy">Privacidade</span></button>
+  </footer>
 </div>
 
 <!-- VISTA PRIVADA -->
@@ -336,7 +331,6 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
         <button onclick="openMeusDadosModal()" class="bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl">🔐 Dados</button>
         <button onclick="openSettingsModal()" class="bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl">⚙️ Definições 254 Línguas</button>
         <button onclick="exportAllBackup()" class="bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl">💾 Backup</button>
-        <button onclick="if(window.mostrarNunes){var vis=document.getElementById('autor-nunes-publico')?.style.display!=='block';window.mostrarNunes(vis);toast(vis?'Autor: Nunes visível no Público':'Autor: Nunes oculto');}" class="bg-sky-700 text-white text-xs font-bold px-3 py-2 rounded-xl">✍️ Mostrar/Ocultar Autor: Nunes</button>
       </div>
     </section>
 
@@ -351,14 +345,7 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
       </div>
       <div id="txt-organizado-preview" class="bg-white border rounded-2xl p-3 text-xs whitespace-pre-line">Aqui aparece organizado...</div>
     </div>
-<div id="bibliotecaPublico" style="display:none; margin-bottom:20px;">
-  <h3>Minha Biblioteca</h3>
-  <p><b>1. Livros da Escola</b><br>Autor: Nunes<br> Livros para estudar e aprender</p>
-  <p><b>2. Historias para Criancas</b><br>Autor: Nunes<br> Historias bonitas para crianças</p>
-  <p><b>3. Livros de Paz e Deus</b><br>Autor: Nunes<br> Livros para ter paz e fé</p>
-  <p><b>4. Biblia Sagrada</b><br>Autor: Nunes<br> A Palavra de Deus</p>
-  <p><b>5. Milagre e Louvor da Paz</b><br>Autor: Nunes<br> Milagre e Louvor para ter paz</p>
-</div>
+
     <div class="glass rounded-3xl p-5 space-y-3">
       <h2 class="font-bold">🔗 30 Anunciantes & códigos + Ilimitado - Automático no Público</h2>
       <p class="text-xs">30 fixos + Ilimitado! Com botão eliminar, desligar, editar, renomear, guardar, aparece logo no Público automaticamente.</p>
@@ -461,65 +448,325 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
     <div id="modal-body" class="space-y-3 pb-4"></div>
   </div>
 </div>
-<!-- ============ 1. PRIVADO - PASTA DO CANAL ============ -->
-<div style="padding:15px; background:#e3f2fd; border-radius:12px; margin-bottom:20px;">
-  <h3>🔒 Privado - Pasta do Canal</h3>
-
-  <p><b>1. Canal:</b></p>
-  <button onclick="document.getElementById('canalPublico').style.display='block'">✅ LIGAR Canal</button>
-  <button onclick="document.getElementById('canalPublico').style.display='none'">❌ DESLIGAR Canal</button>
-
-  <p style="margin-top:15px;"><b>2. Autor:</b></p>
-  <button onclick="document.getElementById('autorNunes').style.display='block'">✅ LIGAR Autor - Nunes</button>
-  <button onclick="document.getElementById('autorNunes').style.display='none'">❌ DESLIGAR Autor - Nunes</button>
+<!-- ============ BIBLIOTECA 100% - PRIVADO ============ -->
+<div style="padding:15px; background:#e8f5e9; border-radius:12px; margin-bottom:20px;">
+  <h3>🔒 Privado - Biblioteca</h3>
+  <p><b>1. Biblioteca toda:</b></p>
+  <button id="btnBib" onclick="trocarBib('mostrarBib')">✅ LIGAR Biblioteca</button>
+  <p style="margin-top:10px;"><b>2. Escola:</b></p>
+  <button id="btnEscola" onclick="trocarBib('mostrarEscola')">✅ LIGAR Escola</button>
+  <p style="margin-top:10px;"><b>3. Bíblias:</b></p>
+  <button id="btnBiblia" onclick="trocarBib('mostrarBiblia')">✅ LIGAR Bíblias</button>
+  <p style="margin-top:10px;"><b>4. Outros Estudos:</b></p>
+  <button id="btnEstudo" onclick="trocarBib('mostrarEstudo')">✅ LIGAR Outros Estudos</button>
+  <hr>
+  <p><b>📚 ESCOLA - Colar links (5):</b></p>
+  <input id="esc1" placeholder="Escola 1 - Ex: Matemática" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="esc2" placeholder="Escola 2 - Ex: Português" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="esc3" placeholder="Escola 3 - Ex: Ciências" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="esc4" placeholder="Escola 4 - Ex: História" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="esc5" placeholder="Escola 5 - Ex: Inglês" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <p><b>📖 BÍBLIAS - Colar links (5):</b></p>
+  <input id="bib1" placeholder="Bíblia 1 - Ex: JW.org" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="bib2" placeholder="Bíblia 2 - Ex: Bíblia Online" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="bib3" placeholder="Bíblia 3" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="bib4" placeholder="Bíblia 4" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="bib5" placeholder="Bíblia 5" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <p><b>📘 OUTROS ESTUDOS - Colar links (5):</b></p>
+  <input id="est1" placeholder="Estudo 1 - Ex: Geografia" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="est2" placeholder="Estudo 2 - Ex: Biologia" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="est3" placeholder="Estudo 3 - Ex: Física" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="est4" placeholder="Estudo 4 - Ex: Química" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="est5" placeholder="Estudo 5 - Ex: Informática" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <button onclick="guardarBib()" style="margin-top:15px; padding:12px; background:#000; color:white; border-radius:8px; width:100%;">💾 GUARDAR BIBLIOTECA</button>
+  <p id="avisoBib" style="color:green; font-weight:bold;"></p>
 </div>
 
-<!-- ============ 2. PÚBLICO - CANAL PARA ASSISTIR ============ -->
+<!-- ============ BIBLIOTECA PÚBLICA ============ -->
+<div id="bibPublica" style="display:none; padding:15px; background:#fff3e0; border-radius:12px; margin-bottom:20px;">
+  <h2>📚 Biblioteca - Meu Mundo em Paz</h2>
+  <p>Ler, estudar, navegar - Online e Offline 🙏</p>
+
+  <!-- ESCOLA -->
+  <div id="wrapEscola" style="background:white; padding:12px; border-radius:10px; margin-bottom:15px;">
+    <h3>📚 ESCOLA</h3>
+    <p>Matemática, Português, Ciências, História, Inglês</p>
+    <div id="boxEscola"></div>
+    <div style="margin-top:10px; background:#e8f5e9; padding:10px; border-radius:8px;">
+      <p><b>📖 OFFLINE - Ler sem internet:</b></p>
+      <p>1. <b>Matemática:</b> Tabuada 1 a 10, Somar, Diminuir, Multiplicar, Dividir</p>
+      <p>2. <b>Português:</b> Vogais A E I O U, Alfabeto, Ler e Escrever</p>
+      <p>3. <b>Ciências:</b> Corpo humano, Plantas, Água, Sol, Terra</p>
+      <p>4. <b>História:</b> Moçambique, África, Mundo</p>
+      <p>5. <b>Inglês:</b> Hello, Thank you, Good morning, Numbers</p>
+    </div>
+  </div>
+
+  <!-- BÍBLIAS -->
+  <div id="wrapBiblia" style="background:white; padding:12px; border-radius:10px; margin-bottom:15px;">
+    <h3>📖 BÍBLIAS RELIGIOSAS</h3>
+    <p>Para ler, estudar e meditar</p>
+    <div id="boxBiblia"></div>
+    <div style="margin-top:10px; background:#e3f2fd; padding:10px; border-radius:8px;">
+      <p><b>📖 OFFLINE - Versículos para ler:</b></p>
+      <p>• <b>Salmo 23:1</b> - Jeová é o meu Pastor, nada me faltará.</p>
+      <p>• <b>Salmo 91:1</b> - Quem mora no esconderijo do Altíssimo ficará seguro.</p>
+      <p>• <b>João 3:16</b> - Deus amou tanto o mundo que deu o seu Filho.</p>
+      <p>• <b>Salmo 150:6</b> - Tudo que tem fôlego louve a Jeová!</p>
+      <p>• <b>Mateus 6:9</b> - Pai nosso que estás nos céus, santificado seja o teu nome.</p>
+    </div>
+  </div>
+
+  <!-- OUTROS ESTUDOS -->
+  <div id="wrapEstudo" style="background:white; padding:12px; border-radius:10px; margin-bottom:15px;">
+    <h3>📘 OUTROS ESTUDOS</h3>
+    <p>Geografia, Biologia, Física, Química, Informática</p>
+    <div id="boxEstudo"></div>
+    <div style="margin-top:10px; background:#fff8e1; padding:10px; border-radius:8px;">
+      <p><b>📖 OFFLINE - Para estudar sem internet:</b></p>
+      <p>• <b>Geografia:</b> Moçambique - Capital Maputo, Províncias: Cabo Delgado, Nampula, Niassa...</p>
+      <p>• <b>Biologia:</b> Seres vivos - Homem, Animal, Planta</p>
+      <p>• <b>Informática:</b> O que é telemóvel, computador, internet</p>
+      <p>• <b>Saúde:</b> Lavar as mãos, beber água limpa, comer bem</p>
+      <p>• <b>Paz:</b> Amar o próximo, perdoar, ajudar</p>
+    </div>
+  </div>
+  <p style="text-align:center;">Autor: Nunes - Tudo para agradar a Jeová 🙏</p>
+</div>
+
+<script>
+let bibIds = ["esc1","esc2","esc3","esc4","esc5","bib1","bib2","bib3","bib4","bib5","est1","est2","est3","est4","est5"];
+let bibChaves = ["mostrarBib","mostrarEscola","mostrarBiblia","mostrarEstudo"];
+function trocarBib(ch){ let v=localStorage.getItem(ch); localStorage.setItem(ch, v=="sim" ? "nao" : "sim"); mostrarBib(); }
+function guardarBib(){
+  bibIds.forEach(id=>{ let el=document.getElementById(id); if(el) localStorage.setItem(id, el.value); });
+  document.getElementById("avisoBib").innerText = "✅ Biblioteca Guardada!";
+  mostrarBib();
+}
+function botaoBib(link, texto, cor){ if(!link) return ""; return '<a href="'+link+'" target="_blank" style="background:'+cor+'; color:white; padding:8px 12px; border-radius:8px; display:inline-block; text-decoration:none; margin:3px;">'+texto+'</a>'; }
+function mostrarBib(){
+  let b=localStorage.getItem("mostrarBib"), e=localStorage.getItem("mostrarEscola"), bi=localStorage.getItem("mostrarBiblia"), es=localStorage.getItem("mostrarEstudo");
+  let v={}; bibIds.forEach(id=>{ v[id]=localStorage.getItem(id)||""; let el=document.getElementById(id); if(el) el.value=v[id]; });
+  let div=document.getElementById("bibPublica"); if(div) div.style.display=(b=="sim" ? "block" : "none");
+  let we=document.getElementById("wrapEscola"); if(we) we.style.display=(e=="sim" && b=="sim" ? "block" : "none");
+  let wb=document.getElementById("wrapBiblia"); if(wb) wb.style.display=(bi=="sim" && b=="sim" ? "block" : "none");
+  let ws=document.getElementById("wrapEstudo"); if(ws) ws.style.display=(es=="sim" && b=="sim" ? "block" : "none");
+  // Links online - se tu não colares, aparecem os prontos
+  let linkEsc1 = v.esc1 || "https://www.khanacademy.org";
+  let linkEsc2 = v.esc2 || "https://pt.wikipedia.org/wiki/Matem%C3%A1tica";
+  let linkBib1 = v.bib1 || "https://www.jw.org/pt/biblioteca/biblia/";
+  let linkBib2 = v.bib2 || "https://www.bibliaonline.com.br";
+  document.getElementById("boxEscola").innerHTML = botaoBib(linkEsc1,"📚 Escola 1","#4caf50")+botaoBib(linkEsc2,"📚 Escola 2","#4caf50")+botaoBib(v.esc3,"📚 Escola 3","#4caf50")+botaoBib(v.esc4,"📚 Escola 4","#4caf50")+botaoBib(v.esc5,"📚 Escola 5","#4caf50");
+  document.getElementById("boxBiblia").innerHTML = botaoBib(linkBib1,"📖 Bíblia JW.org","#2196f3")+botaoBib(linkBib2,"📖 Bíblia Online","#2196f3")+botaoBib(v.bib3,"📖 Bíblia 3","#2196f3")+botaoBib(v.bib4,"📖 Bíblia 4","#2196f3")+botaoBib(v.bib5,"📖 Bíblia 5","#2196f3");
+  document.getElementById("boxEstudo").innerHTML = botaoBib(v.est1 || "https://pt.wikipedia.org/wiki/Geografia","📘 Estudo 1","#ff9800")+botaoBib(v.est2,"📘 Estudo 2","#ff9800")+botaoBib(v.est3,"📘 Estudo 3","#ff9800")+botaoBib(v.est4,"📘 Estudo 4","#ff9800")+botaoBib(v.est5,"📘 Estudo 5","#ff9800");
+  document.getElementById("btnBib").innerText = (b=="sim" ? "❌ DESLIGAR Biblioteca" : "✅ LIGAR Biblioteca");
+  document.getElementById("btnEscola").innerText = (e=="sim" ? "❌ DESLIGAR Escola" : "✅ LIGAR Escola");
+  document.getElementById("btnBiblia").innerText = (bi=="sim" ? "❌ DESLIGAR Bíblias" : "✅ LIGAR Bíblias");
+  document.getElementById("btnEstudo").innerText = (es=="sim" ? "❌ DESLIGAR Outros Estudos" : "✅ LIGAR Outros Estudos");
+}
+mostrarBib();
+</div>
+<!-- ============ 1. PRIVADO - COMANDO CADA UM ============ -->
+<div style="padding:15px; background:#e3f2fd; border-radius:12px; margin-bottom:20px;">
+  <h3>🔒 Privado - Comando do Canal</h3>
+  <p><b>1. Canal:</b></p>
+  <button id="btnCanal" onclick="trocar('mostrarCanal')">✅ LIGAR Canal</button>
+  <button onclick="document.getElementById('canalPublico').style.display='none'">❌ DESLIGAR Canal</button>
+  <p style="margin-top:10px;"><b>2. Autor - Nunes (dentro do Canal):</b></p>
+  <button id="btnAutor" onclick="trocar('mostrarAutor')">✅ LIGAR Autor - Nunes</button>
+  <p style="margin-top:10px;"><b>3. YouTube:</b></p>
+  <button id="btnYt" onclick="trocar('mostrarYoutube')">✅ LIGAR YouTube</button>
+  <p style="margin-top:10px;"><b>4. Adsterra:</b></p>
+  <button id="btnAd" onclick="trocar('mostrarAdsterra')">✅ LIGAR Adsterra</button>
+  <p style="margin-top:10px;"><b>5. AppAds:</b></p>
+  <button id="btnApp" onclick="trocar('mostrarAppAds')">✅ LIGAR AppAds</button>
+  <p style="margin-top:10px;"><b>6. Outros Anúncios:</b></p>
+  <button id="btnOut" onclick="trocar('mostrarOutros')">✅ LIGAR Outros</button>
+  <p style="margin-top:10px;"><b>7. Tudo de vez:</b></p>
+  <button onclick="ligarTudo()">✅ LIGAR TUDO DE VEZ</button>
+  <button onclick="desligarTudo()">❌ DESLIGAR TUDO</button>
+  <hr>
+  <p><b>🔗 YOUTUBE - 5 Links:</b></p>
+  <input id="yt1" placeholder="YouTube 1" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="yt2" placeholder="YouTube 2" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="yt3" placeholder="YouTube 3" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="yt4" placeholder="YouTube 4" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="yt5" placeholder="YouTube 5" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <p><b>📢 ADSTERRA FORA - 3:</b></p>
+  <input id="adF1" placeholder="Adsterra Fora 1" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="adF2" placeholder="Adsterra Fora 2" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="adF3" placeholder="Adsterra Fora 3" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <p><b>📢 ADSTERRA DENTRO - 3:</b></p>
+  <input id="adD1" placeholder="Adsterra Dentro 1" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="adD2" placeholder="Adsterra Dentro 2" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="adD3" placeholder="Adsterra Dentro 3" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <p><b>📱 APPADS FORA - 2:</b></p>
+  <input id="appF1" placeholder="AppAds Fora 1" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="appF2" placeholder="AppAds Fora 2" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <p><b>📱 APPADS DENTRO - 2:</b></p>
+  <input id="appD1" placeholder="AppAds Dentro 1" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="appD2" placeholder="AppAds Dentro 2" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <p><b>➕ OUTROS FORA - 5:</b></p>
+  <input id="outF1" placeholder="Outro Fora 1" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="outF2" placeholder="Outro Fora 2" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="outF3" placeholder="Outro Fora 3" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="outF4" placeholder="Outro Fora 4" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="outF5" placeholder="Outro Fora 5" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <p><b>➕ OUTROS DENTRO - 5:</b></p>
+  <input id="outD1" placeholder="Outro Dentro 1" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="outD2" placeholder="Outro Dentro 2" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="outD3" placeholder="Outro Dentro 3" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="outD4" placeholder="Outro Dentro 4" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <input id="outD5" placeholder="Outro Dentro 5" style="width:100%; padding:8px; margin:3px 0; border-radius:8px;">
+  <button onclick="guardarTudo()" style="margin-top:15px; padding:12px; background:#000; color:white; border-radius:8px; width:100%;">💾 GUARDAR TUDO DE VEZ</button>
+  <p id="avisoGuardar" style="color:green; font-weight:bold;"></p>
+</div>
+
+<!-- ============ ANÚNCIOS FORA - NO APP ============ -->
+<div id="wrapFora" style="padding:10px; background:#f5f5f5; border-radius:10px; margin-bottom:20px; text-align:center;">
+  <p style="font-size:12px; color:#888;">ANÚNCIOS FORA - APP</p>
+  <div id="boxFora"></div>
+  <div id="wrapYtFora" style="margin-top:10px;"><p style="font-size:12px; color:#888;">YOUTUBE FORA</p><div id="boxYtFora"></div></div>
+</div>
+
+<!-- ============ 2. PÚBLICO - CANAL ============ -->
 <div id="canalPublico" style="display:none; padding:15px; margin-bottom:20px; background:#fff8e1; border-radius:12px;">
   <h2>🎶 Milagre e Louvor da Paz</h2>
   <p>Tudo para agradar a Jeová 🙏</p>
-
-  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;">
-    <p><b>📅 NOVOS DE HOJE</b></p>
-    <a href="https://www.youtube.com/results?search_query=milagre+e+louvor+da+paz+Jeova&sp=EgIIAg%253D%253D" target="_blank" style="background:#ff0000; color:white; padding:12px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Ver Novos de Hoje</a>
-  </div>
-
-  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;">
-    <p><b>📚 VER OS 1000 VÍDEOS</b></p>
-    <a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+Jeova+louvor" target="_blank" style="background:#000; color:white; padding:12px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Abrir os 1000</a>
-  </div>
-
-  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;">
-    <p><b>🌅 Louvor da Manhã para Jeová</b></p>
-    <a href="https://www.youtube.com/results?search_query=louvor+manha+Jeova+paz" target="_blank" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a>
-  </div>
-
-  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;">
-    <p><b>🌙 Louvor da Noite para Dormir em Paz com Jeová</b></p>
-    <a href="https://www.youtube.com/results?search_query=louvor+noite+dormir+paz+Jeova" target="_blank" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a>
-  </div>
-
-  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;">
-    <p><b>📖 Salmo 91 e Salmo 23 para Jeová</b></p>
-    <a href="https://www.youtube.com/results?search_query=salmo+91+23+louvor+Jeova" target="_blank" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a>
-  </div>
-
-  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;">
-    <p><b>🙏 Oração e Milagre para Jeová</b></p>
-    <a href="https://www.youtube.com/results?search_query=oracao+milagre+louvor+Jeova" target="_blank" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a>
-  </div>
-<a id="linkCanalPublico" href="https://www.youtube.com/results?search_query=milagre+e+louvor+da+paz+Jeova" target="_blank" style="background:#ff0000; color:white; padding:12px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Ver Novos de Hoje</a>
+  <div id="wrapYtDentro"><div id="boxYtDentro" style="margin-bottom:15px;"></div></div>
+  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>📚 VER OS 1000 VÍDEOS</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+Jeova+louvor" target="_blank" style="background:#000; color:white; padding:12px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Abrir os 1000</a></div>
+  <div id="wrapDentro" style="margin-bottom:15px; background:#f5f5f5; padding:12px; border-radius:10px; text-align:center;"><p style="font-size:12px; color:#888;">ANÚNCIOS DENTRO DO CANAL</p><div id="boxDentro"></div></div>
+  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>🌅 Louvor da Manhã</b></p><a href="https://www.youtube.com/results?search_query=louvor+manha+Jeova+paz" target="_blank" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
+  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>🌙 Louvor da Noite</b></p><a href="https://www.youtube.com/results?search_query=louvor+noite+dormir+paz+Jeova" target="_blank" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
+  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>📖 Salmo 91 e 23</b></p><a href="https://www.youtube.com/results?search_query=salmo+91+23+louvor+Jeova" target="_blank" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
+  <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>🙏 Oração e Milagre</b></p><a href="https://www.youtube.com/results?search_query=oracao+milagre+louvor+Jeova" target="_blank" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
   <p style="text-align:center; color:#555;">Salmo 150:6 - Tudo que tem fôlego louve a Jeová!</p>
-<p style="margin-top:15px;"><b>🔗 Meu Link do Canal:</b></p>
-<input id="meuLink" type="text" placeholder="Cola aqui o teu link do YouTube" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
-<button onclick="guardarLink()" style="margin-top:8px; padding:10px; background:#000; color:white; border-radius:8px;">💾 GUARDAR LINK</button>
-<p id="avisoLink" style="color:green;"></p>
-  <!-- ============ 3. AUTOR NO CANTO / NO ÚLTIMO ============ -->
-  <div id="autorNunes" style="display:none; margin-top:20px; text-align:right; background:white; padding:10px; border-radius:8px;">
-    <b>Autor: Nunes</b>
-  </div>
+  <!-- AUTOR DENTRO DO CANAL, NO ÚLTIMO -->
+  <div id="autorNunes" style="display:none; margin-top:20px; text-align:right; background:white; padding:10px; border-radius:8px;"><b>Autor: Nunes</b></div>
 </div>
+<!-- ============ PRIVADO COMPLETO SÓ DO AUTOR NUNES - PARA O PÚBLICO ============ -->
+<div style="padding:15px; background:#fce4ec; border-radius:12px; margin-bottom:20px;">
+  <h3>🔒 Privado - Autor Nunes (Só para o Público)</h3>
+  <p>Este Privado é só do Autor, não é do Canal!</p>
+
+  <p><b>Autor - Nunes no Público:</b></p>
+  <button id="btnAutorPublico" onclick="trocarAutorPublico()">✅ LIGAR Autor no Público</button>
+
+  <p style="margin-top:12px;"><b>Onde queres que apareça?</b></p>
+  <label><input type="radio" name="lugarAutor" value="pertoPrivado" checked onchange="guardarLugarAutor()"> Perto do Privado, embaixo</label><br>
+  <label><input type="radio" name="lugarAutor" value="fimPagina" onchange="guardarLugarAutor()"> No fim da página, embaixo de tudo</label>
+
+  <p style="margin-top:12px;"><b>Frase do Autor:</b></p>
+  <input id="fraseAutor" placeholder="Ex: Autor: Nunes - Tudo para agradar a Jeová" style="width:100%; padding:10px; border-radius:8px;">
+
+  <button onclick="guardarAutorPublico()" style="margin-top:12px; padding:12px; background:#000; color:white; border-radius:8px; width:100%;">💾 GUARDAR AUTOR</button>
+  <p id="avisoAutorPublico" style="color:green; font-weight:bold;"></p>
+</div>
+
+<!-- ============ AUTOR NUNES NO PÚBLICO - PERTO DO PRIVADO ============ -->
+<div id="autorNunesPublicoPerto" style="display:none; text-align:center; background:white; padding:10px; border-radius:8px; margin-bottom:20px; border:1px solid #ddd;">
+  <b id="textoAutorPerto">Autor: Nunes</b>
+</div>
+
+<!-- ============ AUTOR NUNES NO PÚBLICO - FIM DA PÁGINA ============ -->
+<div id="autorNunesPublicoFim" style="display:none; text-align:center; background:white; padding:10px; border-radius:8px; margin-top:20px;">
+  <b id="textoAutorFim">Autor: Nunes</b>
+</div>
+
 <script>
+function trocarAutorPublico(){
+  let v = localStorage.getItem("mostrarAutorPublico");
+  localStorage.setItem("mostrarAutorPublico", v=="sim" ? "nao" : "sim");
+  mostrarAutorPublico();
+}
+function guardarLugarAutor(){
+  let r = document.querySelector('input[name="lugarAutor"]:checked');
+  if(r) localStorage.setItem("lugarAutor", r.value);
+  mostrarAutorPublico();
+}
+function guardarAutorPublico(){
+  localStorage.setItem("fraseAutor", document.getElementById("fraseAutor").value);
+  guardarLugarAutor();
+  document.getElementById("avisoAutorPublico").innerText = "✅ Autor Guardado!";
+  mostrarAutorPublico();
+}
+function mostrarAutorPublico(){
+  let on = localStorage.getItem("mostrarAutorPublico");
+  let lugar = localStorage.getItem("lugarAutor") || "pertoPrivado";
+  let frase = localStorage.getItem("fraseAutor") || "Autor: Nunes - Tudo para agradar a Jeová 🙏";
+  let inp = document.getElementById("fraseAutor"); if(inp) inp.value = localStorage.getItem("fraseAutor") || "";
+  let perto = document.getElementById("autorNunesPublicoPerto");
+  let fim = document.getElementById("autorNunesPublicoFim");
+  let t1 = document.getElementById("textoAutorPerto"); if(t1) t1.innerText = frase;
+  let t2 = document.getElementById("textoAutorFim"); if(t2) t2.innerText = frase;
+  if(perto) perto.style.display = (on=="sim" && lugar=="pertoPrivado" ? "block" : "none");
+  if(fim) fim.style.display = (on=="sim" && lugar=="fimPagina" ? "block" : "none");
+  let btn = document.getElementById("btnAutorPublico");
+  if(btn) btn.innerText = (on=="sim" ? "❌ DESLIGAR Autor no Público" : "✅ LIGAR Autor no Público");
+  let radios = document.querySelectorAll('input[name="lugarAutor"]');
+  radios.forEach(r=>{ if(r.value==lugar) r.checked=true; });
+}
+mostrarAutorPublico();
+
+<script>
+let todos = ["yt1","yt2","yt3","yt4","yt5","adF1","adF2","adF3","adD1","adD2","adD3","appF1","appF2","appD1","appD2","outF1","outF2","outF3","outF4","outF5","outD1","outD2","outD3","outD4","outD5"];
+let chaves = ["mostrarCanal","mostrarAutor","mostrarYoutube","mostrarAdsterra","mostrarAppAds","mostrarOutros"];
+function trocar(chave){
+  let v = localStorage.getItem(chave);
+  localStorage.setItem(chave, v=="sim" ? "nao" : "sim");
+  mostrarTudo();
+}
+function ligarTudo(){ chaves.forEach(k=>localStorage.setItem(k,"sim")); mostrarTudo(); }
+function desligarTudo(){ chaves.forEach(k=>localStorage.setItem(k,"nao")); mostrarTudo(); }
+function guardarTudo(){
+  todos.forEach(id => { let el=document.getElementById(id); if(el) localStorage.setItem(id, el.value); });
+  document.getElementById("avisoGuardar").innerText = "✅ Guardado! Agora liga cada um com o botão dele!";
+  mostrarTudo();
+}
+function botao(link, texto, cor){ if(!link) return ""; return '<a href="'+link+'" target="_blank" style="background:'+cor+'; color:white; padding:8px 12px; border-radius:8px; display:inline-block; text-decoration:none; margin:3px;">'+texto+'</a>'; }
+function mostrarTudo(){
+  let c = localStorage.getItem("mostrarCanal");
+  let a = localStorage.getItem("mostrarAutor");
+  let y = localStorage.getItem("mostrarYoutube");
+  let ad = localStorage.getItem("mostrarAdsterra");
+  let app = localStorage.getItem("mostrarAppAds");
+  let out = localStorage.getItem("mostrarOutros");
+  let v = {};
+  todos.forEach(id => { v[id]=localStorage.getItem(id)||""; let el=document.getElementById(id); if(el) el.value=v[id]; });
+  // Canal
+  let divC = document.getElementById("canalPublico");
+  if(divC) divC.style.display = (c=="sim" ? "block" : "none");
+  // Autor dentro do canal
+  let divA = document.getElementById("autorNunes");
+  if(divA) divA.style.display = (a=="sim" && c=="sim" ? "block" : "none");
+  // YouTube
+  let ytFora = (y=="sim" ? botao(v.yt1,"▶ YouTube 1","#ff0000")+botao(v.yt2,"▶ YouTube 2","#ff0000") : "");
+  let ytDentro = (y=="sim" ? '<div style="background:white; padding:12px; border-radius:10px; margin-bottom:15px;"><p><b>📅 MEUS YOUTUBES</b></p>'+botao(v.yt3,"▶ YouTube 3","#ff0000")+botao(v.yt4,"▶ YouTube 4","#ff0000")+botao(v.yt5,"▶ YouTube 5","#ff0000")+'</div>' : "");
+  document.getElementById("boxYtFora").innerHTML = ytFora;
+  document.getElementById("boxYtDentro").innerHTML = ytDentro;
+  document.getElementById("wrapYtFora").style.display = (y=="sim" ? "block" : "none");
+  document.getElementById("wrapYtDentro").style.display = (y=="sim" ? "block" : "none");
+  // Fora: Adsterra + AppAds + Outros separados
+  let fora = "";
+  if(ad=="sim") fora += botao(v.adF1,"📢 Adsterra F1","#2196f3")+botao(v.adF2,"📢 Adsterra F2","#2196f3")+botao(v.adF3,"📢 Adsterra F3","#2196f3");
+  if(app=="sim") fora += botao(v.appF1,"📱 AppAds F1","#4caf50")+botao(v.appF2,"📱 AppAds F2","#4caf50");
+  if(out=="sim") fora += botao(v.outF1,"➕ Outro F1","#9c27b0")+botao(v.outF2,"➕ Outro F2","#9c27b0")+botao(v.outF3,"➕ Outro F3","#9c27b0")+botao(v.outF4,"➕ Outro F4","#9c27b0")+botao(v.outF5,"➕ Outro F5","#9c27b0");
+  document.getElementById("boxFora").innerHTML = fora;
+  // Dentro
+  let dentro = "";
+  if(ad=="sim") dentro += botao(v.adD1,"📢 Adsterra D1","#ff9800")+botao(v.adD2,"📢 Adsterra D2","#ff9800")+botao(v.adD3,"📢 Adsterra D3","#ff9800");
+  if(app=="sim") dentro += botao(v.appD1,"📱 AppAds D1","#009688")+botao(v.appD2,"📱 AppAds D2","#009688");
+  if(out=="sim") dentro += botao(v.outD1,"➕ Outro D1","#e91e63")+botao(v.outD2,"➕ Outro D2","#e91e63")+botao(v.outD3,"➕ Outro D3","#e91e63")+botao(v.outD4,"➕ Outro D4","#e91e63")+botao(v.outD5,"➕ Outro D5","#e91e63");
+  document.getElementById("boxDentro").innerHTML = dentro;
+  // Botões texto
+  document.getElementById("btnCanal").innerText = (c=="sim" ? "❌ DESLIGAR Canal" : "✅ LIGAR Canal");
+  document.getElementById("btnAutor").innerText = (a=="sim" ? "❌ DESLIGAR Autor - Nunes" : "✅ LIGAR Autor - Nunes");
+  document.getElementById("btnYt").innerText = (y=="sim" ? "❌ DESLIGAR YouTube" : "✅ LIGAR YouTube");
+  document.getElementById("btnAd").innerText = (ad=="sim" ? "❌ DESLIGAR Adsterra" : "✅ LIGAR Adsterra");
+  document.getElementById("btnApp").innerText = (app=="sim" ? "❌ DESLIGAR AppAds" : "✅ LIGAR AppAds");
+  document.getElementById("btnOut").innerText = (out=="sim" ? "❌ DESLIGAR Outros" : "✅ LIGAR Outros");
+}
+mostrarTudo();
 let currentPin = localStorage.getItem('pin') || "1234";
 // Língua guardada individualmente por aparelho/utilizador no localStorage
 let activeLang = localStorage.getItem('user_device_lang') || localStorage.getItem('lang') || "Português";
@@ -634,8 +881,7 @@ let publicModulesState = JSON.parse(localStorage.getItem('publicModulesState') |
   { key: "musicasOnline", label: "🎵 Músicas Online", active: true, hidden: false },
   { key: "oracoes500", label: "🙏 500 Orações", active: true, hidden: false },
   { key: "pregacoes500", label: "📖 500 Pregações", active: true, hidden: false },
-  { key: "tudoOnline", label: "🌐 Tudo online aprenda aqui", active: true, hidden: false },
-  { key: "milagreLouvor", label: "✨ Milagre e Louvor da Paz", active: true, hidden: false }
+  { key: "tudoOnline", label: "🌐 Tudo online aprenda aqui", active: true, hidden: false }
 ];
 
 // BIBLIOTECA PREENCHIDA COM LIVROS COMPLETOS DE ESTUDO, PAZ E FÉ + PASTAS PRINCIPAIS
@@ -717,21 +963,6 @@ if (!items.length) {
   }
 }
 
-// 1. BIBLIOTECA — Itens adicionais (901–904) no local onde pertencem
-try {
-  const extraLibraryItems = [
-    { id: 901, cat: "Biblioteca", title: "Biblia para Ler", desc: "Leitura bíblica diária com paz e clareza.", fullText: "Biblia para Ler — Explora passagens bíblicas com tranquilidade, reflexão e leitura em voz.", chapter: "Bíblia", verse: "Leitura", date: "2026-12-15", type: "library", tags: "biblioteca biblia", active: true },
-    { id: 902, cat: "Biblioteca", title: "Livros da Escola", desc: "Apoio escolar, estudo e leitura organizada.", fullText: "Livros da Escola — Conteúdos de apoio ao estudo, leitura e aprendizagem diária.", chapter: "Escola", verse: "Estudo", date: "2026-12-15", type: "library", tags: "biblioteca escola", active: true },
-    { id: 903, cat: "Biblioteca", title: "Historias para Criancas e Jovens", desc: "Histórias educativas e inspiradoras para crianças e jovens.", fullText: "Historias para Criancas e Jovens — Histórias com valores, bondade, coragem e sabedoria.", chapter: "Histórias", verse: "Juventude", date: "2026-12-15", type: "library", tags: "biblioteca historias", active: true },
-    { id: 904, cat: "Biblioteca", title: "Livros de Paz e Deus", desc: "Leituras de fé, esperança e serenidade no dia a dia.", fullText: "Livros de Paz e Deus — Reflexões para fortalecer a fé, acalmar a mente e viver em paz.", chapter: "Paz e Deus", verse: "Fé", date: "2026-12-15", type: "library", tags: "biblioteca paz deus", active: true }
-  ];
-  extraLibraryItems.forEach(extra => {
-    if (!items.some(existing => existing.id === extra.id)) {
-      items.push(extra);
-    }
-  });
-} catch (e) {}
-
 let allCats = ["Todas", "Pastas & Bíblia", "YouTube tudo aqui & all sound", "Cozinha Completa", "Jogos de Fé", "Orações", "Pregações", "Biblioteca", "CapCut", "Canva", "GPT"];
 let activeCat = "Todas";
 
@@ -811,7 +1042,6 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Entre no Meu Dia Em Paz (Blogger)", subItch: "🎮 Entre e Jogue Aqui (itch.io)",
     subResp: "🌬️ Respiração Calma", subNotas: "🧰 Notas & Calculadora",
     subTudo: "🌐 Tudo online aprenda aqui", subAtend: "💬 Atendimento Automático",
-    subMilagre: "✨ Milagre e Louvor da Paz",
     cats: {
       "Todas": "Todas", "Pastas & Bíblia": "Pastas & Bíblia", "YouTube tudo aqui & all sound": "YouTube tudo aqui & all sound",
       "Cozinha Completa": "Cozinha Completa", "Jogos de Fé": "Jogos de Fé", "Orações": "Orações",
@@ -845,7 +1075,6 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Enter My Day In Peace (Blogger)", subItch: "🎮 Enter and Play Here (itch.io)",
     subResp: "🌬️ Calm Breathing", subNotas: "🧰 Notes & Calculator",
     subTudo: "🌐 Everything online learn here", subAtend: "💬 Automatic Support",
-    subMilagre: "✨ Miracle and Praise of Peace",
     cats: {
       "Todas": "All", "Pastas & Bíblia": "Folders & Bible", "YouTube tudo aqui & all sound": "YouTube all here & all sound",
       "Cozinha Completa": "Full Kitchen", "Jogos de Fé": "Faith Games", "Orações": "Prayers",
@@ -879,7 +1108,6 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Entrer dans Ma Journée en Paix (Blogger)", subItch: "🎮 Entrer et Jouer Ici (itch.io)",
     subResp: "🌬️ Respiration Calme", subNotas: "🧰 Notes & Calculatrice",
     subTudo: "🌐 Tout en ligne apprenez ici", subAtend: "💬 Assistance Automatique",
-    subMilagre: "✨ Miracle et Louange de la Paix",
     cats: {
       "Todas": "Toutes", "Pastas & Bíblia": "Dossiers & Bible", "YouTube tudo aqui & all sound": "YouTube tout ici & all sound",
       "Cozinha Completa": "Cuisine Complète", "Jogos de Fé": "Jeux de Foi", "Orações": "Prières",
@@ -913,7 +1141,6 @@ const I18N_MAP = {
     subDiaPaz: "🕊️ Entra en Mi Día En Paz (Blogger)", subItch: "🎮 Entra y Juega Aquí (itch.io)",
     subResp: "🌬️ Respiración Calmada", subNotas: "🧰 Notas y Calculadora",
     subTudo: "🌐 Todo online aprende aquí", subAtend: "💬 Atención Automática",
-    subMilagre: "✨ Milagro y Alabanza de la Paz",
     cats: {
       "Todas": "Todas", "Pastas & Bíblia": "Carpetas y Biblia", "YouTube tudo aqui & all sound": "YouTube todo aquí y all sound",
       "Cozinha Completa": "Cocina Completa", "Jogos de Fé": "Juegos de Fe", "Orações": "Oraciones",
@@ -1045,7 +1272,6 @@ function applyLanguageNow(lang) {
   setTxt('sub-btn-notas', d.subNotas);
   setTxt('sub-btn-tudo', d.subTudo);
   setTxt('sub-btn-atend', d.subAtend);
-  setTxt('sub-btn-milagre', d.subMilagre);
 
   const sInput = document.getElementById('public-search');
   if (sInput) sInput.placeholder = d.searchPh;
@@ -1417,11 +1643,7 @@ function handleLogoTap() {
     askPrivateSecret();
   }
 }
-<div style="border:1px solid #ccc; padding:10px; margin:10px;">
-  <p><b>Autor: Nunes</b></p>
-  <p>Tu vês sempre aqui no privado</p>
-  <button id="btnAutor" onclick="mudarAutor()">LIGAR AUTOR NO PÚBLICO</button>
-</div>
+
 function askPrivateSecret() {
   openModal("🔐", `
     <form onsubmit="submitSecretCode(event)" class="space-y-3 relative z-30">
@@ -1435,19 +1657,7 @@ function askPrivateSecret() {
     if (inp) inp.focus();
   }, 60);
 }
-<div style="border:1px solid #ccc; padding:10px; margin:10px;">
-  <p><b>Minha Biblioteca</b></p>
-  <p>Tu vês sempre aqui no privado</p>
-  <button id="btnBiblioteca" onclick="mudarBiblioteca()">LIGAR BIBLIOTECA NO PÚBLICO</button>
 
-  <div style="margin-top:10px;">
-    <p><b>1. Livros da Escola</b><br>Autor: Nunes<br> Livros para estudar e aprender</p>
-    <p><b>2. Historias para Criancas</b><br>Autor: Nunes<br> Historias bonitas para crianças</p>
-    <p><b>3. Livros de Paz e Deus</b><br>Autor: Nunes<br> Livros para ter paz e fé</p>
-    <p><b>4. Biblia Sagrada</b><br>Autor: Nunes<br> A Palavra de Deus</p>
-    <p><b>5. Milagre e Louvor da Paz</b><br>Autor: Nunes<br> Milagre e Louvor para ter paz</p>
-  </div>
-</div>
 function submitSecretCode(e) {
   e.preventDefault();
   let inp = document.getElementById('secret-code-input');
@@ -1653,8 +1863,7 @@ function applyPublicModulesState() {
     musicasOnline: ['pub-btn-musicas'],
     oracoes500: ['grid-btn-oracoes'],
     pregacoes500: ['grid-btn-pregacoes'],
-    tudoOnline: ['sub-btn-tudo'],
-    milagreLouvor: ['sub-btn-milagre']
+    tudoOnline: ['sub-btn-tudo']
   };
   publicModulesState.forEach(m => {
     const ids = mapIds[m.key] || [];
@@ -3173,16 +3382,6 @@ function exportAllBackup() {
   toast("💾 Backup baixado ✅");
 }
 
-// 3. AUTOR NUNES — Controlo de visibilidade no público
-try {
-  window.mostrarNunes = function(m) {
-    var divNunes = document.getElementById("autor-nunes-publico");
-    if (divNunes) {
-      divNunes.style.display = m ? "block" : "none";
-    }
-  };
-} catch (e) {}
-
 window.addEventListener('online', updateNetworkBadge);
 window.addEventListener('offline', updateNetworkBadge);
 
@@ -3199,117 +3398,6 @@ window.addEventListener('DOMContentLoaded', () => {
   const cbUrl = document.getElementById('channel-blogger-url'); if (cbUrl) cbUrl.value = bloggerUrl;
   const ciUrl = document.getElementById('channel-itchio-url'); if (ciUrl) ciUrl.value = itchioUrl;
 
-function mudarBiblioteca(){
-  let ligado = localStorage.getItem("mostrarBiblioteca");
-  if(ligado == "sim"){
-    localStorage.setItem("mostrarBiblioteca", "nao");
-    document.getElementById("btnBiblioteca").innerText = "LIGAR BIBLIOTECA NO PÚBLICO";
-  } else {
-    localStorage.setItem("mostrarBiblioteca", "sim");
-    document.getElementById("btnBiblioteca").innerText = "DESLIGAR BIBLIOTECA NO PÚBLICO";
-  }
-  mostrarBibliotecaPublico();
-}
-function mostrarBibliotecaPublico(){
-  let ligado = localStorage.getItem("mostrarBiblioteca");
-  let div = document.getElementById("bibliotecaPublico");
-  if(div){
-    if(ligado == "sim"){ div.style.display = "block"; }
-    else { div.style.display = "none"; }
-  }
-}
-mostrarBibliotecaPublico();
- 
-function mudarAutor(){
-  let ligado = localStorage.getItem("mostrarAutor");
-  if(ligado == "sim"){
-    localStorage.setItem("mostrarAutor", "nao");
-    document.getElementById("btnAutor").innerText = "LIGAR AUTOR NO PÚBLICO";
-  } else {
-    localStorage.setItem("mostrarAutor", "sim");
-    document.getElementById("btnAutor").innerText = "DESLIGAR AUTOR NO PÚBLICO";
-  }
-  mostrarAutorPublico();
-}
-
-function mostrarAutorPublico(){
-  let ligado = localStorage.getItem("mostrarAutor");
-  let div = document.getElementById("autorPublico");
-  if(div){
-    if(ligado == "sim"){
-      div.style.display = "block";
-    } else {
-      div.style.display = "none";
-    }
-  }
-}
-mostrarAutorPublico();
-
-function guardarLink(){
-  let link = document.getElementById("meuLink").value;
-  if(link == ""){
-    document.getElementById("avisoLink").innerText = "Cola primeiro o link!";
-    return;
-  }
-  localStorage.setItem("meuLinkCanal", link);
-  document.getElementById("avisoLink").innerText = "✅ Guardado! Já aparece no Canal!";
-  mostrarLink();
-}
-function mostrarLink(){
-  let link = localStorage.getItem("meuLinkCanal");
-  let a = document.getElementById("linkCanalPublico");
-  let input = document.getElementById("meuLink");
-  if(link && a){
-    a.href = link;
-  }
-  if(link && input){
-    input.value = link;
-  }
-}
-mostrarLink();
-
-function mudarCanal(){
-  let ligado = localStorage.getItem("mostrarCanal");
-  if(ligado == "sim"){
-    localStorage.setItem("mostrarCanal", "nao");
-  } else {
-    localStorage.setItem("mostrarCanal", "sim");
-  }
-  mostrarTudo();
-}
-function mudarAutor(){
-  let ligado = localStorage.getItem("mostrarAutor");
-  if(ligado == "sim"){
-    localStorage.setItem("mostrarAutor", "nao");
-  } else {
-    localStorage.setItem("mostrarAutor", "sim");
-  }
-  mostrarTudo();
-}
-function ligarTudo(){
-  localStorage.setItem("mostrarCanal", "sim");
-  localStorage.setItem("mostrarAutor", "sim");
-  mostrarTudo();
-}
-function mostrarTudo(){
-  let c = localStorage.getItem("mostrarCanal");
-  let a = localStorage.getItem("mostrarAutor");
-  let divCanal = document.getElementById("canalPublico");
-  let divAutor = document.getElementById("autorNunes");
-  if(divCanal){
-    if(c == "sim"){ divCanal.style.display = "block"; }
-    else { divCanal.style.display = "none"; }
-  }
-  if(divAutor){
-    if(a == "sim"){ divAutor.style.display = "block"; }
-    else { divAutor.style.display = "none"; }
-  }
-  let bC = document.getElementById("btnCanal");
-  let bA = document.getElementById("btnAutor");
-  if(bC){ bC.innerText = (c=="sim" ? "❌ DESLIGAR Canal" : "✅ LIGAR Canal"); }
-  if(bA){ bA.innerText = (a=="sim" ? "❌ DESLIGAR Autor" : "✅ LIGAR Autor - Nunes"); }
-}
-mostrarTudo();
   switchBloggerTab('mensagens');
   applyLanguageNow(activeLang);
   applyPublicModulesState();
@@ -3322,7 +3410,7 @@ mostrarTudo();
   updateToggleLabels();
   loadBloggerPostsLive(false);
 });
-</script>
+</script>   
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
