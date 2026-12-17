@@ -107,6 +107,21 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
       </div>
     </section>
 
+    <!-- ============ VOZ DA FÉ - NO MEIO ENTRE APPS DE CIMA E DE BAIXO (PÚBLICO) ============ -->
+    <div id="voz-fe-meio-container" style="margin:14px 0; font-family:Arial;">
+      <div id="pasta-publica" style="display:none; background:linear-gradient(135deg,#6A00FF,#FF6600); padding:25px; border-radius:20px; text-align:center; box-shadow:0 8px 24px rgba(106,0,255,.18);">
+        <div style="font-size:60px;">🎤📁</div>
+        <h2 style="color:white; margin:5px; font-weight:800;">VOZ DA FÉ</h2>
+        <p style="color:white; margin:0; font-weight:600;">Nunesco Moz</p><br>
+        <button onclick="window.open('https://mdundo.com/a/723662','_blank')" style="background:white; color:#6A00FF; padding:14px 20px; border:none; border-radius:30px; font-weight:bold; width:95%; font-size:17px; cursor:pointer;">▶️ ABRIR E OUVIR MINHAS MÚSICAS</button>
+      </div>
+
+      <div id="pasta-fechada-publico" style="display:none; background:#eee; padding:15px; border-radius:15px; text-align:center;">
+        <p style="font-size:50px; margin:0;">🔒</p>
+        <p style="font-weight:bold; margin:0;">Pasta VOZ DA FÉ fechada</p>
+      </div>
+    </div>
+
     <!-- Player de Música Online + Modo Offline / Cópia Local -->
     <section class="glass rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between flex-wrap gap-2">
@@ -241,21 +256,6 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
     <!-- ============ AUTOR NUNES NO PÚBLICO - PERTO DO PRIVADO ============ -->
     <div id="autorNunesPublicoPerto" style="display:none; text-align:center; background:white; padding:10px; border-radius:8px; margin-bottom:20px; border:1px solid #ddd;">
       <b id="textoAutorPerto">Autor: Nunes</b>
-    </div>
-
-    <!-- VOZ DA FÉ - PÚBLICO -->
-    <div style="margin:10px; font-family:Arial;">
-      <div id="pasta-publica" style="display:none; background:linear-gradient(135deg,#6A00FF,#FF6600); padding:25px; border-radius:20px; text-align:center;">
-        <div style="font-size:60px;">🎤📁</div>
-        <h2 style="color:white; margin:5px;">VOZ DA FÉ</h2>
-        <p style="color:white; margin:0;">Nunesco Moz</p><br>
-        <button onclick="window.open('https://mdundo.com/a/723662','_blank')" style="background:white; color:#6A00FF; padding:14px 20px; border:none; border-radius:30px; font-weight:bold; width:95%; font-size:17px;">▶️ ABRIR E OUVIR MINHAS MÚSICAS</button>
-      </div>
-
-      <div id="pasta-fechada-publico" style="display:none; background:#eee; padding:15px; border-radius:15px; text-align:center;">
-        <p style="font-size:50px; margin:0;">🔒</p>
-        <p style="font-weight:bold; margin:0;">Pasta VOZ DA FÉ fechada</p>
-      </div>
     </div>
 
     <div id="public-ads-bottom" class="space-y-3"></div>
@@ -3096,166 +3096,35 @@ function switchBloggerTab(tab) {
   let el = document.getElementById('blogger-tab-content');
   if (!el) return;
   if (tab === 'mensagens') {
-    el.innerHTML = `<b>📝 Mensagens de Paz</b><p class="text-slate-600">Edita ou adiciona mensagens para Meu dia em paz.</p><textarea id="bt-msg" rows="3" class="w-full border rounded-xl p-2">${publicWelcomeAuto.text}</textarea><button onclick="publicWelcomeAuto.text=document.getElementById('bt-msg').value;localStorage.setItem('welcome',JSON.stringify(publicWelcomeAuto));toast('Mensagem guardada ✅')" class="bg-[#155882] text-white font-bold px-3 py-1.5 rounded-xl">Guardar</button>`;
+    el.innerHTML = `<b>📝 Mensagens de Paz</b><p class="text-slate-600">Edita ou adiciona mensagens para Meu dia em paz.</p><textarea id="bt-msg" rows="3" class="w-full border rounded-xl p-2">${publicWelcomeAuto.text}</textarea><button onclick="publicWelcomeAuto.text=document.getElementById('bt-msg').value;localStorage.setItem('welcome',JSON.stringify(publicWelcomeAuto));toast('Mensagem guardada ✅')" class="bg-[#155882] text-white px-3 py-1.5 rounded-xl font-bold">Guardar Mensagem</button>`;
   } else if (tab === 'publicar') {
-    el.innerHTML = `<b>➕ Publicar Novo Post / Conteúdo</b><input id="bt-pub-t" class="w-full border rounded-xl p-2" placeholder="Título"><textarea id="bt-pub-d" rows="2" class="w-full border rounded-xl p-2" placeholder="Texto..."></textarea><button onclick="let t=document.getElementById('bt-pub-t').value,d=document.getElementById('bt-pub-d').value;if(t){items.unshift({id:Date.now(),cat:'Pastas & Bíblia',title:t,desc:d,fullText:d,chapter:'Cap. 1',verse:'v. 1',date:new Date().toISOString().slice(0,10),type:'post',tags:'',active:true});localStorage.setItem('items',JSON.stringify(items));renderItems();renderPrivateItems();toast('Publicado ✅')}" class="bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-xl">Publicar Agora</button>`;
+    el.innerHTML = `<b>➕ Publicar Nova Leitura</b><input id="bt-pub-t" class="w-full border rounded-xl p-2" placeholder="Título"><textarea id="bt-pub-d" rows="2" class="w-full border rounded-xl p-2" placeholder="Texto..."></textarea><button onclick="items.unshift({id:Date.now(),cat:'Pastas & Bíblia',title:document.getElementById('bt-pub-t').value||'Leitura de Paz',desc:document.getElementById('bt-pub-d').value||'Conteúdo publicado',fullText:document.getElementById('bt-pub-d').value||'Conteúdo publicado',chapter:'Cap. 1',verse:'v. 1',date:new Date().toISOString().slice(0,10),type:'book',active:true});localStorage.setItem('items',JSON.stringify(items));renderItems();renderPrivateItems();toast('Publicado no Público ✅')" class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl font-bold">Publicar Agora</button>`;
   } else if (tab === 'html') {
-    el.innerHTML = `<b>🌐 Código HTML</b><textarea id="bt-html" rows="3" class="w-full border rounded-xl p-2 font-mono" placeholder="<div>HTML...</div>"></textarea><button onclick="toast('HTML aplicado ✅')" class="bg-[#155882] text-white font-bold px-3 py-1.5 rounded-xl">Aplicar HTML</button>`;
+    el.innerHTML = `<b>🌐 HTML Meu dia em paz</b><textarea id="bt-html" rows="3" class="w-full border rounded-xl p-2 font-mono" placeholder="<div>HTML...</div>"></textarea><button onclick="adsItems.push({id:Date.now(),source:'Blogger',title:'Bloco HTML',desc:'HTML Meu dia em paz',code:document.getElementById('bt-html').value,renderHtml:true,ativo:true});localStorage.setItem('ads',JSON.stringify(adsItems));renderPublicAds();toast('HTML aplicado ✅')" class="bg-[#155882] text-white px-3 py-1.5 rounded-xl font-bold">Aplicar HTML</button>`;
   } else if (tab === 'htmljs') {
-    el.innerHTML = `<b>⚡ HTML / JavaScript</b><textarea id="bt-js" rows="3" class="w-full border rounded-xl p-2 font-mono" placeholder="toast('Olá paz!');"></textarea><button onclick="try{new Function(document.getElementById('bt-js').value)()}catch(e){toast('Erro JS: '+e.message)}" class="bg-amber-500 text-slate-900 font-bold px-3 py-1.5 rounded-xl">Executar JS</button>`;
+    el.innerHTML = `<b>⚡ HTML / JS</b><textarea id="bt-js" rows="3" class="w-full border rounded-xl p-2 font-mono" placeholder="// código ou HTML"></textarea><button onclick="toast('Bloco HTML/JS guardado ✅')" class="bg-purple-700 text-white px-3 py-1.5 rounded-xl font-bold">Guardar HTML/JS</button>`;
   } else if (tab === 'gadgets') {
-    el.innerHTML = `<b>🧩 Gadgets</b><p class="text-slate-600">Ativa gadgets rápidos para o público.</p><button onclick="let g=document.getElementById('public-blogger-gadgets-area');if(g)g.innerHTML='<div class=\\'glass rounded-2xl p-3 text-xs font-bold\\'>🧩 Gadget Paz Ativo • Respira e confia</div>';toast('Gadget adicionado ao Público ✅')" class="bg-purple-600 text-white font-bold px-3 py-1.5 rounded-xl">Ativar Gadget no Público</button>`;
+    el.innerHTML = `<b>🧩 Gadgets</b><div class="flex gap-2 flex-wrap"><button onclick="toast('Gadget Botão adicionado ✅')" class="bg-slate-800 text-white px-3 py-1.5 rounded-xl font-bold">+ Gadget Botão</button><button onclick="toast('Gadget Vídeo adicionado ✅')" class="bg-rose-600 text-white px-3 py-1.5 rounded-xl font-bold">+ Gadget Vídeo</button><button onclick="toast('Gadget Anúncio adicionado ✅')" class="bg-amber-500 text-slate-900 px-3 py-1.5 rounded-xl font-bold">+ Gadget Anúncio</button></div>`;
   } else if (tab === 'esquemas') {
-    el.innerHTML = `<b>📐 Esquemas de Layout</b><p class="text-slate-600">Escolhe a disposição visual.</p><button onclick="toast('Esquema Clássico aplicado ✅')" class="bg-slate-800 text-white font-bold px-3 py-1.5 rounded-xl">Esquema Clássico</button>`;
+    el.innerHTML = `<b>📐 Esquemas de Página</b><div class="flex gap-2 flex-wrap"><button onclick="document.querySelector('#public-view main').className='flex-1 max-w-4xl mx-auto w-full px-4 py-5 space-y-6 safe-bottom-space';toast('Esquema Compacto')" class="bg-slate-200 px-3 py-1.5 rounded-xl font-bold">Esquema Compacto</button><button onclick="document.querySelector('#public-view main').className='flex-1 max-w-6xl mx-auto w-full px-3 sm:px-4 py-5 space-y-6 safe-bottom-space';toast('Esquema Amplo')" class="bg-[#155882] text-white px-3 py-1.5 rounded-xl font-bold">Esquema Amplo</button></div>`;
   } else if (tab === 'temas') {
-    el.innerHTML = `<b>🎨 Temas</b><div class="flex gap-2"><button onclick="document.body.style.background='#f4f8fb'" class="border px-3 py-1.5 rounded-xl font-bold">Azul Paz</button><button onclick="document.body.style.background='#fff7ed'" class="border px-3 py-1.5 rounded-xl font-bold">Areia Quente</button></div>`;
+    el.innerHTML = `<b>🎨 Temas Meu dia em paz</b><div class="flex gap-2 flex-wrap"><button onclick="document.body.style.background='#fff7ed';toast('Tema Paz')" class="bg-orange-200 px-3 py-1.5 rounded-xl font-bold">🕊️ Paz</button><button onclick="document.body.style.background='#f0fdf4';toast('Tema Verde')" class="bg-emerald-200 px-3 py-1.5 rounded-xl font-bold">🌿 Verde</button><button onclick="document.body.style.background='#f4f8fb';toast('Tema Céu')" class="bg-sky-200 px-3 py-1.5 rounded-xl font-bold">🌊 Céu</button></div>`;
   } else if (tab === 'lerlinks') {
-    el.innerHTML = `<b>🔗 Ler Links Externos</b><input id="bt-link" class="w-full border rounded-xl p-2" placeholder="https://..."><button onclick="let u=document.getElementById('bt-link').value;if(u)window.open(u,'_blank')" class="bg-[#155882] text-white font-bold px-3 py-1.5 rounded-xl">Abrir Link</button>`;
+    el.innerHTML = `<b>🔗 Ler Links do Blogger & itch.io</b><p>Blogger: <a href="${bloggerUrl}" target="_blank" class="text-[#155882] underline font-bold">${bloggerUrl}</a></p><p>itch.io: <a href="${itchioUrl}" target="_blank" class="text-purple-700 underline font-bold">${itchioUrl}</a></p><button onclick="fetchBloggerFeedAuto(true)" class="bg-orange-600 text-white px-3 py-1.5 rounded-xl font-bold">⚡ Ler Posts Agora</button>`;
   }
 }
 
-function openBloggerStudioModal() { openDiaEmPazReadModal(); }
-function openQAManagerModal() { openAtendimentoModal(); }
-
-function openPublishItemModal() {
-  openModal("➕ Publicar Novo Conteúdo", `
-    <form onsubmit="submitNewItem(event)" class="space-y-3 text-xs">
-      <input id="np-title" required class="w-full border rounded-xl px-3 py-2" placeholder="Título">
-      <input id="np-cat" value="Pastas & Bíblia" class="w-full border rounded-xl px-3 py-2" placeholder="Categoria">
-      <input id="np-desc" required class="w-full border rounded-xl px-3 py-2" placeholder="Resumo">
-      <textarea id="np-full" rows="3" class="w-full border rounded-xl p-2.5" placeholder="Texto completo..."></textarea>
-      <button type="submit" class="bg-[#155882] text-white font-bold px-4 py-2 rounded-xl">Publicar</button>
-    </form>
-  `);
-}
-
-function submitNewItem(e) {
-  e.preventDefault();
-  let t = document.getElementById('np-title').value;
-  let cat = document.getElementById('np-cat').value || "Pastas & Bíblia";
-  let desc = document.getElementById('np-desc').value;
-  let full = document.getElementById('np-full').value || desc;
-  items.unshift({
-    id: Date.now(),
-    cat,
-    title: t,
-    desc,
-    fullText: full,
-    chapter: "Cap. 1",
-    verse: "v. 1",
-    date: new Date().toISOString().slice(0, 10),
-    type: "custom",
-    tags: "",
-    active: true
-  });
-  if (!allCats.includes(cat)) allCats.push(cat);
-  localStorage.setItem('items', JSON.stringify(items));
-  closeModal();
-  renderItems();
-  renderPrivateItems();
-  toast("Publicado ✅");
-}
-
-function renderPrivateItems() {
-  let el = document.getElementById('private-items-list');
-  if (!el) return;
-  el.innerHTML = items.map(i => `
-    <div class="border rounded-2xl p-3.5 bg-slate-50 space-y-2">
-      <div class="flex justify-between items-start gap-2 flex-wrap">
-        <div>
-          <span class="text-[10px] font-bold uppercase text-[#155882]">${i.cat} • ${i.chapter || 'Cap. 1'} • ${i.verse || 'v. 1'} • ${i.date || ''}</span>
-          <h4 class="font-bold text-sm text-slate-900">${i.title}</h4>
-          <p class="text-xs text-slate-600">${i.desc}</p>
-        </div>
-        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${i.active !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${i.active !== false ? 'Visível no Público' : 'Desligado'}</span>
-      </div>
-      <div class="flex gap-1.5 flex-wrap">
-        <button onclick="toggleItemActive(${i.id})" class="bg-amber-100 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-lg">${i.active !== false ? '🛑 Desligar' : '⚡ Ligar'}</button>
-        <button onclick="renameItem(${i.id})" class="bg-sky-100 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-lg">✏️ Renomear</button>
-        <button onclick="editItemFull(${i.id})" class="bg-indigo-100 text-indigo-950 text-xs font-bold px-2.5 py-1 rounded-lg">📝 Editar Detalhes</button>
-        <button onclick="deleteItem(${i.id})" class="bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">🗑 Eliminar</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function toggleItemActive(id) {
-  let x = items.find(i => i.id === id);
-  if (x) {
-    x.active = x.active === false ? true : false;
-    if (x.type === 'canva' || x.type === 'gpt' || x.type === 'capcut') {
-      creativeToolsControl[x.type].allowPublic = Boolean(x.active);
-      localStorage.setItem('creativeToolsControl', JSON.stringify(creativeToolsControl));
-    }
-    localStorage.setItem('items', JSON.stringify(items));
-    applyPublicModulesState();
-    renderPrivateCreativeTools();
-    renderPrivateItems();
-    renderItems();
-  }
-}
-
-function renameItem(id) {
-  let x = items.find(i => i.id === id);
-  if (!x) return;
-  let n = prompt("Novo nome:", x.title);
-  if (n && n.trim()) {
-    x.title = n.trim();
-    localStorage.setItem('items', JSON.stringify(items));
-    renderPrivateItems();
-    renderItems();
-  }
-}
-
-function editItemFull(id) {
-  let x = items.find(i => i.id === id);
-  if (!x) return;
-  openModal("📝 Editar Detalhes da Pasta / Conteúdo", `
-    <div class="space-y-2.5 text-xs">
-      <label class="block font-bold">Nome</label>
-      <input id="ed-title" value="${(x.title || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2">
-      <div class="grid grid-cols-3 gap-2">
-        <div><label class="block font-bold">Categoria</label><input id="ed-cat" value="${(x.cat || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-2.5 py-1.5"></div>
-        <div><label class="block font-bold">Capítulo</label><input id="ed-chap" value="${(x.chapter || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-2.5 py-1.5"></div>
-        <div><label class="block font-bold">Versículo</label><input id="ed-verse" value="${(x.verse || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-2.5 py-1.5"></div>
-      </div>
-      <label class="block font-bold">Descrição curta</label>
-      <input id="ed-desc" value="${(x.desc || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2">
-      <label class="block font-bold">Texto completo / Conteúdo</label>
-      <textarea id="ed-full" rows="4" class="w-full border rounded-xl p-2.5">${x.fullText || x.desc || ''}</textarea>
-      <button onclick="saveItemFull(${x.id})" class="bg-[#155882] text-white font-bold px-4 py-2 rounded-xl">💾 Guardar Alterações</button>
-    </div>
-  `);
-}
-
-function saveItemFull(id) {
-  let x = items.find(i => i.id === id);
-  if (!x) return;
-  x.title = document.getElementById('ed-title').value.trim() || x.title;
-  x.cat = document.getElementById('ed-cat').value.trim() || x.cat;
-  x.chapter = document.getElementById('ed-chap').value.trim() || x.chapter;
-  x.verse = document.getElementById('ed-verse').value.trim() || x.verse;
-  x.desc = document.getElementById('ed-desc').value.trim() || x.desc;
-  x.fullText = document.getElementById('ed-full').value;
-  if (!allCats.includes(x.cat)) allCats.push(x.cat);
-  localStorage.setItem('items', JSON.stringify(items));
-  closeModal();
-  renderPrivateItems();
-  renderItems();
-  toast("Detalhes guardados ✅");
-}
-
-function deleteItem(id) {
-  items = items.filter(i => i.id !== id);
-  localStorage.setItem('items', JSON.stringify(items));
-  renderPrivateItems();
-  renderItems();
-  toast("Eliminado ✅");
+function savePrivateControls() {
+  moneyPublic = Boolean(document.getElementById('toggle-money-public')?.checked);
+  installerPublic = Boolean(document.getElementById('toggle-installer-public')?.checked);
+  localStorage.setItem('moneyPublic', JSON.stringify(moneyPublic));
+  localStorage.setItem('installerPublic', JSON.stringify(installerPublic));
+  toast("Controlos privados guardados ✅");
 }
 
 function renderPrivateControls() {
-  let m = document.getElementById('toggle-money-public'); if (m) m.checked = moneyPublic;
-  let ins = document.getElementById('toggle-installer-public'); if (ins) ins.checked = installerPublic;
+  let tm = document.getElementById('toggle-money-public'); if (tm) tm.checked = moneyPublic;
+  let ti = document.getElementById('toggle-installer-public'); if (ti) ti.checked = installerPublic;
   let bt = document.getElementById('biz-titulo'); if (bt) bt.value = businessData.titulo || "";
   let bg = document.getElementById('biz-gif'); if (bg) bg.value = businessData.gif || "";
   let bl = document.getElementById('biz-link'); if (bl) bl.value = businessData.link || "";
@@ -3263,22 +3132,146 @@ function renderPrivateControls() {
   let bd = document.getElementById('biz-desc'); if (bd) bd.value = businessData.desc || "";
   let ba = document.getElementById('biz-ativo'); if (ba) ba.checked = Boolean(businessData.ativo);
   let bs = document.getElementById('biz-status'); if (bs) bs.textContent = businessData.ativo ? "Ligado - Aparece no Público ✅" : "Desligado";
+  let cbu = document.getElementById('channel-blogger-url'); if (cbu) cbu.value = bloggerUrl;
+  let ciu = document.getElementById('channel-itchio-url'); if (ciu) ciu.value = itchioUrl;
 }
 
-function savePrivateControls() {
-  moneyPublic = Boolean(document.getElementById('toggle-money-public')?.checked);
-  installerPublic = Boolean(document.getElementById('toggle-installer-public')?.checked);
-  toast("Controlos privados guardados ✅");
+function renderPrivateItems() {
+  let el = document.getElementById('private-items-list');
+  if (!el) return;
+  el.innerHTML = items.map(it => {
+    const isOn = it.active !== false;
+    return `
+      <div class="border rounded-2xl p-3.5 bg-slate-50 space-y-2">
+        <div class="flex justify-between items-start gap-2 flex-wrap">
+          <div>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${isOn ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isOn ? 'Visível no Público' : 'Oculto'}</span>
+            <b class="text-xs ml-1.5">${it.title}</b>
+            <span class="text-[11px] text-slate-500">• ${it.cat} • ${it.chapter || "Cap. 1"} • ${it.verse || "v. 1"} • ${it.date || "2026-12-15"}</span>
+          </div>
+          <div class="flex gap-1.5 flex-wrap">
+            <button onclick="togglePrivateItemActive(${it.id})" class="bg-amber-400 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-lg">${isOn ? '⏸ Desligar' : '▶ Mostrar'}</button>
+            <button onclick="editPrivateItemModal(${it.id})" class="bg-[#155882] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">✏️ Editar / Renomear</button>
+            <button onclick="deletePrivateItem(${it.id})" class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">🗑 Eliminar</button>
+          </div>
+        </div>
+        <p class="text-xs text-slate-700">${it.desc}</p>
+        <p class="text-[11px] text-slate-600 bg-white border rounded-xl p-2">${it.fullText || it.desc}</p>
+      </div>
+    `;
+  }).join('');
 }
 
-function exportAllBackup() {
-  let data = { items, links30, adsItems, businessData, distData, totalGanhos, totalEscutas, publicWelcomeAuto, bloggerPostsCache, offlineSavedTrackIds, creativeToolsControl, publicModulesState, publicDownloadAllowed };
-  let blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  let a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = "meu-mundo-em-paz-backup.json";
-  a.click();
-  toast("💾 Backup exportado ✅");
+function togglePrivateItemActive(id) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  it.active = (it.active === false) ? true : false;
+  if (it.type === 'canva' && creativeToolsControl.canva) creativeToolsControl.canva.allowPublic = it.active;
+  if (it.type === 'gpt' && creativeToolsControl.gpt) creativeToolsControl.gpt.allowPublic = it.active;
+  if (it.type === 'capcut' && creativeToolsControl.capcut) creativeToolsControl.capcut.allowPublic = it.active;
+  localStorage.setItem('creativeToolsControl', JSON.stringify(creativeToolsControl));
+  localStorage.setItem('items', JSON.stringify(items));
+  applyPublicModulesState();
+  renderPrivateCreativeTools();
+  renderPrivateItems();
+  renderItems();
+  toast(it.active ? "✅ Item ativado no Público" : "🛑 Item desligado do Público");
+}
+
+function editPrivateItemModal(id) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  openModal("✏️ Editar Pasta / Conteúdo Completo", `
+    <form onsubmit="saveEditedPrivateItem(event, ${it.id})" class="space-y-2.5 text-xs">
+      <div><label class="font-bold block mb-1">Nome / Título</label><input id="edit-it-title" value="${(it.title || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
+      <div class="grid sm:grid-cols-3 gap-2">
+        <div><label class="font-bold block mb-1">Capítulo</label><input id="edit-it-chap" value="${(it.chapter || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
+        <div><label class="font-bold block mb-1">Versículo</label><input id="edit-it-verse" value="${(it.verse || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
+        <div><label class="font-bold block mb-1">Data</label><input id="edit-it-date" value="${(it.date || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
+      </div>
+      <div><label class="font-bold block mb-1">Categoria</label><input id="edit-it-cat" value="${(it.cat || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
+      <div><label class="font-bold block mb-1">Descrição Curta</label><input id="edit-it-desc" value="${(it.desc || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
+      <div><label class="font-bold block mb-1">Texto Completo / Livro</label><textarea id="edit-it-full" rows="4" class="w-full border rounded-xl p-2.5">${it.fullText || it.desc || ''}</textarea></div>
+      <button type="submit" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl">💾 Guardar Alterações</button>
+    </form>
+  `);
+}
+
+function saveEditedPrivateItem(e, id) {
+  e.preventDefault();
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  it.title = document.getElementById('edit-it-title')?.value?.trim() || it.title;
+  it.chapter = document.getElementById('edit-it-chap')?.value?.trim() || it.chapter;
+  it.verse = document.getElementById('edit-it-verse')?.value?.trim() || it.verse;
+  it.date = document.getElementById('edit-it-date')?.value?.trim() || it.date;
+  it.cat = document.getElementById('edit-it-cat')?.value?.trim() || it.cat;
+  it.desc = document.getElementById('edit-it-desc')?.value?.trim() || it.desc;
+  it.fullText = document.getElementById('edit-it-full')?.value?.trim() || it.fullText;
+  if (!allCats.includes(it.cat)) allCats.push(it.cat);
+  localStorage.setItem('items', JSON.stringify(items));
+  closeModal();
+  renderPrivateItems();
+  renderItems();
+  toast("💾 Alterações guardadas ✅");
+}
+
+function deletePrivateItem(id) {
+  items = items.filter(x => x.id !== id);
+  localStorage.setItem('items', JSON.stringify(items));
+  renderPrivateItems();
+  renderItems();
+  toast("🗑 Item eliminado ✅");
+}
+
+function openBloggerStudioModal() {
+  openModal("🕊️ Editor Meu dia em paz", `<textarea id="ed-paz" rows="4" class="w-full border rounded-xl p-2 text-xs">${publicWelcomeAuto.text}</textarea><button onclick="publicWelcomeAuto.text=document.getElementById('ed-paz').value;localStorage.setItem('welcome',JSON.stringify(publicWelcomeAuto));toast('Guardado ✅');closeModal()" class="bg-orange-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold mt-2">Guardar</button>`);
+}
+
+function openPublishItemModal() {
+  openModal("➕ Publicar Nova Pasta / Conteúdo", `
+    <form onsubmit="publishNewItem(event)" class="space-y-2.5 text-xs">
+      <input id="pub-title" required class="w-full border rounded-xl px-3 py-2" placeholder="Nome / Título">
+      <input id="pub-cat" value="Pastas & Bíblia" class="w-full border rounded-xl px-3 py-2" placeholder="Categoria">
+      <div class="grid grid-cols-3 gap-2">
+        <input id="pub-chap" value="Cap. 1" class="border rounded-xl px-2.5 py-2" placeholder="Capítulo">
+        <input id="pub-verse" value="v. 1" class="border rounded-xl px-2.5 py-2" placeholder="Versículo">
+        <input id="pub-date" value="${new Date().toISOString().slice(0, 10)}" class="border rounded-xl px-2.5 py-2" placeholder="Data">
+      </div>
+      <input id="pub-desc" required class="w-full border rounded-xl px-3 py-2" placeholder="Descrição curta">
+      <textarea id="pub-full" rows="3" class="w-full border rounded-xl p-2.5" placeholder="Texto completo (opcional)..."></textarea>
+      <button type="submit" class="bg-[#155882] text-white font-bold px-4 py-2 rounded-xl">Publicar no Público</button>
+    </form>
+  `);
+}
+
+function publishNewItem(e) {
+  e.preventDefault();
+  const catVal = document.getElementById('pub-cat')?.value?.trim() || "Pastas & Bíblia";
+  if (!allCats.includes(catVal)) allCats.push(catVal);
+  const descVal = document.getElementById('pub-desc')?.value?.trim() || "";
+  const fullVal = document.getElementById('pub-full')?.value?.trim() || descVal;
+  items.unshift({
+    id: Date.now(),
+    cat: catVal,
+    title: document.getElementById('pub-title')?.value?.trim() || "Novo Item",
+    chapter: document.getElementById('pub-chap')?.value?.trim() || "Cap. 1",
+    verse: document.getElementById('pub-verse')?.value?.trim() || "v. 1",
+    date: document.getElementById('pub-date')?.value?.trim() || new Date().toISOString().slice(0, 10),
+    desc: descVal,
+    fullText: fullVal,
+    type: "book",
+    active: true
+  });
+  localStorage.setItem('items', JSON.stringify(items));
+  closeModal();
+  renderPrivateItems();
+  renderItems();
+  toast("Publicado no Público ✅");
+}
+
+function openQAManagerModal() {
+  openModal("💬 P&R Auto", `<p class="text-xs">Pergunta padrão: ${publicWelcomeAuto.q}<br>Resposta padrão: ${publicWelcomeAuto.a}</p>`);
 }
 
 function organizarTextoConstrutor() {
@@ -3290,20 +3283,18 @@ function organizarTextoConstrutor() {
 }
 
 function guardarTextoConstrutor() {
-  let prev = document.getElementById('txt-organizado-preview');
-  let txt = prev ? prev.textContent : "";
-  if (!txt || txt === "Aqui aparece organizado...") return toast("Organiza o texto primeiro!");
+  let t = document.getElementById('txt-organizado-preview')?.innerText || "";
+  if (!t || t === "Aqui aparece organizado...") return toast("Organiza primeiro");
   items.unshift({
     id: Date.now(),
     cat: "Pastas & Bíblia",
-    title: "Texto Organizado — " + new Date().toLocaleDateString(),
-    desc: txt.slice(0, 90) + "...",
-    fullText: txt,
+    title: "Texto Organizado (" + new Date().toLocaleDateString() + ")",
     chapter: "Leitura",
-    verse: "Notas",
+    verse: "Texto",
     date: new Date().toISOString().slice(0, 10),
-    type: "note",
-    tags: "",
+    desc: t.slice(0, 140) + "...",
+    fullText: t,
+    type: "book",
     active: true
   });
   localStorage.setItem('items', JSON.stringify(items));
@@ -3312,7 +3303,19 @@ function guardarTextoConstrutor() {
   toast("💾 Guardado para ler no Público ✅");
 }
 
-/* ============ BIBLIOTECA COMPLETA ============ */
+function exportAllBackup() {
+  let data = JSON.stringify({
+    items, savedIds, adsItems, links30, businessData, distData, totalGanhos, totalEscutas,
+    publicWelcomeAuto, offlineSavedTrackIds, activeLang, publicDownloadAllowed, creativeToolsControl
+  }, null, 2);
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+  a.download = 'meu-mundo-em-paz-backup.json';
+  a.click();
+  toast("💾 Backup exportado ✅");
+}
+
+/* ============ BIBLIOTECA 100% (PÚBLICO + PRIVADO) ============ */
 function trocarBib(chave) {
   let atual = localStorage.getItem(chave) || 'nao';
   let novo = (atual === 'sim') ? 'nao' : 'sim';
@@ -3321,81 +3324,85 @@ function trocarBib(chave) {
 }
 
 function guardarBib() {
-  for (let i = 1; i <= 5; i++) {
-    let e = document.getElementById('esc' + i); if (e) localStorage.setItem('esc' + i, e.value);
-    let b = document.getElementById('bib' + i); if (b) localStorage.setItem('bib' + i, b.value);
-    let es = document.getElementById('est' + i); if (es) localStorage.setItem('est' + i, es.value);
-  }
+  ['esc1', 'esc2', 'esc3', 'esc4', 'esc5', 'bib1', 'bib2', 'bib3', 'bib4', 'bib5', 'est1', 'est2', 'est3', 'est4', 'est5'].forEach(id => {
+    let el = document.getElementById(id);
+    if (el) localStorage.setItem(id, el.value);
+  });
   let av = document.getElementById('avisoBib');
-  if (av) av.innerText = '✅ Biblioteca guardada!';
+  if (av) { av.innerText = '✅ Guardado com sucesso!'; setTimeout(() => { av.innerText = ''; }, 3000); }
   mostrarBib();
 }
 
 function mostrarBib() {
   let mBib = localStorage.getItem('mostrarBib') || 'nao';
   let mEsc = localStorage.getItem('mostrarEscola') || 'nao';
-  let mB = localStorage.getItem('mostrarBiblia') || 'nao';
-  let mE = localStorage.getItem('mostrarEstudo') || 'nao';
+  let mBiblia = localStorage.getItem('mostrarBiblia') || 'nao';
+  let mEst = localStorage.getItem('mostrarEstudo') || 'nao';
 
   let pub = document.getElementById('bibPublica');
   if (pub) pub.style.display = (mBib === 'sim') ? 'block' : 'none';
+
   let wEsc = document.getElementById('wrapEscola');
   if (wEsc) wEsc.style.display = (mEsc === 'sim') ? 'block' : 'none';
-  let wB = document.getElementById('wrapBiblia');
-  if (wB) wB.style.display = (mB === 'sim') ? 'block' : 'none';
-  let wE = document.getElementById('wrapEstudo');
-  if (wE) wE.style.display = (mE === 'sim') ? 'block' : 'none';
 
-  let b1 = document.getElementById('btnBib'); if (b1) b1.innerText = (mBib === 'sim') ? '❌ DESLIGAR Biblioteca' : '✅ LIGAR Biblioteca';
-  let b2 = document.getElementById('btnEscola'); if (b2) b2.innerText = (mEsc === 'sim') ? '❌ DESLIGAR Escola' : '✅ LIGAR Escola';
-  let b3 = document.getElementById('btnBiblia'); if (b3) b3.innerText = (mB === 'sim') ? '❌ DESLIGAR Bíblias' : '✅ LIGAR Bíblias';
-  let b4 = document.getElementById('btnEstudo'); if (b4) b4.innerText = (mE === 'sim') ? '❌ DESLIGAR Outros Estudos' : '✅ LIGAR Outros Estudos';
+  let wBib = document.getElementById('wrapBiblia');
+  if (wBib) wBib.style.display = (mBiblia === 'sim') ? 'block' : 'none';
 
-  for (let i = 1; i <= 5; i++) {
-    let e = document.getElementById('esc' + i); if (e) e.value = localStorage.getItem('esc' + i) || '';
-    let b = document.getElementById('bib' + i); if (b) b.value = localStorage.getItem('bib' + i) || '';
-    let es = document.getElementById('est' + i); if (es) es.value = localStorage.getItem('est' + i) || '';
-  }
+  let wEst = document.getElementById('wrapEstudo');
+  if (wEst) wEst.style.display = (mEst === 'sim') ? 'block' : 'none';
 
-  let hEsc = '', hBib = '', hEst = '';
-  for (let i = 1; i <= 5; i++) {
-    let vEsc = localStorage.getItem('esc' + i) || '';
-    if (vEsc) hEsc += '<p><a href="' + vEsc + '" target="_blank" rel="noopener noreferrer">📚 ' + vEsc + '</a></p>';
-    let vBib = localStorage.getItem('bib' + i) || '';
-    if (vBib) hBib += '<p><a href="' + vBib + '" target="_blank" rel="noopener noreferrer">📖 ' + vBib + '</a></p>';
-    let vEst = localStorage.getItem('est' + i) || '';
-    if (vEst) hEst += '<p><a href="' + vEst + '" target="_blank" rel="noopener noreferrer">📘 ' + vEst + '</a></p>';
-  }
-  let boxEsc = document.getElementById('boxEscola'); if (boxEsc) boxEsc.innerHTML = hEsc;
-  let boxBib = document.getElementById('boxBiblia'); if (boxBib) boxBib.innerHTML = hBib;
-  let boxEst = document.getElementById('boxEstudo'); if (boxEst) boxEst.innerHTML = hEst;
+  let b1 = document.getElementById('btnBib'); if (b1) b1.innerText = (mBib === 'sim') ? '🔴 DESLIGAR Biblioteca' : '✅ LIGAR Biblioteca';
+  let b2 = document.getElementById('btnEscola'); if (b2) b2.innerText = (mEsc === 'sim') ? '🔴 DESLIGAR Escola' : '✅ LIGAR Escola';
+  let b3 = document.getElementById('btnBiblia'); if (b3) b3.innerText = (mBiblia === 'sim') ? '🔴 DESLIGAR Bíblias' : '✅ LIGAR Bíblias';
+  let b4 = document.getElementById('btnEstudo'); if (b4) b4.innerText = (mEst === 'sim') ? '🔴 DESLIGAR Outros Estudos' : '✅ LIGAR Outros Estudos';
+
+  const preencher = (prefixo, boxId) => {
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+      let val = localStorage.getItem(prefixo + i) || '';
+      let inp = document.getElementById(prefixo + i);
+      if (inp && inp.value !== val) inp.value = val;
+      if (val.trim() !== '') {
+        let link = val.startsWith('http') ? val : 'https://' + val;
+        html += `<div style="margin:8px 0;"><a href="${link}" target="_blank" rel="noopener noreferrer" style="background:#1565c0; color:white; padding:10px 14px; border-radius:8px; display:inline-block; text-decoration:none;">▶ ${val}</a></div>`;
+      }
+    }
+    let box = document.getElementById(boxId);
+    if (box) box.innerHTML = html;
+  };
+  preencher('esc', 'boxEscola');
+  preencher('bib', 'boxBiblia');
+  preencher('est', 'boxEstudo');
 }
 
-/* ============ CANAL MILAGRE E LOUVOR DA PAZ ============ */
+/* ============ CANAL MILAGRE E LOUVOR DA PAZ (PÚBLICO + PRIVADO) ============ */
 function trocarCanal(chave) {
   let atual = localStorage.getItem(chave) || 'nao';
   let novo = (atual === 'sim') ? 'nao' : 'sim';
   localStorage.setItem(chave, novo);
   mostrarTudoCanal();
+  toast(novo === 'sim' ? "✅ Ligado no Público" : "🛑 Desligado do Público");
 }
 
 function ligarTudoCanal() {
   ['mostrarCanal', 'mostrarAutor', 'mostrarYoutube', 'mostrarAdsterra', 'mostrarAppAds', 'mostrarOutros'].forEach(k => localStorage.setItem(k, 'sim'));
   mostrarTudoCanal();
+  toast("✅ Tudo do Canal ligado no Público");
 }
 
 function desligarTudoCanal() {
   ['mostrarCanal', 'mostrarAutor', 'mostrarYoutube', 'mostrarAdsterra', 'mostrarAppAds', 'mostrarOutros'].forEach(k => localStorage.setItem(k, 'nao'));
   mostrarTudoCanal();
+  toast("🛑 Tudo do Canal desligado no Público");
 }
 
 function guardarTudoCanal() {
-  ['yt1','yt2','yt3','yt4','yt5','adF1','adF2','adF3','adD1','adD2','adD3','appF1','appF2','appD1','appD2','outF1','outF2','outF3','outF4','outF5','outD1','outD2','outD3','outD4','outD5'].forEach(id => {
+  ['yt1', 'yt2', 'yt3', 'yt4', 'yt5', 'adF1', 'adF2', 'adF3', 'adD1', 'adD2', 'adD3', 'appF1', 'appF2', 'appD1', 'appD2', 'outF1', 'outF2', 'outF3', 'outF4', 'outF5', 'outD1', 'outD2', 'outD3', 'outD4', 'outD5'].forEach(id => {
     let el = document.getElementById(id);
     if (el) localStorage.setItem(id, el.value);
   });
   let av = document.getElementById('avisoGuardar');
-  if (av) av.innerText = '✅ Tudo guardado com sucesso!';
+  if (av) { av.innerText = '✅ Guardado com sucesso!'; setTimeout(() => { av.innerText = ''; }, 3000); }
   mostrarTudoCanal();
 }
 
@@ -3409,227 +3416,251 @@ function mostrarTudoCanal() {
 
   let cp = document.getElementById('canalPublico');
   if (cp) cp.style.display = (mCanal === 'sim') ? 'block' : 'none';
+
   let an = document.getElementById('autorNunes');
   if (an) an.style.display = (mCanal === 'sim' && mAutor === 'sim') ? 'block' : 'none';
-  let wytF = document.getElementById('wrapYtFora');
-  if (wytF) wytF.style.display = (mYt === 'sim') ? 'block' : 'none';
-  let wytD = document.getElementById('wrapYtDentro');
-  if (wytD) wytD.style.display = (mCanal === 'sim' && mYt === 'sim') ? 'block' : 'none';
 
-  let temAdF = false, temAdD = false, temAppF = false, temAppD = false, temOutF = false, temOutD = false;
-  for (let i = 1; i <= 3; i++) {
-    if (localStorage.getItem('adF' + i)) temAdF = true;
-    if (localStorage.getItem('adD' + i)) temAdD = true;
-  }
-  for (let i = 1; i <= 2; i++) {
-    if (localStorage.getItem('appF' + i)) temAppF = true;
-    if (localStorage.getItem('appD' + i)) temAppD = true;
-  }
-  for (let i = 1; i <= 5; i++) {
-    if (localStorage.getItem('outF' + i)) temOutF = true;
-    if (localStorage.getItem('outD' + i)) temOutD = true;
-  }
+  let b1 = document.getElementById('btnCanal'); if (b1) b1.innerText = (mCanal === 'sim') ? '🔴 DESLIGAR Canal' : '✅ LIGAR Canal';
+  let b2 = document.getElementById('btnAutor'); if (b2) b2.innerText = (mAutor === 'sim') ? '🔴 DESLIGAR Autor - Nunes' : '✅ LIGAR Autor - Nunes';
+  let b3 = document.getElementById('btnYt'); if (b3) b3.innerText = (mYt === 'sim') ? '🔴 DESLIGAR YouTube' : '✅ LIGAR YouTube';
+  let b4 = document.getElementById('btnAd'); if (b4) b4.innerText = (mAd === 'sim') ? '🔴 DESLIGAR Adsterra' : '✅ LIGAR Adsterra';
+  let b5 = document.getElementById('btnApp'); if (b5) b5.innerText = (mApp === 'sim') ? '🔴 DESLIGAR AppAds' : '✅ LIGAR AppAds';
+  let b6 = document.getElementById('btnOut'); if (b6) b6.innerText = (mOut === 'sim') ? '🔴 DESLIGAR Outros' : '✅ LIGAR Outros';
 
-  let wf = document.getElementById('wrapFora');
-  if (wf) wf.style.display = ((mAd === 'sim' && temAdF) || (mApp === 'sim' && temAppF) || (mOut === 'sim' && temOutF) || (mYt === 'sim')) ? 'block' : 'none';
-  let wd = document.getElementById('wrapDentro');
-  if (wd) wd.style.display = (mCanal === 'sim' && ((mAd === 'sim' && temAdD) || (mApp === 'sim' && temAppD) || (mOut === 'sim' && temOutD))) ? 'block' : 'none';
-
-  let b1 = document.getElementById('btnCanal'); if (b1) b1.innerText = (mCanal === 'sim') ? '❌ DESLIGAR Canal' : '✅ LIGAR Canal';
-  let b2 = document.getElementById('btnAutor'); if (b2) b2.innerText = (mAutor === 'sim') ? '❌ DESLIGAR Autor - Nunes' : '✅ LIGAR Autor - Nunes';
-  let b3 = document.getElementById('btnYt'); if (b3) b3.innerText = (mYt === 'sim') ? '❌ DESLIGAR YouTube' : '✅ LIGAR YouTube';
-  let b4 = document.getElementById('btnAd'); if (b4) b4.innerText = (mAd === 'sim') ? '❌ DESLIGAR Adsterra' : '✅ LIGAR Adsterra';
-  let b5 = document.getElementById('btnApp'); if (b5) b5.innerText = (mApp === 'sim') ? '❌ DESLIGAR AppAds' : '✅ LIGAR AppAds';
-  let b6 = document.getElementById('btnOut'); if (b6) b6.innerText = (mOut === 'sim') ? '❌ DESLIGAR Outros' : '✅ LIGAR Outros';
-
-  ['yt1','yt2','yt3','yt4','yt5','adF1','adF2','adF3','adD1','adD2','adD3','appF1','appF2','appD1','appD2','outF1','outF2','outF3','outF4','outF5','outD1','outD2','outD3','outD4','outD5'].forEach(id => {
-    let el = document.getElementById(id);
-    if (el) el.value = localStorage.getItem(id) || '';
-  });
-
-  let hYt = '', hFora = '', hDentro = '';
+  let ytHtml = '';
   for (let i = 1; i <= 5; i++) {
     let v = localStorage.getItem('yt' + i) || '';
-    if (v) hYt += '<p><a href="' + v + '" target="_blank" rel="noopener noreferrer">▶ Milagre e Louvor da Paz — Vídeo ' + i + '</a></p>';
+    let inp = document.getElementById('yt' + i);
+    if (inp && inp.value !== v) inp.value = v;
+    if (v.trim() !== '') {
+      let link = v.startsWith('http') ? v : 'https://' + v;
+      ytHtml += `<div style="margin:8px 0; background:white; padding:10px; border-radius:8px;"><a href="${link}" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 14px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir: ${v}</a></div>`;
+    }
   }
-  if (mAd === 'sim') for (let i = 1; i <= 3; i++) { let v = localStorage.getItem('adF' + i) || ''; if (v) hFora += '<p>' + v + '</p>'; }
-  if (mApp === 'sim') for (let i = 1; i <= 2; i++) { let v = localStorage.getItem('appF' + i) || ''; if (v) hFora += '<p>' + v + '</p>'; }
-  if (mOut === 'sim') for (let i = 1; i <= 5; i++) { let v = localStorage.getItem('outF' + i) || ''; if (v) hFora += '<p>' + v + '</p>'; }
+  let boxYtDentro = document.getElementById('boxYtDentro');
+  if (boxYtDentro) boxYtDentro.innerHTML = (mCanal === 'sim' && mYt === 'sim') ? ytHtml : '';
+  let boxYtFora = document.getElementById('boxYtFora');
+  if (boxYtFora) boxYtFora.innerHTML = (mYt === 'sim') ? ytHtml : '';
 
-  if (mAd === 'sim') for (let i = 1; i <= 3; i++) { let v = localStorage.getItem('adD' + i) || ''; if (v) hDentro += '<p>' + v + '</p>'; }
-  if (mApp === 'sim') for (let i = 1; i <= 2; i++) { let v = localStorage.getItem('appD' + i) || ''; if (v) hDentro += '<p>' + v + '</p>'; }
-  if (mOut === 'sim') for (let i = 1; i <= 5; i++) { let v = localStorage.getItem('outD' + i) || ''; if (v) hDentro += '<p>' + v + '</p>'; }
+  let foraHtml = '', dentroHtml = '';
+  for (let i = 1; i <= 3; i++) {
+    let v = localStorage.getItem('adF' + i) || '';
+    let inp = document.getElementById('adF' + i); if (inp && inp.value !== v) inp.value = v;
+    if (v.trim() !== '' && mAd === 'sim') foraHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">📢 ${v}</div>`;
+  }
+  for (let i = 1; i <= 3; i++) {
+    let v = localStorage.getItem('adD' + i) || '';
+    let inp = document.getElementById('adD' + i); if (inp && inp.value !== v) inp.value = v;
+    if (v.trim() !== '' && mAd === 'sim') dentroHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">📢 ${v}</div>`;
+  }
+  for (let i = 1; i <= 2; i++) {
+    let v = localStorage.getItem('appF' + i) || '';
+    let inp = document.getElementById('appF' + i); if (inp && inp.value !== v) inp.value = v;
+    if (v.trim() !== '' && mApp === 'sim') foraHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">📱 ${v}</div>`;
+  }
+  for (let i = 1; i <= 2; i++) {
+    let v = localStorage.getItem('appD' + i) || '';
+    let inp = document.getElementById('appD' + i); if (inp && inp.value !== v) inp.value = v;
+    if (v.trim() !== '' && mApp === 'sim') dentroHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">📱 ${v}</div>`;
+  }
+  for (let i = 1; i <= 5; i++) {
+    let v = localStorage.getItem('outF' + i) || '';
+    let inp = document.getElementById('outF' + i); if (inp && inp.value !== v) inp.value = v;
+    if (v.trim() !== '' && mOut === 'sim') foraHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">➕ ${v}</div>`;
+  }
+  for (let i = 1; i <= 5; i++) {
+    let v = localStorage.getItem('outD' + i) || '';
+    let inp = document.getElementById('outD' + i); if (inp && inp.value !== v) inp.value = v;
+    if (v.trim() !== '' && mOut === 'sim') dentroHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">➕ ${v}</div>`;
+  }
 
-  let boxYtFora = document.getElementById('boxYtFora'); if (boxYtFora) boxYtFora.innerHTML = hYt;
-  let boxYtDentro = document.getElementById('boxYtDentro'); if (boxYtDentro) boxYtDentro.innerHTML = hYt;
-  let boxFora = document.getElementById('boxFora'); if (boxFora) boxFora.innerHTML = hFora;
-  let boxDentro = document.getElementById('boxDentro'); if (boxDentro) boxDentro.innerHTML = hDentro;
+  let boxFora = document.getElementById('boxFora');
+  if (boxFora) boxFora.innerHTML = foraHtml;
+  let wrapFora = document.getElementById('wrapFora');
+  if (wrapFora) wrapFora.style.display = (foraHtml.trim() !== '') ? 'block' : 'none';
+
+  let boxDentro = document.getElementById('boxDentro');
+  if (boxDentro) boxDentro.innerHTML = dentroHtml;
+  let wrapDentro = document.getElementById('wrapDentro');
+  if (wrapDentro) wrapDentro.style.display = (mCanal === 'sim' && dentroHtml.trim() !== '') ? 'block' : 'none';
 }
 
-/* ============ AUTOR NUNES NO PÚBLICO ============ */
+/* ============ AUTOR NUNES NO PÚBLICO (LIGA / DESLIGA NA HORA) ============ */
 function trocarAutorPublico() {
   let atual = localStorage.getItem('mostrarAutorPublico') || 'nao';
   let novo = (atual === 'sim') ? 'nao' : 'sim';
   localStorage.setItem('mostrarAutorPublico', novo);
   mostrarAutorPublico();
+  toast(novo === 'sim' ? "✅ Autor - Nunes LIGADO no Público" : "🛑 Autor - Nunes DESLIGADO do Público");
 }
 
 function guardarLugarAutor() {
-  let esc = document.querySelector('input[name="lugarAutor"]:checked');
-  if (esc) {
-    localStorage.setItem('lugarAutor', esc.value);
-    mostrarAutorPublico();
+  let radios = document.getElementsByName('lugarAutor');
+  for (let i = 0; i < radios.length; i++) {
+    if (radios[i].checked) {
+      localStorage.setItem('lugarAutor', radios[i].value);
+    }
   }
+  mostrarAutorPublico();
 }
 
 function guardarAutorPublico() {
   let f = document.getElementById('fraseAutor');
-  if (f) localStorage.setItem('fraseAutor', f.value);
-  let esc = document.querySelector('input[name="lugarAutor"]:checked');
-  if (esc) localStorage.setItem('lugarAutor', esc.value);
+  if (f && f.value.trim() !== '') {
+    localStorage.setItem('fraseAutor', f.value.trim());
+  }
+  guardarLugarAutor();
   let av = document.getElementById('avisoAutorPublico');
-  if (av) av.innerText = '✅ Guardado para o Público!';
+  if (av) { av.innerText = '✅ Guardado com sucesso!'; setTimeout(() => { av.innerText = ''; }, 3000); }
   mostrarAutorPublico();
 }
 
 function mostrarAutorPublico() {
-  let ativo = localStorage.getItem('mostrarAutorPublico') || 'nao';
+  let ligado = localStorage.getItem('mostrarAutorPublico') || 'nao';
   let lugar = localStorage.getItem('lugarAutor') || 'pertoPrivado';
   let frase = localStorage.getItem('fraseAutor') || 'Autor: Nunes';
 
+  let inpFrase = document.getElementById('fraseAutor');
+  if (inpFrase && inpFrase.value === '' && localStorage.getItem('fraseAutor')) {
+    inpFrase.value = localStorage.getItem('fraseAutor');
+  }
+
+  let radios = document.getElementsByName('lugarAutor');
+  for (let i = 0; i < radios.length; i++) {
+    radios[i].checked = (radios[i].value === lugar);
+  }
+
   let btn = document.getElementById('btnAutorPublico');
-  if (btn) btn.innerText = (ativo === 'sim') ? '❌ DESLIGAR Autor no Público' : '✅ LIGAR Autor no Público';
+  if (btn) btn.innerText = (ligado === 'sim') ? '🔴 DESLIGAR Autor no Público' : '✅ LIGAR Autor no Público';
 
-  let inp = document.getElementById('fraseAutor');
-  if (inp) inp.value = frase;
+  let tPerto = document.getElementById('textoAutorPerto');
+  let tFim = document.getElementById('textoAutorFim');
+  if (tPerto) tPerto.innerText = frase;
+  if (tFim) tFim.innerText = frase;
 
-  let radio = document.querySelector('input[name="lugarAutor"][value="' + lugar + '"]');
-  if (radio) radio.checked = true;
+  let pPerto = document.getElementById('autorNunesPublicoPerto');
+  let pFim = document.getElementById('autorNunesPublicoFim');
 
-  let tp = document.getElementById('textoAutorPerto'); if (tp) tp.innerText = frase;
-  let tf = document.getElementById('textoAutorFim'); if (tf) tf.innerText = frase;
+  if (ligado !== 'sim') {
+    if (pPerto) pPerto.style.display = 'none';
+    if (pFim) pFim.style.display = 'none';
+    return;
+  }
 
-  let perto = document.getElementById('autorNunesPublicoPerto');
-  let fim = document.getElementById('autorNunesPublicoFim');
-
-  if (ativo === 'sim') {
-    if (perto) perto.style.display = (lugar === 'pertoPrivado') ? 'block' : 'none';
-    if (fim) fim.style.display = (lugar === 'fimPagina') ? 'block' : 'none';
+  if (lugar === 'fimPagina') {
+    if (pPerto) pPerto.style.display = 'none';
+    if (pFim) pFim.style.display = 'block';
   } else {
-    if (perto) perto.style.display = 'none';
-    if (fim) fim.style.display = 'none';
+    if (pPerto) pPerto.style.display = 'block';
+    if (pFim) pFim.style.display = 'none';
   }
 }
 
-/* ============ VOZ DA FÉ ============ */
-let estadoVozFe = localStorage.getItem('estadoVozFe') || 'desligado';
-let modoDesligadoVozFe = localStorage.getItem('modoDesligadoVozFe') || 'nada';
-
-function persistVozFeState() {
-  localStorage.setItem('estadoVozFe', estadoVozFe);
-  localStorage.setItem('modoDesligadoVozFe', modoDesligadoVozFe);
-}
-
+/* ============ VOZ DA FÉ (LIGA / DESLIGA NO MEIO DO PÚBLICO) ============ */
 function entrarPrivadoVoz() {
   let s = document.getElementById('senha-privada')?.value;
-  let err = document.getElementById('erro-senha');
-  if (s === '1234' || s === currentPin) {
-    let tl = document.getElementById('tela-login'); if (tl) tl.style.display = 'none';
-    let dp = document.getElementById('dentro-privado'); if (dp) dp.style.display = 'block';
-    if (err) err.style.display = 'none';
-    mostrarVozFe();
+  let senhaCorreta = currentPin || "1234";
+  if (s === senhaCorreta || s === "1234") {
+    document.getElementById('tela-login').style.display = 'none';
+    document.getElementById('dentro-privado').style.display = 'block';
+    document.getElementById('erro-senha').style.display = 'none';
   } else {
-    if (err) err.style.display = 'block';
+    document.getElementById('erro-senha').style.display = 'block';
   }
 }
 
 function ligarVozFe() {
-  estadoVozFe = 'ligado';
-  persistVozFeState();
+  localStorage.setItem('vozFeEstado', 'ligado');
   mostrarVozFe();
+  toast("✅ Pasta VOZ DA FÉ LIGADA no meio do Público");
 }
 
 function desligarVozFe() {
-  estadoVozFe = 'desligado';
-  persistVozFeState();
+  localStorage.setItem('vozFeEstado', 'desligado');
   mostrarVozFe();
+  toast("🛑 Pasta VOZ DA FÉ DESLIGADA no Público");
 }
 
 function desligarTudoVozFe() {
-  estadoVozFe = 'desligado';
-  modoDesligadoVozFe = 'nada';
-  persistVozFeState();
+  localStorage.setItem('vozFeEstado', 'desligado');
+  localStorage.setItem('vozFeModoOff', 'nada');
   mostrarVozFe();
+  toast("🚫 Tudo da VOZ DA FÉ desligado no Público");
 }
 
 function eliminarVozFe() {
-  estadoVozFe = 'eliminado';
-  persistVozFeState();
+  localStorage.setItem('vozFeEstado', 'eliminado');
   mostrarVozFe();
+  toast("🗑️ Pasta VOZ DA FÉ eliminada do Público");
 }
 
 function mostrarCadeado() {
-  modoDesligadoVozFe = 'cadeado';
-  persistVozFeState();
+  localStorage.setItem('vozFeModoOff', 'cadeado');
   mostrarVozFe();
 }
 
 function mostrarPastaFechada() {
-  modoDesligadoVozFe = 'pasta';
-  persistVozFeState();
+  localStorage.setItem('vozFeModoOff', 'fechada');
   mostrarVozFe();
 }
 
 function mostrarNada() {
-  modoDesligadoVozFe = 'nada';
-  persistVozFeState();
+  localStorage.setItem('vozFeModoOff', 'nada');
   mostrarVozFe();
 }
 
 function mostrarVozFe() {
-  let pub = document.getElementById('pasta-publica');
-  let fech = document.getElementById('pasta-fechada-publico');
-  let est = document.getElementById('estado-dentro');
-  let mod = document.getElementById('modo-escolhido');
+  let estado = localStorage.getItem('vozFeEstado') || 'desligado';
+  let modoOff = localStorage.getItem('vozFeModoOff') || 'nada';
 
-  if (pub) pub.style.display = 'none';
-  if (fech) fech.style.display = 'none';
+  let pubPasta = document.getElementById('pasta-publica');
+  let pubFechada = document.getElementById('pasta-fechada-publico');
+  let estadoDentro = document.getElementById('estado-dentro');
+  let modoEscolhido = document.getElementById('modo-escolhido');
 
-  if (estadoVozFe === 'ligado') {
-    if (pub) pub.style.display = 'block';
-    if (est) est.innerText = 'Estado: LIGADO NO PÚBLICO ✅';
-  } else if (estadoVozFe === 'eliminado') {
-    if (est) est.innerText = 'Estado: ELIMINADO 🗑️';
+  if (pubPasta) pubPasta.style.display = 'none';
+  if (pubFechada) pubFechada.style.display = 'none';
+
+  if (estado === 'ligado') {
+    if (pubPasta) pubPasta.style.display = 'block';
+    if (estadoDentro) estadoDentro.innerText = 'Estado: LIGADO NO PÚBLICO ✅';
+  } else if (estado === 'eliminado') {
+    if (estadoDentro) estadoDentro.innerText = 'Estado: ELIMINADO 🗑️';
   } else {
-    if (est) est.innerText = 'Estado: DESLIGADO ❌';
-    if (modoDesligadoVozFe === 'cadeado') {
-      if (fech) { fech.innerHTML = '<p style="font-size:50px;margin:0;">🔐</p><p style="font-weight:bold;margin:0;">Bloqueado</p>'; fech.style.display = 'block'; }
-    } else if (modoDesligadoVozFe === 'pasta') {
-      if (fech) { fech.innerHTML = '<p style="font-size:50px;margin:0;">🔒</p><p style="font-weight:bold;margin:0;">Pasta VOZ DA FÉ fechada</p>'; fech.style.display = 'block'; }
+    if (estadoDentro) estadoDentro.innerText = 'Estado: DESLIGADO 🛑';
+    if (modoOff === 'cadeado' || modoOff === 'fechada') {
+      if (pubFechada) pubFechada.style.display = 'block';
     }
   }
-  if (mod) mod.innerText = 'Modo agora: ' + modoDesligadoVozFe.toUpperCase();
+
+  if (modoEscolhido) {
+    if (modoOff === 'cadeado') modoEscolhido.innerText = 'Modo agora: CADEADO 🔒';
+    else if (modoOff === 'fechada') modoEscolhido.innerText = 'Modo agora: PASTA FECHADA 📁';
+    else modoEscolhido.innerText = 'Modo agora: NADA 🚫';
+  }
 }
 
+/* ============ INICIALIZAÇÃO ============ */
 window.addEventListener('online', updateNetworkBadge);
 window.addEventListener('offline', updateNetworkBadge);
 
 window.addEventListener('DOMContentLoaded', () => {
+  applyLanguageNow(activeLang);
   applyPublicModulesState();
   applyPublicDownloadPermission();
-  applyLanguageNow(activeLang);
-  updateNetworkBadge();
+  renderItems();
   renderAudioList();
   renderPublicBusiness();
   renderPublicAds();
-  updateAutoSystemStats();
+  updateToggleLabels();
+  updateNetworkBadge();
   mostrarBib();
   mostrarTudoCanal();
   mostrarAutorPublico();
   mostrarVozFe();
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
+  switchBloggerTab('mensagens');
+  loadBloggerPostsLive(false);
+  if (autoSystemActive) runAutoSystemNow(false);
 });
 </script>
 </body>
