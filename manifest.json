@@ -3,7 +3,6 @@
   "short_name": "Mundo em Paz",
   "description": "Paz, fé e esperança para o teu dia! Oração, música e palavras que acalmam o coração.",
   "lang": "pt",
-  "dir": "ltr",
   "id": "/Meu-mundo-em-paz-/",
   "start_url": "/Meu-mundo-em-paz-/",
   "scope": "/Meu-mundo-em-paz-/",
@@ -14,23 +13,23 @@
   "categories": ["lifestyle", "education", "entertainment"],
   "icons": [
     {
-      "src": "IMG-20261212-WA4901.jpg",
+      "src": "192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "IMG-20261212-WA4901.jpg",
+      "src": "512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ],
   "screenshots": [
     {
-      "src": "IMG-20261212-WA4901.jpg",
+      "src": "512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "form_factor": "wide"
     }
   ]
