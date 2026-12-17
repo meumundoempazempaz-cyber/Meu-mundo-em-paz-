@@ -76,6 +76,42 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
   <div id="public-business-btn-area" class="max-w-6xl mx-auto w-full px-3 sm:px-4 pt-3"></div>
 
   <main class="flex-1 max-w-6xl mx-auto w-full px-3 sm:px-4 py-5 space-y-6 safe-bottom-space">
+
+    <!-- ============ VOZ DA FÉ + CANAL MILAGRE E LOUVOR DA PAZ LADO A LADO (ENTRE CIMA E PASTAS DO MEIO) ============ -->
+    <div id="voz-e-canal-topo-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+      <!-- VOZ DA FÉ (PÚBLICO) -->
+      <div id="voz-fe-meio-container" style="font-family:Arial;" class="flex flex-col">
+        <div id="pasta-publica" style="display:none; background:linear-gradient(135deg,#6A00FF,#FF6600); padding:25px; border-radius:20px; text-align:center; box-shadow:0 8px 24px rgba(106,0,255,.18); height:100%;">
+          <div style="font-size:60px;">🎤📁</div>
+          <h2 style="color:white; margin:5px; font-weight:800;">VOZ DA FÉ</h2>
+          <p style="color:white; margin:0; font-weight:600;">Nunesco Moz</p><br>
+          <button onclick="window.open('https://mdundo.com/a/723662','_blank')" style="background:white; color:#6A00FF; padding:14px 20px; border:none; border-radius:30px; font-weight:bold; width:95%; font-size:17px; cursor:pointer;">▶️ ABRIR E OUVIR MINHAS MÚSICAS</button>
+        </div>
+
+        <div id="pasta-fechada-publico" style="display:none; background:#eee; padding:15px; border-radius:15px; text-align:center;">
+          <p style="font-size:50px; margin:0;">🔒</p>
+          <p style="font-weight:bold; margin:0;">Pasta VOZ DA FÉ fechada</p>
+        </div>
+      </div>
+
+      <!-- 2. PÚBLICO - CANAL MILAGRE E LOUVOR DA PAZ (AO LADO DA VOZ DA FÉ) -->
+      <div id="canalPublico" style="display:none; padding:15px; background:#fff8e1; border-radius:16px; border:1px solid #fde68a;" class="flex flex-col">
+        <h2>🎶 Milagre e Louvor da Paz</h2>
+        <p>Tudo para agradar a Jeová 🙏</p>
+        <div id="wrapYtDentro"><div id="boxYtDentro" style="margin-bottom:15px;"></div></div>
+        <div id="boxCanalPersonalizado" style="margin-bottom:15px;"></div>
+        <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>📚 VER OS 1000 VÍDEOS</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+Jeova+louvor" target="_blank" rel="noopener noreferrer" style="background:#000; color:white; padding:12px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Abrir os 1000</a></div>
+        <div id="wrapDentro" style="margin-bottom:15px; background:#f5f5f5; padding:12px; border-radius:10px; text-align:center;"><p style="font-size:12px; color:#888;">ANÚNCIOS DENTRO DO CANAL</p><div id="boxDentro"></div></div>
+        <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>🌅 Louvor da Manhã</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+louvor+manha+Jeova" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
+        <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>🌙 Louvor da Noite</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+louvor+noite+Jeova" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
+        <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>📖 Salmo 91 e 23</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+salmo+91+23+Jeova" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
+        <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>🙏 Oração e Milagre</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+oracao+milagre+Jeova" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
+        <p style="text-align:center; color:#555;">Salmo 150:6 - Tudo que tem fôlego louve a Jeová!</p>
+        <!-- AUTOR DENTRO DO CANAL, NO ÚLTIMO -->
+        <div id="autorNunes" style="display:none; margin-top:20px; text-align:right; background:white; padding:10px; border-radius:8px;"><b>Autor: Nunes</b></div>
+      </div>
+    </div>
+
     <!-- Pastas do Meio -->
     <section class="glass rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between flex-wrap gap-2">
@@ -102,25 +138,23 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
         <button id="sub-btn-itch" onclick="openItchioGameModal()" class="bg-purple-100 text-purple-900 text-xs font-bold px-3 py-1.5 rounded-xl">🎮 Entre e Jogue Aqui (itch.io)</button>
         <button id="sub-btn-resp" onclick="openBreathingModal()" class="bg-cyan-100 text-cyan-900 text-xs font-bold px-3 py-1.5 rounded-xl">🌬️ Respiração Calma</button>
         <button id="sub-btn-notas" onclick="openToolsHubModal()" class="bg-slate-100 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-xl">🧰 Notas & Calculadora</button>
-        <button id="sub-btn-tudo" onclick="openLearnMoreOnlineModal()" class="bg-teal-100 text-teal-900 text-xs font-bold px-3 py-1.5 rounded-xl">🌐 Tudo online aprenda aqui</button>
+        <button id="sub-btn-tudo" onclick="openLearnMoreOnlineModal()" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold px-5 py-2.5 rounded-2xl shadow-md">🌐 Tudo online aprenda aqui</button>
         <button id="sub-btn-atend" onclick="openAtendimentoModal()" class="bg-violet-100 text-violet-900 text-xs font-bold px-3 py-1.5 rounded-xl">💬 Atendimento Automático</button>
       </div>
     </section>
 
-    <!-- ============ VOZ DA FÉ - NO MEIO ENTRE APPS DE CIMA E DE BAIXO (PÚBLICO) ============ -->
-    <div id="voz-fe-meio-container" style="margin:14px 0; font-family:Arial;">
-      <div id="pasta-publica" style="display:none; background:linear-gradient(135deg,#6A00FF,#FF6600); padding:25px; border-radius:20px; text-align:center; box-shadow:0 8px 24px rgba(106,0,255,.18);">
-        <div style="font-size:60px;">🎤📁</div>
-        <h2 style="color:white; margin:5px; font-weight:800;">VOZ DA FÉ</h2>
-        <p style="color:white; margin:0; font-weight:600;">Nunesco Moz</p><br>
-        <button onclick="window.open('https://mdundo.com/a/723662','_blank')" style="background:white; color:#6A00FF; padding:14px 20px; border:none; border-radius:30px; font-weight:bold; width:95%; font-size:17px; cursor:pointer;">▶️ ABRIR E OUVIR MINHAS MÚSICAS</button>
+    <!-- ============ PASTA DESTAQUE: TUDO ONLINE APRENDA AQUI (MAIOR, VISÍVEL E LIGADA NA HORA AO PRIVADO) ============ -->
+    <section id="public-tudo-online-card" class="rounded-3xl p-5 bg-gradient-to-br from-teal-50 via-white to-sky-50 border-2 border-teal-300 shadow-sm space-y-3">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wide text-teal-700">🌐 Pasta Especial • Afiliados & Aprendizagem</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#092840]">Tudo online aprenda aqui</h2>
+          <p class="text-xs text-slate-600">Links e oportunidades ativados instantaneamente pelo painel privado.</p>
+        </div>
+        <button onclick="openLearnMoreOnlineModal()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-2xl shadow">🌐 Abrir Pasta Completa</button>
       </div>
-
-      <div id="pasta-fechada-publico" style="display:none; background:#eee; padding:15px; border-radius:15px; text-align:center;">
-        <p style="font-size:50px; margin:0;">🔒</p>
-        <p style="font-weight:bold; margin:0;">Pasta VOZ DA FÉ fechada</p>
-      </div>
-    </div>
+      <div id="public-tudo-online-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
 
     <!-- Player de Música Online + Modo Offline / Cópia Local -->
     <section class="glass rounded-3xl p-4 space-y-3">
@@ -234,23 +268,6 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
       <p style="font-size:12px; color:#888;">ANÚNCIOS FORA - APP</p>
       <div id="boxFora"></div>
       <div id="wrapYtFora" style="margin-top:10px;"><p style="font-size:12px; color:#888;">YOUTUBE FORA</p><div id="boxYtFora"></div></div>
-    </div>
-
-    <!-- ============ 2. PÚBLICO - CANAL MILAGRE E LOUVOR DA PAZ ============ -->
-    <div id="canalPublico" style="display:none; padding:15px; margin-bottom:20px; background:#fff8e1; border-radius:12px;">
-      <h2>🎶 Milagre e Louvor da Paz</h2>
-      <p>Tudo para agradar a Jeová 🙏</p>
-      <div id="wrapYtDentro"><div id="boxYtDentro" style="margin-bottom:15px;"></div></div>
-      <div id="boxCanalPersonalizado" style="margin-bottom:15px;"></div>
-      <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>📚 VER OS 1000 VÍDEOS</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+Jeova+louvor" target="_blank" rel="noopener noreferrer" style="background:#000; color:white; padding:12px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Abrir os 1000</a></div>
-      <div id="wrapDentro" style="margin-bottom:15px; background:#f5f5f5; padding:12px; border-radius:10px; text-align:center;"><p style="font-size:12px; color:#888;">ANÚNCIOS DENTRO DO CANAL</p><div id="boxDentro"></div></div>
-      <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>🌅 Louvor da Manhã</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+louvor+manha+Jeova" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
-      <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>🌙 Louvor da Noite</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+louvor+noite+Jeova" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
-      <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>📖 Salmo 91 e 23</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+salmo+91+23+Jeova" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
-      <div style="margin-bottom:15px; background:white; padding:12px; border-radius:10px;"><p><b>🙏 Oração e Milagre</b></p><a href="https://www.youtube.com/results?search_query=milagre+louvor+paz+oracao+milagre+Jeova" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir</a></div>
-      <p style="text-align:center; color:#555;">Salmo 150:6 - Tudo que tem fôlego louve a Jeová!</p>
-      <!-- AUTOR DENTRO DO CANAL, NO ÚLTIMO -->
-      <div id="autorNunes" style="display:none; margin-top:20px; text-align:right; background:white; padding:10px; border-radius:8px;"><b>Autor: Nunes</b></div>
     </div>
 
     <!-- ============ AUTOR NUNES NO PÚBLICO - PERTO DO PRIVADO ============ -->
@@ -430,6 +447,32 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
       <button onclick="guardarTudoCanal()" style="margin-top:15px; padding:12px; background:#000; color:white; border-radius:8px; width:100%;">💾 GUARDAR TUDO DE VEZ</button>
       <p id="avisoGuardar" style="color:green; font-weight:bold;"></p>
     </div>
+
+    <!-- ============ PRIVADO: TUDO ONLINE APRENDA AQUI (LINKS DE AFILIADOS COM BOTÕES INSTANTÂNEOS) ============ -->
+    <section class="glass rounded-3xl p-5 space-y-4 bg-gradient-to-br from-teal-50 to-white border-2 border-teal-200">
+      <div class="flex justify-between items-center flex-wrap gap-2">
+        <div>
+          <h3 class="font-extrabold text-base text-teal-900">🌐 Privado — Tudo online aprenda aqui (Links de Afiliados)</h3>
+          <p class="text-xs text-slate-600">Cole os links de afiliados e clique em <b>Ligar</b> para ativar instantaneamente na pasta pública em 1 segundo.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="toggleTudoOnlineFolder(true)" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">✅ Ligar Pasta no Público</button>
+          <button onclick="toggleTudoOnlineFolder(false)" class="bg-rose-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">🛑 Desligar Pasta</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-2.5 bg-white p-3.5 rounded-2xl border border-teal-100">
+        <input id="aff-title" class="border rounded-xl px-3 py-2 text-xs" placeholder="Título (ex: Curso / Produto Afiliado)">
+        <input id="aff-url" type="url" class="border rounded-xl px-3 py-2 text-xs" placeholder="https://link-de-afiliado.com">
+        <input id="aff-desc" class="border rounded-xl px-3 py-2 text-xs" placeholder="Descrição curta (opcional)">
+        <div class="sm:col-span-3 flex gap-2 flex-wrap">
+          <button onclick="addAndActivateAffiliate(true)" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl">⚡ Guardar & Ligar Agora no Público</button>
+          <button onclick="addAndActivateAffiliate(false)" class="bg-slate-200 text-slate-800 text-xs font-bold px-4 py-2 rounded-xl">💾 Guardar Desligado</button>
+        </div>
+      </div>
+
+      <div id="private-affiliate-list" class="space-y-2"></div>
+    </section>
 
     <!-- ============ PRIVADO COMPLETO SÓ DO AUTOR NUNES - PARA O PÚBLICO ============ -->
     <div style="padding:15px; background:#fce4ec; border-radius:12px;">
@@ -1508,6 +1551,7 @@ function enterPrivate() {
   renderPrivateItems();
   renderLinks30();
   renderAdsList();
+  renderAffiliatePrivateList();
   renderDistList();
   renderPrivateControls();
   updateToggleLabels();
@@ -1530,6 +1574,7 @@ function exitPrivateStudio() {
   renderAudioList();
   renderPublicBusiness();
   renderPublicAds();
+  renderPublicTudoOnlineSection();
   mostrarBib();
   mostrarTudoCanal();
   mostrarAutorPublico();
@@ -1614,6 +1659,7 @@ function runAutoSystemNow(showNotice = true) {
   applyPublicModulesState();
   applyPublicDownloadPermission();
   renderPublicAds();
+  renderPublicTudoOnlineSection();
   renderPublicBusiness();
   updateAutoSystemStats();
   if (showNotice) toast("⚡ Sistema automático executado: links, códigos e público atualizados na hora!");
@@ -1631,6 +1677,8 @@ function autoCleanAndSyncAll() {
   renderPrivateItems();
   renderLinks30();
   renderAdsList();
+  renderAffiliatePrivateList();
+  renderPublicTudoOnlineSection();
   toast("🧹 Tudo limpo, sincronizado e ativo automaticamente ✅");
 }
 
@@ -1699,7 +1747,7 @@ function applyPublicModulesState() {
     musicasOnline: ['pub-btn-musicas'],
     oracoes500: ['grid-btn-oracoes'],
     pregacoes500: ['grid-btn-pregacoes'],
-    tudoOnline: ['sub-btn-tudo']
+    tudoOnline: ['sub-btn-tudo', 'public-tudo-online-card']
   };
   publicModulesState.forEach(m => {
     const ids = mapIds[m.key] || [];
@@ -1722,6 +1770,90 @@ function applyPublicModulesState() {
       if (it.type === k) it.active = allowed;
     });
   });
+}
+
+/* ============ CONTROLO RÁPIDO: TUDO ONLINE APRENDA AQUI (LINKS DE AFILIADOS) ============ */
+function toggleTudoOnlineFolder(ativo) {
+  const mod = publicModulesState.find(m => m.key === "tudoOnline");
+  if (mod) {
+    mod.active = Boolean(ativo);
+    mod.hidden = false;
+    localStorage.setItem('publicModulesState', JSON.stringify(publicModulesState));
+  }
+  applyPublicModulesState();
+  renderPrivatePublicModules();
+  toast(ativo ? "✅ Pasta 'Tudo online aprenda aqui' LIGADA no Público!" : "🛑 Pasta desligada do Público.");
+}
+
+function addAndActivateAffiliate(ligarAgora = true) {
+  const tEl = document.getElementById('aff-title');
+  const uEl = document.getElementById('aff-url');
+  const dEl = document.getElementById('aff-desc');
+  const title = (tEl?.value || "").trim() || "Link de Afiliado";
+  const url = (uEl?.value || "").trim();
+  const desc = (dEl?.value || "").trim() || "Acesso rápido ativado no privado";
+  if (!url) return toast("Cole primeiro o link de afiliado!");
+  adsItems.unshift({
+    id: Date.now(),
+    source: "Tudo online aprenda aqui",
+    title,
+    url: url.startsWith('http') ? url : 'https://' + url,
+    preco: "",
+    desc,
+    code: "",
+    renderHtml: false,
+    slotTop: false,
+    ativo: Boolean(ligarAgora)
+  });
+  localStorage.setItem('ads', JSON.stringify(adsItems));
+  if (tEl) tEl.value = "";
+  if (uEl) uEl.value = "";
+  if (dEl) dEl.value = "";
+  if (ligarAgora) toggleTudoOnlineFolder(true);
+  renderAffiliatePrivateList();
+  renderAdsList();
+  renderPublicTudoOnlineSection();
+  renderPublicAds();
+  updateAutoSystemStats();
+  toast(ligarAgora ? "⚡ Link de afiliado ATIVO na hora no Público!" : "💾 Link guardado desligado.");
+}
+
+function renderAffiliatePrivateList() {
+  const el = document.getElementById('private-affiliate-list');
+  if (!el) return;
+  const list = adsItems.filter(a => a.source === "Tudo online aprenda aqui");
+  el.innerHTML = list.length ? list.map(a => `
+    <div class="border rounded-2xl p-3 bg-white flex justify-between items-center gap-2 flex-wrap">
+      <div class="text-xs min-w-0 flex-1">
+        <b class="text-slate-900">${a.title || 'Link'}</b>
+        <span class="ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${a.ativo ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${a.ativo ? 'Ligado no Público' : 'Desligado'}</span>
+        <div class="text-[11px] text-slate-500 truncate">${a.url || ''}</div>
+      </div>
+      <div class="flex gap-1.5 flex-wrap">
+        <button onclick="toggleAd(${a.id})" class="${a.ativo ? 'bg-amber-400 text-slate-950' : 'bg-emerald-600 text-white'} text-xs font-bold px-3 py-1.5 rounded-xl">${a.ativo ? '🛑 Desligar' : '✅ Ligar'}</button>
+        <button onclick="deleteAd(${a.id})" class="bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">🗑 Eliminar</button>
+      </div>
+    </div>
+  `).join('') : '<p class="text-xs text-slate-500">Ainda sem links de afiliados adicionados aqui.</p>';
+}
+
+function renderPublicTudoOnlineSection() {
+  const grid = document.getElementById('public-tudo-online-grid');
+  if (!grid) return;
+  const activeAff = adsItems.filter(a => a.ativo && a.source === "Tudo online aprenda aqui");
+  if (!activeAff.length) {
+    grid.innerHTML = '<div class="col-span-full text-xs text-slate-500 bg-white/80 border border-dashed border-teal-200 rounded-2xl p-4 text-center">Os links de afiliados e cursos ativados no privado vão aparecer aqui automaticamente.</div>';
+    return;
+  }
+  grid.innerHTML = activeAff.map(a => `
+    <div class="bg-white border border-teal-200 rounded-2xl p-3.5 shadow-sm flex flex-col justify-between gap-2">
+      <div>
+        <b class="text-sm text-[#092840] block">${a.title || 'Acesso Online'}</b>
+        <p class="text-xs text-slate-600 mt-0.5">${a.desc || 'Clica abaixo para abrir.'}</p>
+      </div>
+      ${a.url ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl text-center">🌐 Abrir Agora</a>` : ''}
+    </div>
+  `).join('');
 }
 
 function openChangePinModal() {
@@ -2933,735 +3065,715 @@ function renderLinks30() {
         <span class="text-[11px] font-bold ${l.ativo ? 'text-emerald-700' : 'text-rose-600'}">${l.ativo ? 'Ligado ✅' : 'Desligado'}</span>
       </div>
       <div class="grid sm:grid-cols-3 gap-2">
-        <input id="l30-t-${i}" value="${l.titulo || ''}" class="border rounded-xl px-2.5 py-1.5 text-xs" placeholder="Nome / Anunciante">
-        <input id="l30-u-${i}" value="${l.url || ''}" class="border rounded-xl px-2.5 py-1.5 text-xs" placeholder="https://...">
-        <input id="l30-c-${i}" value="${l.codigo || ''}" class="border rounded-xl px-2.5 py-1.5 text-xs" placeholder="Código / Afiliado">
+        <input id="l30-t-${i}" value="${l.titulo || ''}" class="border rounded-xl px-2 py-1 text-xs" placeholder="Título">
+        <input id="l30-u-${i}" value="${l.url || ''}" class="border rounded-xl px-2 py-1 text-xs" placeholder="Link https://...">
+        <input id="l30-c-${i}" value="${l.codigo || ''}" class="border rounded-xl px-2 py-1 text-xs" placeholder="Código automático">
       </div>
-      <div class="flex gap-2 flex-wrap">
-        <button onclick="guardarLink30(${i},true)" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-lg">💾 Guardar & Ligar</button>
-        <button onclick="guardarLink30(${i},false)" class="bg-amber-400 text-xs font-bold px-3 py-1 rounded-lg">🛑 Desligar</button>
-        <button onclick="eliminarLink30(${i})" class="bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-lg">🗑 Eliminar</button>
+      <div class="flex gap-1.5 flex-wrap">
+        <button onclick="guardarLink30(${i})" class="bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">💾 Guardar</button>
+        <button onclick="toggleLink30(${i})" class="bg-amber-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">${l.ativo ? 'Desligar' : 'Ligar'}</button>
+        <button onclick="renomearLink30(${i})" class="bg-sky-100 text-[11px] font-bold px-2.5 py-1 rounded-lg">Renomear</button>
+        <button onclick="editarLink30(${i})" class="bg-indigo-100 text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+        <button onclick="eliminarLink30(${i})" class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Eliminar</button>
       </div>
     </div>
   `).join('');
-  updateAutoSystemStats();
 }
 
-function guardarLink30(i, ligar) {
-  links30[i].titulo = document.getElementById(`l30-t-${i}`)?.value || "";
-  links30[i].url = document.getElementById(`l30-u-${i}`)?.value || "";
-  links30[i].codigo = document.getElementById(`l30-c-${i}`)?.value || (ligar ? `PAZ-${i + 1}` : "");
-  links30[i].ativo = Boolean(ligar);
-  links30[i]._manualOff = !ligar;
+function guardarLink30(i) {
+  let t = document.getElementById('l30-t-' + i)?.value || "";
+  let u = document.getElementById('l30-u-' + i)?.value || "";
+  let c = document.getElementById('l30-c-' + i)?.value || "";
+  if (autoSystemActive && (t || u) && !c) {
+    c = `PAZ-AUTO-${i + 1}`;
+  }
+  links30[i] = {
+    titulo: t,
+    url: u,
+    codigo: c,
+    ativo: autoSystemActive && (t || u) ? true : Boolean(links30[i].ativo),
+    _manualOff: false
+  };
   localStorage.setItem('links30', JSON.stringify(links30));
   renderLinks30();
   renderPublicAds();
   updateAutoSystemStats();
-  toast(ligar ? `Link ${i + 1} ligado no Público ✅` : `Link ${i + 1} desligado`);
+  toast("Link " + (i + 1) + " guardado e ativo automaticamente ✅");
+}
+
+function toggleLink30(i) {
+  const newState = !links30[i].ativo;
+  links30[i].ativo = newState;
+  links30[i]._manualOff = !newState;
+  localStorage.setItem('links30', JSON.stringify(links30));
+  renderLinks30();
+  renderPublicAds();
+  updateAutoSystemStats();
+  toast(newState ? "Ligado no Público ✅" : "Desligado do Público");
+}
+
+function renomearLink30(i) {
+  let n = prompt("Novo nome:", links30[i].titulo);
+  if (n !== null) {
+    links30[i].titulo = n;
+    localStorage.setItem('links30', JSON.stringify(links30));
+    renderLinks30();
+    renderPublicAds();
+    toast("Renomeado ✅");
+  }
+}
+
+function editarLink30(i) {
+  let u = prompt("Novo link:", links30[i].url);
+  if (u !== null) {
+    links30[i].url = u;
+    localStorage.setItem('links30', JSON.stringify(links30));
+    renderLinks30();
+    renderPublicAds();
+    toast("Editado ✅");
+  }
 }
 
 function eliminarLink30(i) {
-  links30[i] = { titulo: "", url: "", codigo: "", ativo: false, _manualOff: true };
+  if (i >= 30) {
+    links30.splice(i, 1);
+  } else {
+    links30[i] = { titulo: "", url: "", codigo: "", ativo: false, _manualOff: true };
+  }
   localStorage.setItem('links30', JSON.stringify(links30));
   renderLinks30();
   renderPublicAds();
   updateAutoSystemStats();
-  toast(`Link ${i + 1} eliminado ✅`);
+  toast("Eliminado ✅");
 }
 
 function adicionarLinkExtra() {
-  links30.push({ titulo: "", url: "", codigo: "", ativo: false });
+  links30.push({ titulo: "Novo Link Extra", url: "", codigo: "", ativo: false });
   localStorage.setItem('links30', JSON.stringify(links30));
   renderLinks30();
-  updateAutoSystemStats();
-  toast("➕ Mais um slot ilimitado adicionado ✅");
+  toast("➕ Adicionado Ilimitado ✅");
+}
+
+function renderPublicAds() {
+  let top = document.getElementById('public-ads-top');
+  let bot = document.getElementById('public-ads-bottom');
+  let ativos = links30.filter(l => l.ativo && l.titulo);
+  let html = ativos.map(l => `
+    <div class="glass rounded-2xl p-3 flex justify-between items-center gap-2 flex-wrap">
+      <div class="text-xs"><b>${l.titulo}</b> ${l.codigo ? `<span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded font-mono">${l.codigo}</span>` : ''}</div>
+      ${l.url ? `<button onclick="window.open('${l.url}','_blank')" class="bg-[#155882] text-white text-xs font-bold px-3 py-1 rounded-xl">Abrir</button>` : ''}
+    </div>
+  `).join('');
+  if (top) top.innerHTML = html;
+  if (bot) bot.innerHTML = adsItems.filter(a => a.ativo && a.source !== "Tudo online aprenda aqui").map(a => `
+    <div class="glass rounded-2xl p-3 text-xs space-y-1">
+      <div class="flex justify-between items-center">
+        <b>${a.title || a.source}</b>
+        ${a.url ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold">Abrir</a>` : ''}
+      </div>
+      ${a.desc ? `<p class="text-slate-600">${a.desc}</p>` : ''}
+      ${a.renderHtml && a.code ? `<div>${a.code}</div>` : ''}
+    </div>
+  `).join('');
 }
 
 function saveAdOrLink(e) {
   e.preventDefault();
   adsItems.push({
     id: Date.now(),
-    source: document.getElementById('ad-source').value,
-    title: document.getElementById('ad-title').value,
-    url: document.getElementById('ad-url').value,
-    preco: document.getElementById('ad-preco').value,
-    desc: document.getElementById('ad-desc').value,
-    code: document.getElementById('ad-code').value,
-    renderHtml: document.getElementById('ad-render-html').checked,
-    slotTop: document.getElementById('ad-slot').checked,
+    source: document.getElementById('ad-source')?.value || "",
+    title: document.getElementById('ad-title')?.value || "",
+    url: document.getElementById('ad-url')?.value || "",
+    preco: document.getElementById('ad-preco')?.value || "",
+    desc: document.getElementById('ad-desc')?.value || "",
+    code: document.getElementById('ad-code')?.value || "",
+    renderHtml: Boolean(document.getElementById('ad-render-html')?.checked),
+    slotTop: Boolean(document.getElementById('ad-slot')?.checked),
     ativo: true
   });
   localStorage.setItem('ads', JSON.stringify(adsItems));
-  e.target.reset();
   renderAdsList();
+  renderAffiliatePrivateList();
+  renderPublicTudoOnlineSection();
   renderPublicAds();
   updateAutoSystemStats();
-  toast("Guardado e ativo automaticamente no Público ✅");
+  toast("Guardado e ativo automaticamente ✅");
 }
 
-function renderAdsList(inLearnMore = false) {
+function renderAdsList(inLearn = false) {
   let el = document.getElementById('ads-links-list');
   if (el) {
     el.innerHTML = adsItems.map(a => `
-      <div class="border rounded-2xl p-3 bg-white flex justify-between items-center gap-2">
-        <div class="text-xs"><b>${a.title || 'Sem título'}</b> • <span class="text-[#155882]">${a.source}</span> • ${a.preco || ''}<br><span class="text-slate-500">${a.desc || ''}</span></div>
-        <div class="flex gap-1.5">
-          <button onclick="toggleAd(${a.id})" class="bg-amber-100 text-xs font-bold px-2.5 py-1 rounded-lg">${a.ativo ? 'Desligar' : 'Ligar'}</button>
-          <button onclick="deleteAd(${a.id})" class="bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Eliminar</button>
+      <div class="border rounded-xl p-3 text-xs flex justify-between items-center gap-2 flex-wrap">
+        <div><b>${a.title || a.source}</b> - ${a.source}<br>${a.url || ''}</div>
+        <div class="flex gap-1">
+          <button onclick="toggleAd(${a.id})" class="bg-amber-200 px-2 py-1 rounded-lg font-bold">${a.ativo ? 'Desligar' : 'Ligar'}</button>
+          <button onclick="deleteAd(${a.id})" class="bg-rose-600 text-white px-2 py-1 rounded-lg font-bold">Eliminar</button>
         </div>
       </div>
-    `).join('') || "<p class='text-xs'>Nenhum item guardado...</p>";
+    `).join('') || "<p class='text-xs'>Vazio...</p>";
   }
-  if (inLearnMore) {
-    let lm = document.getElementById('learnmore-list');
-    if (lm) {
-      let activeAds = adsItems.filter(a => a.ativo);
-      lm.innerHTML = activeAds.length ? activeAds.map(a => `
+  if (inLearn) {
+    let ll = document.getElementById('learnmore-list');
+    if (ll) {
+      ll.innerHTML = adsItems.filter(a => a.ativo).map(a => `
         <div class="border rounded-xl p-3 text-xs space-y-1">
-          <b>${a.title || 'Link'}</b> - ${a.source}<br>
-          <span>${a.desc || ''}</span><br>
-          ${a.url ? `<a href="${a.url}" target="_blank" class="text-[#155882] underline font-bold">Abrir Link</a>` : ''}
+          <b>${a.title || a.source}</b>
+          <p>${a.desc || ''}</p>
+          ${a.url ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline">Abrir Link</a>` : ''}
         </div>
-      `).join('') : "<p class='text-xs'>Ainda não há links publicados...</p>";
+      `).join('') || "<p class='text-xs'>Ainda sem links publicados.</p>";
     }
   }
 }
 
 function toggleAd(id) {
-  let x = adsItems.find(a => a.id === id);
-  if (x) { x.ativo = !x.ativo; localStorage.setItem('ads', JSON.stringify(adsItems)); renderAdsList(); renderPublicAds(); updateAutoSystemStats(); }
+  let a = adsItems.find(x => x.id === id);
+  if (a) {
+    a.ativo = !a.ativo;
+    localStorage.setItem('ads', JSON.stringify(adsItems));
+    renderAdsList();
+    renderAffiliatePrivateList();
+    renderPublicTudoOnlineSection();
+    renderPublicAds();
+    updateAutoSystemStats();
+    toast(a.ativo ? "✅ Link ligado no Público em 1 segundo!" : "🛑 Link desligado do Público.");
+  }
 }
 
 function deleteAd(id) {
-  adsItems = adsItems.filter(a => a.id !== id);
+  adsItems = adsItems.filter(x => x.id !== id);
   localStorage.setItem('ads', JSON.stringify(adsItems));
   renderAdsList();
+  renderAffiliatePrivateList();
+  renderPublicTudoOnlineSection();
   renderPublicAds();
   updateAutoSystemStats();
   toast("Eliminado ✅");
 }
 
-function renderPublicAds() {
-  let top = document.getElementById('public-ads-top');
-  let bot = document.getElementById('public-ads-bottom');
-  if (!top || !bot) return;
-  let html = "";
-  links30.filter(l => l.ativo && l.titulo).forEach(l => {
-    html += `<div class="glass rounded-2xl p-3 flex justify-between items-center gap-2 text-xs"><div><b>${l.titulo}</b> ${l.codigo ? `<span class="text-[10px] bg-slate-100 px-2 py-0.5 rounded ml-1">${l.codigo}</span>` : ''}</div>${l.url ? `<a href="${l.url}" target="_blank" class="bg-[#155882] text-white font-bold px-3 py-1 rounded-xl">Abrir</a>` : ''}</div>`;
-  });
-  adsItems.filter(a => a.ativo).forEach(a => {
-    html += `<div class="glass rounded-2xl p-3 text-xs space-y-1"><b>${a.title || ''}</b> ${a.preco ? `<span class="text-emerald-700 font-bold">${a.preco}</span>` : ''}<p>${a.desc || ''}</p>${a.renderHtml && a.code ? `<div>${a.code}</div>` : ''}${a.url ? `<a href="${a.url}" target="_blank" class="text-[#155882] underline font-bold">Abrir Link</a>` : ''}</div>`;
-  });
-  top.innerHTML = html;
-  bot.innerHTML = "";
-}
-
-function setBloggerChannelState(v) {
-  bloggerAuto = v;
-  let l = document.getElementById('label-blogger-status');
-  if (l) l.textContent = v ? "Ligado" : "Desligado";
-  toast(v ? "Blogger Ligado" : "Blogger Desligado");
-}
-
-function setItchioChannelState(v) {
-  itchioAuto = v;
-  let l = document.getElementById('label-itchio-status');
-  if (l) l.textContent = v ? "Ligado" : "Desligado";
-  toast(v ? "itch.io Ligado" : "itch.io Desligado");
-}
-
-function saveChannelSettings() {
-  let bu = document.getElementById('channel-blogger-url')?.value;
-  let iu = document.getElementById('channel-itchio-url')?.value;
-  let bm = document.getElementById('channel-blogger-msg')?.value;
-  if (bu) { bloggerUrl = bu.trim(); localStorage.setItem('bloggerUrl', bloggerUrl); }
-  if (iu) { itchioUrl = iu.trim(); localStorage.setItem('itchioUrl', itchioUrl); }
-  if (bm && bm.trim()) {
-    bloggerPostsCache.unshift({ title: "Nota de Paz", date: "Hoje", summary: bm.trim() });
-    localStorage.setItem('bloggerPosts', JSON.stringify(bloggerPostsCache));
-  }
-  toast("Canais guardados ✅");
-}
-
-function fetchBloggerFeedAuto(showToast) {
-  loadBloggerPostsLive(showToast);
-}
-
-function syncChannelsNow(showToast) {
-  loadBloggerPostsLive(false);
-  if (showToast) toast("🔄 Sincronizado com sucesso!");
-}
-
-function switchBloggerTab(tab) {
-  let el = document.getElementById('blogger-tab-content');
+function renderPrivateItems() {
+  let el = document.getElementById('private-items-list');
   if (!el) return;
-  if (tab === 'mensagens') {
-    el.innerHTML = `<b>📝 Mensagens de Paz</b><p class="text-slate-600">Edita ou adiciona mensagens para Meu dia em paz.</p><textarea id="bt-msg" rows="3" class="w-full border rounded-xl p-2">${publicWelcomeAuto.text}</textarea><button onclick="publicWelcomeAuto.text=document.getElementById('bt-msg').value;localStorage.setItem('welcome',JSON.stringify(publicWelcomeAuto));toast('Mensagem guardada ✅')" class="bg-[#155882] text-white px-3 py-1.5 rounded-xl font-bold">Guardar Mensagem</button>`;
-  } else if (tab === 'publicar') {
-    el.innerHTML = `<b>➕ Publicar Nova Leitura</b><input id="bt-pub-t" class="w-full border rounded-xl p-2" placeholder="Título"><textarea id="bt-pub-d" rows="2" class="w-full border rounded-xl p-2" placeholder="Texto..."></textarea><button onclick="items.unshift({id:Date.now(),cat:'Pastas & Bíblia',title:document.getElementById('bt-pub-t').value||'Leitura de Paz',desc:document.getElementById('bt-pub-d').value||'Conteúdo publicado',fullText:document.getElementById('bt-pub-d').value||'Conteúdo publicado',chapter:'Cap. 1',verse:'v. 1',date:new Date().toISOString().slice(0,10),type:'book',active:true});localStorage.setItem('items',JSON.stringify(items));renderItems();renderPrivateItems();toast('Publicado no Público ✅')" class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl font-bold">Publicar Agora</button>`;
-  } else if (tab === 'html') {
-    el.innerHTML = `<b>🌐 HTML Meu dia em paz</b><textarea id="bt-html" rows="3" class="w-full border rounded-xl p-2 font-mono" placeholder="<div>HTML...</div>"></textarea><button onclick="adsItems.push({id:Date.now(),source:'Blogger',title:'Bloco HTML',desc:'HTML Meu dia em paz',code:document.getElementById('bt-html').value,renderHtml:true,ativo:true});localStorage.setItem('ads',JSON.stringify(adsItems));renderPublicAds();toast('HTML aplicado ✅')" class="bg-[#155882] text-white px-3 py-1.5 rounded-xl font-bold">Aplicar HTML</button>`;
-  } else if (tab === 'htmljs') {
-    el.innerHTML = `<b>⚡ HTML / JS</b><textarea id="bt-js" rows="3" class="w-full border rounded-xl p-2 font-mono" placeholder="// código ou HTML"></textarea><button onclick="toast('Bloco HTML/JS guardado ✅')" class="bg-purple-700 text-white px-3 py-1.5 rounded-xl font-bold">Guardar HTML/JS</button>`;
-  } else if (tab === 'gadgets') {
-    el.innerHTML = `<b>🧩 Gadgets</b><div class="flex gap-2 flex-wrap"><button onclick="toast('Gadget Botão adicionado ✅')" class="bg-slate-800 text-white px-3 py-1.5 rounded-xl font-bold">+ Gadget Botão</button><button onclick="toast('Gadget Vídeo adicionado ✅')" class="bg-rose-600 text-white px-3 py-1.5 rounded-xl font-bold">+ Gadget Vídeo</button><button onclick="toast('Gadget Anúncio adicionado ✅')" class="bg-amber-500 text-slate-900 px-3 py-1.5 rounded-xl font-bold">+ Gadget Anúncio</button></div>`;
-  } else if (tab === 'esquemas') {
-    el.innerHTML = `<b>📐 Esquemas de Página</b><div class="flex gap-2 flex-wrap"><button onclick="document.querySelector('#public-view main').className='flex-1 max-w-4xl mx-auto w-full px-4 py-5 space-y-6 safe-bottom-space';toast('Esquema Compacto')" class="bg-slate-200 px-3 py-1.5 rounded-xl font-bold">Esquema Compacto</button><button onclick="document.querySelector('#public-view main').className='flex-1 max-w-6xl mx-auto w-full px-3 sm:px-4 py-5 space-y-6 safe-bottom-space';toast('Esquema Amplo')" class="bg-[#155882] text-white px-3 py-1.5 rounded-xl font-bold">Esquema Amplo</button></div>`;
-  } else if (tab === 'temas') {
-    el.innerHTML = `<b>🎨 Temas Meu dia em paz</b><div class="flex gap-2 flex-wrap"><button onclick="document.body.style.background='#fff7ed';toast('Tema Paz')" class="bg-orange-200 px-3 py-1.5 rounded-xl font-bold">🕊️ Paz</button><button onclick="document.body.style.background='#f0fdf4';toast('Tema Verde')" class="bg-emerald-200 px-3 py-1.5 rounded-xl font-bold">🌿 Verde</button><button onclick="document.body.style.background='#f4f8fb';toast('Tema Céu')" class="bg-sky-200 px-3 py-1.5 rounded-xl font-bold">🌊 Céu</button></div>`;
-  } else if (tab === 'lerlinks') {
-    el.innerHTML = `<b>🔗 Ler Links do Blogger & itch.io</b><p>Blogger: <a href="${bloggerUrl}" target="_blank" class="text-[#155882] underline font-bold">${bloggerUrl}</a></p><p>itch.io: <a href="${itchioUrl}" target="_blank" class="text-purple-700 underline font-bold">${itchioUrl}</a></p><button onclick="fetchBloggerFeedAuto(true)" class="bg-orange-600 text-white px-3 py-1.5 rounded-xl font-bold">⚡ Ler Posts Agora</button>`;
+  el.innerHTML = items.map(i => `
+    <div class="border rounded-2xl p-3.5 bg-slate-50 space-y-2">
+      <div class="flex justify-between items-start gap-2 flex-wrap">
+        <div class="space-y-0.5 text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <b class="text-sm text-[#092840]">${i.title}</b>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900">${i.cat}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${i.active === false ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${i.active === false ? 'Desligado' : 'Ativo no Público'}</span>
+          </div>
+          <p class="text-slate-600"><b>Descrição:</b> ${i.desc}</p>
+          <p class="text-[11px] text-slate-500"><b>Capítulo:</b> ${i.chapter || 'Cap. 1'} • <b>Versículo:</b> ${i.verse || 'v. 1'} • <b>Data:</b> ${i.date || '2026-12-15'}</p>
+        </div>
+        <div class="flex gap-1.5 flex-wrap">
+          <button onclick="openItemAction(${i.id})" class="bg-[#155882] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Mostrar</button>
+          <button onclick="toggleItemActive(${i.id})" class="bg-amber-400 text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-lg">${i.active === false ? 'Ligar' : 'Desligar'}</button>
+          <button onclick="renameItem(${i.id})" class="bg-sky-100 text-[11px] font-bold px-2.5 py-1 rounded-lg">Renomear</button>
+          <button onclick="editItem(${i.id})" class="bg-indigo-100 text-[11px] font-bold px-2.5 py-1 rounded-lg">Editar</button>
+          <button onclick="toggleSave(${i.id})" class="bg-purple-100 text-[11px] font-bold px-2.5 py-1 rounded-lg">${savedIds.includes(i.id) ? 'Marcado ⭐' : 'Marcar'}</button>
+          <button onclick="deleteItem(${i.id})" class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleItemActive(id) {
+  let it = items.find(x => x.id === id);
+  if (!it) return;
+  it.active = it.active === false ? true : false;
+  if (it.type && creativeToolsControl[it.type]) {
+    creativeToolsControl[it.type].allowPublic = it.active;
+    localStorage.setItem('creativeToolsControl', JSON.stringify(creativeToolsControl));
+    renderPrivateCreativeTools();
   }
+  localStorage.setItem('items', JSON.stringify(items));
+  applyPublicModulesState();
+  renderPrivateItems();
+  renderItems();
+  toast(it.active ? "Ligado no Público ✅" : "Desligado do Público");
+}
+
+function renameItem(id) {
+  let it = items.find(x => x.id === id);
+  if (!it) return;
+  let n = prompt("Novo nome:", it.title);
+  if (n) {
+    it.title = n;
+    localStorage.setItem('items', JSON.stringify(items));
+    renderPrivateItems();
+    renderItems();
+    toast("Renomeado ✅");
+  }
+}
+
+function editItem(id) {
+  let it = items.find(x => x.id === id);
+  if (!it) return;
+  openModal("✏️ Editar Pasta / Conteúdo", `
+    <div class="space-y-2.5 text-xs">
+      <input id="ed-title" value="${it.title || ''}" class="w-full border rounded-xl px-3 py-2" placeholder="Nome">
+      <input id="ed-cat" value="${it.cat || ''}" class="w-full border rounded-xl px-3 py-2" placeholder="Categoria">
+      <input id="ed-chapter" value="${it.chapter || ''}" class="w-full border rounded-xl px-3 py-2" placeholder="Capítulo">
+      <input id="ed-verse" value="${it.verse || ''}" class="w-full border rounded-xl px-3 py-2" placeholder="Versículo">
+      <input id="ed-date" value="${it.date || ''}" class="w-full border rounded-xl px-3 py-2" placeholder="Data (ex: 2026-12-15)">
+      <textarea id="ed-desc" rows="2" class="w-full border rounded-xl p-2" placeholder="Descrição curta">${it.desc || ''}</textarea>
+      <textarea id="ed-full" rows="4" class="w-full border rounded-xl p-2" placeholder="Texto completo da leitura">${it.fullText || it.desc || ''}</textarea>
+      <button onclick="saveEditedItem(${id})" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl">💾 Guardar Alterações</button>
+    </div>
+  `);
+}
+
+function saveEditedItem(id) {
+  let it = items.find(x => x.id === id);
+  if (!it) return;
+  it.title = document.getElementById('ed-title')?.value.trim() || it.title;
+  it.cat = document.getElementById('ed-cat')?.value.trim() || it.cat;
+  it.chapter = document.getElementById('ed-chapter')?.value.trim() || it.chapter;
+  it.verse = document.getElementById('ed-verse')?.value.trim() || it.verse;
+  it.date = document.getElementById('ed-date')?.value.trim() || it.date;
+  it.desc = document.getElementById('ed-desc')?.value.trim() || it.desc;
+  it.fullText = document.getElementById('ed-full')?.value.trim() || it.fullText;
+  localStorage.setItem('items', JSON.stringify(items));
+  closeModal();
+  renderPrivateItems();
+  renderItems();
+  toast("Pasta atualizada ✅");
+}
+
+function deleteItem(id) {
+  items = items.filter(x => x.id !== id);
+  localStorage.setItem('items', JSON.stringify(items));
+  renderPrivateItems();
+  renderItems();
+  toast("Eliminado ✅");
 }
 
 function savePrivateControls() {
   moneyPublic = Boolean(document.getElementById('toggle-money-public')?.checked);
   installerPublic = Boolean(document.getElementById('toggle-installer-public')?.checked);
-  localStorage.setItem('moneyPublic', JSON.stringify(moneyPublic));
-  localStorage.setItem('installerPublic', JSON.stringify(installerPublic));
-  toast("Controlos privados guardados ✅");
+  toast("Controlos guardados ✅");
 }
 
 function renderPrivateControls() {
-  let tm = document.getElementById('toggle-money-public'); if (tm) tm.checked = moneyPublic;
-  let ti = document.getElementById('toggle-installer-public'); if (ti) ti.checked = installerPublic;
-  let bt = document.getElementById('biz-titulo'); if (bt) bt.value = businessData.titulo || "";
-  let bg = document.getElementById('biz-gif'); if (bg) bg.value = businessData.gif || "";
-  let bl = document.getElementById('biz-link'); if (bl) bl.value = businessData.link || "";
-  let bp = document.getElementById('biz-preco'); if (bp) bp.value = businessData.preco || "";
-  let bd = document.getElementById('biz-desc'); if (bd) bd.value = businessData.desc || "";
-  let ba = document.getElementById('biz-ativo'); if (ba) ba.checked = Boolean(businessData.ativo);
-  let bs = document.getElementById('biz-status'); if (bs) bs.textContent = businessData.ativo ? "Ligado - Aparece no Público ✅" : "Desligado";
-  let cbu = document.getElementById('channel-blogger-url'); if (cbu) cbu.value = bloggerUrl;
-  let ciu = document.getElementById('channel-itchio-url'); if (ciu) ciu.value = itchioUrl;
-}
-
-function renderPrivateItems() {
-  let el = document.getElementById('private-items-list');
-  if (!el) return;
-  el.innerHTML = items.map(it => {
-    const isOn = it.active !== false;
-    return `
-      <div class="border rounded-2xl p-3.5 bg-slate-50 space-y-2">
-        <div class="flex justify-between items-start gap-2 flex-wrap">
-          <div>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${isOn ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isOn ? 'Visível no Público' : 'Oculto'}</span>
-            <b class="text-xs ml-1.5">${it.title}</b>
-            <span class="text-[11px] text-slate-500">• ${it.cat} • ${it.chapter || "Cap. 1"} • ${it.verse || "v. 1"} • ${it.date || "2026-12-15"}</span>
-          </div>
-          <div class="flex gap-1.5 flex-wrap">
-            <button onclick="togglePrivateItemActive(${it.id})" class="bg-amber-400 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-lg">${isOn ? '⏸ Desligar' : '▶ Mostrar'}</button>
-            <button onclick="editPrivateItemModal(${it.id})" class="bg-[#155882] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">✏️ Editar / Renomear</button>
-            <button onclick="deletePrivateItem(${it.id})" class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">🗑 Eliminar</button>
-          </div>
-        </div>
-        <p class="text-xs text-slate-700">${it.desc}</p>
-        <p class="text-[11px] text-slate-600 bg-white border rounded-xl p-2">${it.fullText || it.desc}</p>
-      </div>
-    `;
-  }).join('');
-}
-
-function togglePrivateItemActive(id) {
-  const it = items.find(x => x.id === id);
-  if (!it) return;
-  it.active = (it.active === false) ? true : false;
-  if (it.type === 'canva' && creativeToolsControl.canva) creativeToolsControl.canva.allowPublic = it.active;
-  if (it.type === 'gpt' && creativeToolsControl.gpt) creativeToolsControl.gpt.allowPublic = it.active;
-  if (it.type === 'capcut' && creativeToolsControl.capcut) creativeToolsControl.capcut.allowPublic = it.active;
-  localStorage.setItem('creativeToolsControl', JSON.stringify(creativeToolsControl));
-  localStorage.setItem('items', JSON.stringify(items));
-  applyPublicModulesState();
-  renderPrivateCreativeTools();
-  renderPrivateItems();
-  renderItems();
-  toast(it.active ? "✅ Item ativado no Público" : "🛑 Item desligado do Público");
-}
-
-function editPrivateItemModal(id) {
-  const it = items.find(x => x.id === id);
-  if (!it) return;
-  openModal("✏️ Editar Pasta / Conteúdo Completo", `
-    <form onsubmit="saveEditedPrivateItem(event, ${it.id})" class="space-y-2.5 text-xs">
-      <div><label class="font-bold block mb-1">Nome / Título</label><input id="edit-it-title" value="${(it.title || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
-      <div class="grid sm:grid-cols-3 gap-2">
-        <div><label class="font-bold block mb-1">Capítulo</label><input id="edit-it-chap" value="${(it.chapter || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
-        <div><label class="font-bold block mb-1">Versículo</label><input id="edit-it-verse" value="${(it.verse || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
-        <div><label class="font-bold block mb-1">Data</label><input id="edit-it-date" value="${(it.date || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
-      </div>
-      <div><label class="font-bold block mb-1">Categoria</label><input id="edit-it-cat" value="${(it.cat || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
-      <div><label class="font-bold block mb-1">Descrição Curta</label><input id="edit-it-desc" value="${(it.desc || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-2"></div>
-      <div><label class="font-bold block mb-1">Texto Completo / Livro</label><textarea id="edit-it-full" rows="4" class="w-full border rounded-xl p-2.5">${it.fullText || it.desc || ''}</textarea></div>
-      <button type="submit" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl">💾 Guardar Alterações</button>
-    </form>
-  `);
-}
-
-function saveEditedPrivateItem(e, id) {
-  e.preventDefault();
-  const it = items.find(x => x.id === id);
-  if (!it) return;
-  it.title = document.getElementById('edit-it-title')?.value?.trim() || it.title;
-  it.chapter = document.getElementById('edit-it-chap')?.value?.trim() || it.chapter;
-  it.verse = document.getElementById('edit-it-verse')?.value?.trim() || it.verse;
-  it.date = document.getElementById('edit-it-date')?.value?.trim() || it.date;
-  it.cat = document.getElementById('edit-it-cat')?.value?.trim() || it.cat;
-  it.desc = document.getElementById('edit-it-desc')?.value?.trim() || it.desc;
-  it.fullText = document.getElementById('edit-it-full')?.value?.trim() || it.fullText;
-  if (!allCats.includes(it.cat)) allCats.push(it.cat);
-  localStorage.setItem('items', JSON.stringify(items));
-  closeModal();
-  renderPrivateItems();
-  renderItems();
-  toast("💾 Alterações guardadas ✅");
-}
-
-function deletePrivateItem(id) {
-  items = items.filter(x => x.id !== id);
-  localStorage.setItem('items', JSON.stringify(items));
-  renderPrivateItems();
-  renderItems();
-  toast("🗑 Item eliminado ✅");
+  let m = document.getElementById('toggle-money-public');
+  if (m) m.checked = moneyPublic;
+  let i = document.getElementById('toggle-installer-public');
+  if (i) i.checked = installerPublic;
 }
 
 function openBloggerStudioModal() {
-  openModal("🕊️ Editor Meu dia em paz", `<textarea id="ed-paz" rows="4" class="w-full border rounded-xl p-2 text-xs">${publicWelcomeAuto.text}</textarea><button onclick="publicWelcomeAuto.text=document.getElementById('ed-paz').value;localStorage.setItem('welcome',JSON.stringify(publicWelcomeAuto));toast('Guardado ✅');closeModal()" class="bg-orange-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold mt-2">Guardar</button>`);
+  openModal("🕊️ Editor Meu dia em paz", `<p class="text-xs">Edita as tuas mensagens no painel principal.</p>`);
 }
 
 function openPublishItemModal() {
-  openModal("➕ Publicar Nova Pasta / Conteúdo", `
-    <form onsubmit="publishNewItem(event)" class="space-y-2.5 text-xs">
-      <input id="pub-title" required class="w-full border rounded-xl px-3 py-2" placeholder="Nome / Título">
-      <input id="pub-cat" value="Pastas & Bíblia" class="w-full border rounded-xl px-3 py-2" placeholder="Categoria">
-      <div class="grid grid-cols-3 gap-2">
-        <input id="pub-chap" value="Cap. 1" class="border rounded-xl px-2.5 py-2" placeholder="Capítulo">
-        <input id="pub-verse" value="v. 1" class="border rounded-xl px-2.5 py-2" placeholder="Versículo">
-        <input id="pub-date" value="${new Date().toISOString().slice(0, 10)}" class="border rounded-xl px-2.5 py-2" placeholder="Data">
-      </div>
-      <input id="pub-desc" required class="w-full border rounded-xl px-3 py-2" placeholder="Descrição curta">
-      <textarea id="pub-full" rows="3" class="w-full border rounded-xl p-2.5" placeholder="Texto completo (opcional)..."></textarea>
-      <button type="submit" class="bg-[#155882] text-white font-bold px-4 py-2 rounded-xl">Publicar no Público</button>
-    </form>
+  openModal("➕ Publicar Nova Pasta", `
+    <input id="pub-title" class="w-full border rounded-xl px-3 py-2 text-xs mb-2" placeholder="Título">
+    <input id="pub-chapter" class="w-full border rounded-xl px-3 py-2 text-xs mb-2" placeholder="Capítulo (ex: Cap. 1)">
+    <input id="pub-verse" class="w-full border rounded-xl px-3 py-2 text-xs mb-2" placeholder="Versículo (ex: Salmos 23:1)">
+    <textarea id="pub-desc" rows="3" class="w-full border rounded-xl p-2 text-xs" placeholder="Texto completo..."></textarea>
+    <button onclick="publicarNovoItem()" class="bg-[#155882] text-white px-4 py-2 rounded-xl text-xs font-bold mt-2">Publicar</button>
   `);
 }
 
-function publishNewItem(e) {
-  e.preventDefault();
-  const catVal = document.getElementById('pub-cat')?.value?.trim() || "Pastas & Bíblia";
-  if (!allCats.includes(catVal)) allCats.push(catVal);
-  const descVal = document.getElementById('pub-desc')?.value?.trim() || "";
-  const fullVal = document.getElementById('pub-full')?.value?.trim() || descVal;
-  items.unshift({
+function publicarNovoItem() {
+  let t = document.getElementById('pub-title')?.value || "";
+  let d = document.getElementById('pub-desc')?.value || "";
+  let ch = document.getElementById('pub-chapter')?.value || "Cap. 1";
+  let vr = document.getElementById('pub-verse')?.value || "v. 1";
+  if (!t.trim()) return;
+  items.push({
     id: Date.now(),
-    cat: catVal,
-    title: document.getElementById('pub-title')?.value?.trim() || "Novo Item",
-    chapter: document.getElementById('pub-chap')?.value?.trim() || "Cap. 1",
-    verse: document.getElementById('pub-verse')?.value?.trim() || "v. 1",
-    date: document.getElementById('pub-date')?.value?.trim() || new Date().toISOString().slice(0, 10),
-    desc: descVal,
-    fullText: fullVal,
-    type: "book",
+    cat: "Biblioteca",
+    title: t,
+    desc: d,
+    fullText: d,
+    chapter: ch,
+    verse: vr,
+    date: new Date().toISOString().slice(0, 10),
+    type: "library",
+    tags: "",
     active: true
   });
   localStorage.setItem('items', JSON.stringify(items));
-  closeModal();
   renderPrivateItems();
   renderItems();
-  toast("Publicado no Público ✅");
+  closeModal();
+  toast("Publicado ✅");
 }
 
 function openQAManagerModal() {
-  openModal("💬 P&R Auto", `<p class="text-xs">Pergunta padrão: ${publicWelcomeAuto.q}<br>Resposta padrão: ${publicWelcomeAuto.a}</p>`);
-}
-
-function organizarTextoConstrutor() {
-  let raw = document.getElementById('txt-desorganizado')?.value || "";
-  let clean = raw.replace(/\s+/g, ' ').replace(/([.!?])\s*/g, '$1\n\n').trim();
-  let prev = document.getElementById('txt-organizado-preview');
-  if (prev) prev.textContent = clean || "Nada para organizar...";
-  toast("✨ Texto organizado");
-}
-
-function guardarTextoConstrutor() {
-  let t = document.getElementById('txt-organizado-preview')?.innerText || "";
-  if (!t || t === "Aqui aparece organizado...") return toast("Organiza primeiro");
-  items.unshift({
-    id: Date.now(),
-    cat: "Pastas & Bíblia",
-    title: "Texto Organizado (" + new Date().toLocaleDateString() + ")",
-    chapter: "Leitura",
-    verse: "Texto",
-    date: new Date().toISOString().slice(0, 10),
-    desc: t.slice(0, 140) + "...",
-    fullText: t,
-    type: "book",
-    active: true
-  });
-  localStorage.setItem('items', JSON.stringify(items));
-  renderItems();
-  renderPrivateItems();
-  toast("💾 Guardado para ler no Público ✅");
+  openModal("💬 Perguntas & Respostas Auto", `<p class="text-xs"><b>Pergunta:</b> ${publicWelcomeAuto.q}<br><b>Resposta:</b> ${publicWelcomeAuto.a}</p>`);
 }
 
 function exportAllBackup() {
-  let data = JSON.stringify({
-    items, savedIds, adsItems, links30, businessData, distData, totalGanhos, totalEscutas,
-    publicWelcomeAuto, offlineSavedTrackIds, activeLang, publicDownloadAllowed, creativeToolsControl
-  }, null, 2);
+  let d = JSON.stringify({ items, links30, adsItems, businessData, distData, totalGanhos, totalEscutas, creativeToolsControl, publicDownloadAllowed });
   let a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-  a.download = 'meu-mundo-em-paz-backup.json';
+  a.href = URL.createObjectURL(new Blob([d], { type: 'application/json' }));
+  a.download = 'backup-meu-mundo-em-paz.json';
   a.click();
-  toast("💾 Backup exportado ✅");
+  toast("Backup exportado ✅");
 }
 
-/* ============ BIBLIOTECA 100% (PÚBLICO + PRIVADO) ============ */
+function organizarTextoConstrutor() {
+  let raw = (document.getElementById('txt-desorganizado')?.value || "").trim();
+  if (!raw) return toast("Cola primeiro o texto!");
+  let org = raw.replace(/\s+/g, ' ').replace(/\. /g, '.\n\n').replace(/, /g, ',\n');
+  let p = document.getElementById('txt-organizado-preview');
+  if (p) p.innerText = "✨ TEXTO ORGANIZADO:\n\n" + org;
+  toast("✨ Texto organizado!");
+}
+
+function guardarTextoConstrutor() {
+  let txt = document.getElementById('txt-organizado-preview')?.innerText || "";
+  if (!txt || txt.includes("Aqui aparece")) return toast("Organiza primeiro!");
+  items.push({ id: Date.now(), cat: "Biblioteca", title: "Texto Organizado - " + new Date().toLocaleDateString(), desc: txt, fullText: txt, chapter: "Nota", verse: "Leitura", date: new Date().toISOString().slice(0, 10), type: "library", tags: "texto", active: true });
+  localStorage.setItem('items', JSON.stringify(items));
+  renderPrivateItems();
+  renderItems();
+  toast("💾 Guardado para ler ✅");
+}
+
+function setBloggerChannelState(v) {
+  bloggerAuto = v;
+  let el = document.getElementById('label-blogger-status');
+  if (el) el.textContent = v ? "Ligado" : "Desligado";
+  toast(v ? "Blogger Ligado" : "Blogger Desligado");
+}
+
+function setItchioChannelState(v) {
+  itchioAuto = v;
+  let el = document.getElementById('label-itchio-status');
+  if (el) el.textContent = v ? "Ligado" : "Desligado";
+  toast(v ? "itch.io Ligado" : "itch.io Desligado");
+}
+
+function saveChannelSettings() {
+  let b = document.getElementById('channel-blogger-url')?.value;
+  let i = document.getElementById('channel-itchio-url')?.value;
+  if (b) { bloggerUrl = b.trim(); localStorage.setItem('bloggerUrl', bloggerUrl); }
+  if (i) { itchioUrl = i.trim(); localStorage.setItem('itchioUrl', itchioUrl); }
+  toast("Canais guardados ✅");
+}
+
+function fetchBloggerFeedAuto() { loadBloggerPostsLive(true); }
+function syncChannelsNow() { loadBloggerPostsLive(true); }
+function switchBloggerTab(t) {
+  let el = document.getElementById('blogger-tab-content');
+  if (el) el.innerHTML = `<p class="font-bold">Aba: ${t}</p><p>Pronto para editar em Meu dia em paz...</p>`;
+}
+
+/* ============ JS - BIBLIOTECA ============ */
 function trocarBib(chave) {
-  let atual = localStorage.getItem(chave) || 'nao';
-  let novo = (atual === 'sim') ? 'nao' : 'sim';
-  localStorage.setItem(chave, novo);
+  let v = localStorage.getItem(chave) === "sim" ? "nao" : "sim";
+  localStorage.setItem(chave, v);
   mostrarBib();
 }
 
 function guardarBib() {
-  ['esc1', 'esc2', 'esc3', 'esc4', 'esc5', 'bib1', 'bib2', 'bib3', 'bib4', 'bib5', 'est1', 'est2', 'est3', 'est4', 'est5'].forEach(id => {
-    let el = document.getElementById(id);
-    if (el) localStorage.setItem(id, el.value);
-  });
-  let av = document.getElementById('avisoBib');
-  if (av) { av.innerText = '✅ Guardado com sucesso!'; setTimeout(() => { av.innerText = ''; }, 3000); }
+  for (let i = 1; i <= 5; i++) {
+    let e = document.getElementById("esc" + i); if (e) localStorage.setItem("esc" + i, e.value);
+    let b = document.getElementById("bib" + i); if (b) localStorage.setItem("bib" + i, b.value);
+    let t = document.getElementById("est" + i); if (t) localStorage.setItem("est" + i, t.value);
+  }
+  let av = document.getElementById("avisoBib");
+  if (av) av.innerText = "✅ Biblioteca guardada! Agora liga lá em cima!";
   mostrarBib();
 }
 
 function mostrarBib() {
-  let mBib = localStorage.getItem('mostrarBib') || 'nao';
-  let mEsc = localStorage.getItem('mostrarEscola') || 'nao';
-  let mBiblia = localStorage.getItem('mostrarBiblia') || 'nao';
-  let mEst = localStorage.getItem('mostrarEstudo') || 'nao';
+  let bib = localStorage.getItem("mostrarBib") === "sim";
+  let esc = localStorage.getItem("mostrarEscola") === "sim";
+  let bibl = localStorage.getItem("mostrarBiblia") === "sim";
+  let est = localStorage.getItem("mostrarEstudo") === "sim";
 
-  let pub = document.getElementById('bibPublica');
-  if (pub) pub.style.display = (mBib === 'sim') ? 'block' : 'none';
+  let bibPub = document.getElementById("bibPublica");
+  if (bibPub) bibPub.style.display = bib ? "block" : "none";
+  let wEsc = document.getElementById("wrapEscola");
+  if (wEsc) wEsc.style.display = esc ? "block" : "none";
+  let wBib = document.getElementById("wrapBiblia");
+  if (wBib) wBib.style.display = bibl ? "block" : "none";
+  let wEst = document.getElementById("wrapEstudo");
+  if (wEst) wEst.style.display = est ? "block" : "none";
 
-  let wEsc = document.getElementById('wrapEscola');
-  if (wEsc) wEsc.style.display = (mEsc === 'sim') ? 'block' : 'none';
+  let bBib = document.getElementById("btnBib");
+  if (bBib) bBib.innerText = bib ? "❌ DESLIGAR Biblioteca" : "✅ LIGAR Biblioteca";
+  let bEsc = document.getElementById("btnEscola");
+  if (bEsc) bEsc.innerText = esc ? "❌ DESLIGAR Escola" : "✅ LIGAR Escola";
+  let bBiblia = document.getElementById("btnBiblia");
+  if (bBiblia) bBiblia.innerText = bibl ? "❌ DESLIGAR Bíblias" : "✅ LIGAR Bíblias";
+  let bEst = document.getElementById("btnEstudo");
+  if (bEst) bEst.innerText = est ? "❌ DESLIGAR Outros Estudos" : "✅ LIGAR Outros Estudos";
 
-  let wBib = document.getElementById('wrapBiblia');
-  if (wBib) wBib.style.display = (mBiblia === 'sim') ? 'block' : 'none';
+  let hEsc = "";
+  for (let i = 1; i <= 5; i++) {
+    let v = localStorage.getItem("esc" + i) || "";
+    let inp = document.getElementById("esc" + i); if (inp && document.activeElement !== inp) inp.value = v;
+    if (v.trim() !== "") hEsc += `<a href="${v}" target="_blank" rel="noopener noreferrer" style="display:block; margin:5px 0; padding:10px; background:#2196f3; color:white; border-radius:8px; text-decoration:none;">📚 Escola ${i} - Abrir</a>`;
+  }
+  let boxEsc = document.getElementById("boxEscola");
+  if (boxEsc) boxEsc.innerHTML = hEsc;
 
-  let wEst = document.getElementById('wrapEstudo');
-  if (wEst) wEst.style.display = (mEst === 'sim') ? 'block' : 'none';
+  let hBib = "";
+  for (let i = 1; i <= 5; i++) {
+    let v = localStorage.getItem("bib" + i) || "";
+    let inp = document.getElementById("bib" + i); if (inp && document.activeElement !== inp) inp.value = v;
+    if (v.trim() !== "") hBib += `<a href="${v}" target="_blank" rel="noopener noreferrer" style="display:block; margin:5px 0; padding:10px; background:#4caf50; color:white; border-radius:8px; text-decoration:none;">📖 Bíblia ${i} - Ler</a>`;
+  }
+  let boxBib = document.getElementById("boxBiblia");
+  if (boxBib) boxBib.innerHTML = hBib;
 
-  let b1 = document.getElementById('btnBib'); if (b1) b1.innerText = (mBib === 'sim') ? '🔴 DESLIGAR Biblioteca' : '✅ LIGAR Biblioteca';
-  let b2 = document.getElementById('btnEscola'); if (b2) b2.innerText = (mEsc === 'sim') ? '🔴 DESLIGAR Escola' : '✅ LIGAR Escola';
-  let b3 = document.getElementById('btnBiblia'); if (b3) b3.innerText = (mBiblia === 'sim') ? '🔴 DESLIGAR Bíblias' : '✅ LIGAR Bíblias';
-  let b4 = document.getElementById('btnEstudo'); if (b4) b4.innerText = (mEst === 'sim') ? '🔴 DESLIGAR Outros Estudos' : '✅ LIGAR Outros Estudos';
-
-  const preencher = (prefixo, boxId) => {
-    let html = '';
-    for (let i = 1; i <= 5; i++) {
-      let val = localStorage.getItem(prefixo + i) || '';
-      let inp = document.getElementById(prefixo + i);
-      if (inp && inp.value !== val) inp.value = val;
-      if (val.trim() !== '') {
-        let link = val.startsWith('http') ? val : 'https://' + val;
-        html += `<div style="margin:8px 0;"><a href="${link}" target="_blank" rel="noopener noreferrer" style="background:#1565c0; color:white; padding:10px 14px; border-radius:8px; display:inline-block; text-decoration:none;">▶ ${val}</a></div>`;
-      }
-    }
-    let box = document.getElementById(boxId);
-    if (box) box.innerHTML = html;
-  };
-  preencher('esc', 'boxEscola');
-  preencher('bib', 'boxBiblia');
-  preencher('est', 'boxEstudo');
+  let hEst = "";
+  for (let i = 1; i <= 5; i++) {
+    let v = localStorage.getItem("est" + i) || "";
+    let inp = document.getElementById("est" + i); if (inp && document.activeElement !== inp) inp.value = v;
+    if (v.trim() !== "") hEst += `<a href="${v}" target="_blank" rel="noopener noreferrer" style="display:block; margin:5px 0; padding:10px; background:#ff9800; color:white; border-radius:8px; text-decoration:none;">📘 Estudo ${i} - Abrir</a>`;
+  }
+  let boxEst = document.getElementById("boxEstudo");
+  if (boxEst) boxEst.innerHTML = hEst;
 }
 
-/* ============ CANAL MILAGRE E LOUVOR DA PAZ (PÚBLICO + PRIVADO) ============ */
+/* ============ JS - CANAL MILAGRE E LOUVOR DA PAZ ============ */
 function trocarCanal(chave) {
-  let atual = localStorage.getItem(chave) || 'nao';
-  let novo = (atual === 'sim') ? 'nao' : 'sim';
-  localStorage.setItem(chave, novo);
+  let v = localStorage.getItem(chave) === "sim" ? "nao" : "sim";
+  localStorage.setItem(chave, v);
   mostrarTudoCanal();
-  toast(novo === 'sim' ? "✅ Ligado no Público" : "🛑 Desligado do Público");
 }
 
 function ligarTudoCanal() {
-  ['mostrarCanal', 'mostrarAutor', 'mostrarYoutube', 'mostrarAdsterra', 'mostrarAppAds', 'mostrarOutros'].forEach(k => localStorage.setItem(k, 'sim'));
+  ["mostrarCanal", "mostrarAutor", "mostrarYoutube", "mostrarAdsterra", "mostrarAppAds", "mostrarOutros"].forEach(k => localStorage.setItem(k, "sim"));
   mostrarTudoCanal();
-  toast("✅ Tudo do Canal ligado no Público");
 }
 
 function desligarTudoCanal() {
-  ['mostrarCanal', 'mostrarAutor', 'mostrarYoutube', 'mostrarAdsterra', 'mostrarAppAds', 'mostrarOutros'].forEach(k => localStorage.setItem(k, 'nao'));
+  ["mostrarCanal", "mostrarAutor", "mostrarYoutube", "mostrarAdsterra", "mostrarAppAds", "mostrarOutros"].forEach(k => localStorage.setItem(k, "nao"));
   mostrarTudoCanal();
-  toast("🛑 Tudo do Canal desligado no Público");
 }
 
 function guardarTudoCanal() {
-  ['yt1', 'yt2', 'yt3', 'yt4', 'yt5', 'adF1', 'adF2', 'adF3', 'adD1', 'adD2', 'adD3', 'appF1', 'appF2', 'appD1', 'appD2', 'outF1', 'outF2', 'outF3', 'outF4', 'outF5', 'outD1', 'outD2', 'outD3', 'outD4', 'outD5'].forEach(id => {
+  let ids = ["yt1", "yt2", "yt3", "yt4", "yt5", "adF1", "adF2", "adF3", "adD1", "adD2", "adD3", "appF1", "appF2", "appD1", "appD2", "outF1", "outF2", "outF3", "outF4", "outF5", "outD1", "outD2", "outD3", "outD4", "outD5"];
+  ids.forEach(id => {
     let el = document.getElementById(id);
     if (el) localStorage.setItem(id, el.value);
   });
-  let av = document.getElementById('avisoGuardar');
-  if (av) { av.innerText = '✅ Guardado com sucesso!'; setTimeout(() => { av.innerText = ''; }, 3000); }
+  let av = document.getElementById("avisoGuardar");
+  if (av) av.innerText = "✅ Tudo guardado! Agora liga os botões lá em cima!";
   mostrarTudoCanal();
 }
 
 function mostrarTudoCanal() {
-  let mCanal = localStorage.getItem('mostrarCanal') || 'nao';
-  let mAutor = localStorage.getItem('mostrarAutor') || 'nao';
-  let mYt = localStorage.getItem('mostrarYoutube') || 'nao';
-  let mAd = localStorage.getItem('mostrarAdsterra') || 'nao';
-  let mApp = localStorage.getItem('mostrarAppAds') || 'nao';
-  let mOut = localStorage.getItem('mostrarOutros') || 'nao';
+  let canal = localStorage.getItem("mostrarCanal") === "sim";
+  let autor = localStorage.getItem("mostrarAutor") === "sim";
+  let yt = localStorage.getItem("mostrarYoutube") === "sim";
+  let ad = localStorage.getItem("mostrarAdsterra") === "sim";
+  let app = localStorage.getItem("mostrarAppAds") === "sim";
+  let out = localStorage.getItem("mostrarOutros") === "sim";
 
-  let cp = document.getElementById('canalPublico');
-  if (cp) cp.style.display = (mCanal === 'sim') ? 'block' : 'none';
+  let cPub = document.getElementById("canalPublico");
+  if (cPub) cPub.style.display = canal ? "block" : "none";
+  let aNun = document.getElementById("autorNunes");
+  if (aNun) aNun.style.display = autor ? "block" : "none";
 
-  let an = document.getElementById('autorNunes');
-  if (an) an.style.display = (mCanal === 'sim' && mAutor === 'sim') ? 'block' : 'none';
+  let bCan = document.getElementById("btnCanal"); if (bCan) bCan.innerText = canal ? "❌ DESLIGAR Canal" : "✅ LIGAR Canal";
+  let bAut = document.getElementById("btnAutor"); if (bAut) bAut.innerText = autor ? "❌ DESLIGAR Autor - Nunes" : "✅ LIGAR Autor - Nunes";
+  let bYt = document.getElementById("btnYt"); if (bYt) bYt.innerText = yt ? "❌ DESLIGAR YouTube" : "✅ LIGAR YouTube";
+  let bAd = document.getElementById("btnAd"); if (bAd) bAd.innerText = ad ? "❌ DESLIGAR Adsterra" : "✅ LIGAR Adsterra";
+  let bApp = document.getElementById("btnApp"); if (bApp) bApp.innerText = app ? "❌ DESLIGAR AppAds" : "✅ LIGAR AppAds";
+  let bOut = document.getElementById("btnOut"); if (bOut) bOut.innerText = out ? "❌ DESLIGAR Outros" : "✅ LIGAR Outros";
 
-  let b1 = document.getElementById('btnCanal'); if (b1) b1.innerText = (mCanal === 'sim') ? '🔴 DESLIGAR Canal' : '✅ LIGAR Canal';
-  let b2 = document.getElementById('btnAutor'); if (b2) b2.innerText = (mAutor === 'sim') ? '🔴 DESLIGAR Autor - Nunes' : '✅ LIGAR Autor - Nunes';
-  let b3 = document.getElementById('btnYt'); if (b3) b3.innerText = (mYt === 'sim') ? '🔴 DESLIGAR YouTube' : '✅ LIGAR YouTube';
-  let b4 = document.getElementById('btnAd'); if (b4) b4.innerText = (mAd === 'sim') ? '🔴 DESLIGAR Adsterra' : '✅ LIGAR Adsterra';
-  let b5 = document.getElementById('btnApp'); if (b5) b5.innerText = (mApp === 'sim') ? '🔴 DESLIGAR AppAds' : '✅ LIGAR AppAds';
-  let b6 = document.getElementById('btnOut'); if (b6) b6.innerText = (mOut === 'sim') ? '🔴 DESLIGAR Outros' : '✅ LIGAR Outros';
+  let allIds = ["yt1", "yt2", "yt3", "yt4", "yt5", "adF1", "adF2", "adF3", "adD1", "adD2", "adD3", "appF1", "appF2", "appD1", "appD2", "outF1", "outF2", "outF3", "outF4", "outF5", "outD1", "outD2", "outD3", "outD4", "outD5"];
+  allIds.forEach(id => {
+    let el = document.getElementById(id);
+    if (el && document.activeElement !== el) el.value = localStorage.getItem(id) || "";
+  });
 
-  let ytHtml = '';
+  let htmlYt = "";
   for (let i = 1; i <= 5; i++) {
-    let v = localStorage.getItem('yt' + i) || '';
-    let inp = document.getElementById('yt' + i);
-    if (inp && inp.value !== v) inp.value = v;
-    if (v.trim() !== '') {
-      let link = v.startsWith('http') ? v : 'https://' + v;
-      ytHtml += `<div style="margin:8px 0; background:white; padding:10px; border-radius:8px;"><a href="${link}" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 14px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir: ${v}</a></div>`;
-    }
+    let l = localStorage.getItem("yt" + i) || "";
+    if (l.trim() !== "") htmlYt += `<div style="margin:8px 0; background:white; padding:10px; border-radius:8px;"><a href="${l}" target="_blank" rel="noopener noreferrer" style="background:#ff0000; color:white; padding:10px 15px; border-radius:8px; display:inline-block; text-decoration:none;">▶ Assistir Vídeo ${i}</a></div>`;
   }
-  let boxYtDentro = document.getElementById('boxYtDentro');
-  if (boxYtDentro) boxYtDentro.innerHTML = (mCanal === 'sim' && mYt === 'sim') ? ytHtml : '';
-  let boxYtFora = document.getElementById('boxYtFora');
-  if (boxYtFora) boxYtFora.innerHTML = (mYt === 'sim') ? ytHtml : '';
+  let wYtD = document.getElementById("wrapYtDentro"); if (wYtD) wYtD.style.display = yt ? "block" : "none";
+  let bYtD = document.getElementById("boxYtDentro"); if (bYtD) bYtD.innerHTML = htmlYt;
+  let wYtF = document.getElementById("wrapYtFora"); if (wYtF) wYtF.style.display = yt ? "block" : "none";
+  let bYtF = document.getElementById("boxYtFora"); if (bYtF) bYtF.innerHTML = htmlYt;
 
-  let foraHtml = '', dentroHtml = '';
-  for (let i = 1; i <= 3; i++) {
-    let v = localStorage.getItem('adF' + i) || '';
-    let inp = document.getElementById('adF' + i); if (inp && inp.value !== v) inp.value = v;
-    if (v.trim() !== '' && mAd === 'sim') foraHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">📢 ${v}</div>`;
+  let htmlFora = "";
+  let htmlDentro = "";
+  if (ad) {
+    for (let i = 1; i <= 3; i++) { let v = localStorage.getItem("adF" + i) || ""; if (v.trim() !== "") htmlFora += `<div style="margin:5px 0;">${v}</div>`; }
+    for (let i = 1; i <= 3; i++) { let v = localStorage.getItem("adD" + i) || ""; if (v.trim() !== "") htmlDentro += `<div style="margin:5px 0;">${v}</div>`; }
   }
-  for (let i = 1; i <= 3; i++) {
-    let v = localStorage.getItem('adD' + i) || '';
-    let inp = document.getElementById('adD' + i); if (inp && inp.value !== v) inp.value = v;
-    if (v.trim() !== '' && mAd === 'sim') dentroHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">📢 ${v}</div>`;
+  if (app) {
+    for (let i = 1; i <= 2; i++) { let v = localStorage.getItem("appF" + i) || ""; if (v.trim() !== "") htmlFora += `<div style="margin:5px 0;">${v}</div>`; }
+    for (let i = 1; i <= 2; i++) { let v = localStorage.getItem("appD" + i) || ""; if (v.trim() !== "") htmlDentro += `<div style="margin:5px 0;">${v}</div>`; }
   }
-  for (let i = 1; i <= 2; i++) {
-    let v = localStorage.getItem('appF' + i) || '';
-    let inp = document.getElementById('appF' + i); if (inp && inp.value !== v) inp.value = v;
-    if (v.trim() !== '' && mApp === 'sim') foraHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">📱 ${v}</div>`;
+  if (out) {
+    for (let i = 1; i <= 5; i++) { let v = localStorage.getItem("outF" + i) || ""; if (v.trim() !== "") htmlFora += `<div style="margin:5px 0;">${v}</div>`; }
+    for (let i = 1; i <= 5; i++) { let v = localStorage.getItem("outD" + i) || ""; if (v.trim() !== "") htmlDentro += `<div style="margin:5px 0;">${v}</div>`; }
   }
-  for (let i = 1; i <= 2; i++) {
-    let v = localStorage.getItem('appD' + i) || '';
-    let inp = document.getElementById('appD' + i); if (inp && inp.value !== v) inp.value = v;
-    if (v.trim() !== '' && mApp === 'sim') dentroHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">📱 ${v}</div>`;
-  }
-  for (let i = 1; i <= 5; i++) {
-    let v = localStorage.getItem('outF' + i) || '';
-    let inp = document.getElementById('outF' + i); if (inp && inp.value !== v) inp.value = v;
-    if (v.trim() !== '' && mOut === 'sim') foraHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">➕ ${v}</div>`;
-  }
-  for (let i = 1; i <= 5; i++) {
-    let v = localStorage.getItem('outD' + i) || '';
-    let inp = document.getElementById('outD' + i); if (inp && inp.value !== v) inp.value = v;
-    if (v.trim() !== '' && mOut === 'sim') dentroHtml += `<div style="margin:6px 0; padding:8px; background:white; border-radius:6px;">➕ ${v}</div>`;
-  }
-
-  let boxFora = document.getElementById('boxFora');
-  if (boxFora) boxFora.innerHTML = foraHtml;
-  let wrapFora = document.getElementById('wrapFora');
-  if (wrapFora) wrapFora.style.display = (foraHtml.trim() !== '') ? 'block' : 'none';
-
-  let boxDentro = document.getElementById('boxDentro');
-  if (boxDentro) boxDentro.innerHTML = dentroHtml;
-  let wrapDentro = document.getElementById('wrapDentro');
-  if (wrapDentro) wrapDentro.style.display = (mCanal === 'sim' && dentroHtml.trim() !== '') ? 'block' : 'none';
+  let bFora = document.getElementById("boxFora"); if (bFora) bFora.innerHTML = htmlFora;
+  let wFora = document.getElementById("wrapFora"); if (wFora) wFora.style.display = (htmlFora !== "" || (yt && htmlYt !== "")) ? "block" : "none";
+  let bDentro = document.getElementById("boxDentro"); if (bDentro) bDentro.innerHTML = htmlDentro;
+  let wDentro = document.getElementById("wrapDentro"); if (wDentro) wDentro.style.display = htmlDentro !== "" ? "block" : "none";
 }
 
-/* ============ AUTOR NUNES NO PÚBLICO (LIGA / DESLIGA NA HORA) ============ */
+/* ============ JS - SÓ DO AUTOR NUNES NO PÚBLICO ============ */
 function trocarAutorPublico() {
-  let atual = localStorage.getItem('mostrarAutorPublico') || 'nao';
-  let novo = (atual === 'sim') ? 'nao' : 'sim';
-  localStorage.setItem('mostrarAutorPublico', novo);
+  let v = localStorage.getItem("mostrarAutorPublico") === "sim" ? "nao" : "sim";
+  localStorage.setItem("mostrarAutorPublico", v);
   mostrarAutorPublico();
-  toast(novo === 'sim' ? "✅ Autor - Nunes LIGADO no Público" : "🛑 Autor - Nunes DESLIGADO do Público");
 }
 
 function guardarLugarAutor() {
-  let radios = document.getElementsByName('lugarAutor');
+  let radios = document.getElementsByName("lugarAutor");
   for (let i = 0; i < radios.length; i++) {
-    if (radios[i].checked) {
-      localStorage.setItem('lugarAutor', radios[i].value);
-    }
+    if (radios[i].checked) localStorage.setItem("lugarAutor", radios[i].value);
   }
   mostrarAutorPublico();
 }
 
 function guardarAutorPublico() {
-  let f = document.getElementById('fraseAutor');
-  if (f && f.value.trim() !== '') {
-    localStorage.setItem('fraseAutor', f.value.trim());
-  }
-  guardarLugarAutor();
-  let av = document.getElementById('avisoAutorPublico');
-  if (av) { av.innerText = '✅ Guardado com sucesso!'; setTimeout(() => { av.innerText = ''; }, 3000); }
+  let fr = document.getElementById("fraseAutor");
+  if (fr) localStorage.setItem("fraseAutor", fr.value);
+  let av = document.getElementById("avisoAutorPublico");
+  if (av) av.innerText = "✅ Autor guardado!";
   mostrarAutorPublico();
 }
 
 function mostrarAutorPublico() {
-  let ligado = localStorage.getItem('mostrarAutorPublico') || 'nao';
-  let lugar = localStorage.getItem('lugarAutor') || 'pertoPrivado';
-  let frase = localStorage.getItem('fraseAutor') || 'Autor: Nunes';
+  let mostrar = localStorage.getItem("mostrarAutorPublico") === "sim";
+  let lugar = localStorage.getItem("lugarAutor") || "pertoPrivado";
+  let frase = localStorage.getItem("fraseAutor") || "Autor: Nunes";
 
-  let inpFrase = document.getElementById('fraseAutor');
-  if (inpFrase && inpFrase.value === '' && localStorage.getItem('fraseAutor')) {
-    inpFrase.value = localStorage.getItem('fraseAutor');
-  }
+  let bAut = document.getElementById("btnAutorPublico");
+  if (bAut) bAut.innerText = mostrar ? "❌ DESLIGAR Autor no Público" : "✅ LIGAR Autor no Público";
+  let inpFr = document.getElementById("fraseAutor");
+  if (inpFr && document.activeElement !== inpFr) inpFr.value = frase;
 
-  let radios = document.getElementsByName('lugarAutor');
+  let radios = document.getElementsByName("lugarAutor");
   for (let i = 0; i < radios.length; i++) {
     radios[i].checked = (radios[i].value === lugar);
   }
 
-  let btn = document.getElementById('btnAutorPublico');
-  if (btn) btn.innerText = (ligado === 'sim') ? '🔴 DESLIGAR Autor no Público' : '✅ LIGAR Autor no Público';
+  let tPerto = document.getElementById("textoAutorPerto"); if (tPerto) tPerto.innerText = frase;
+  let tFim = document.getElementById("textoAutorFim"); if (tFim) tFim.innerText = frase;
+  let dPerto = document.getElementById("autorNunesPublicoPerto");
+  if (dPerto) dPerto.style.display = (mostrar && lugar === "pertoPrivado") ? "block" : "none";
+  let dFim = document.getElementById("autorNunesPublicoFim");
+  if (dFim) dFim.style.display = (mostrar && lugar === "fimPagina") ? "block" : "none";
+}
 
-  let tPerto = document.getElementById('textoAutorPerto');
-  let tFim = document.getElementById('textoAutorFim');
-  if (tPerto) tPerto.innerText = frase;
-  if (tFim) tFim.innerText = frase;
+/* ============ JS - VOZ DA FÉ ============ */
+let senhaVozFe = "1234";
+let estadoVozFe = localStorage.getItem("estadoVozFe") || "tudo-desligado";
+let modoDesligadoVozFe = localStorage.getItem("modoDesligadoVozFe") || "nada";
 
-  let pPerto = document.getElementById('autorNunesPublicoPerto');
-  let pFim = document.getElementById('autorNunesPublicoFim');
-
-  if (ligado !== 'sim') {
-    if (pPerto) pPerto.style.display = 'none';
-    if (pFim) pFim.style.display = 'none';
-    return;
-  }
-
-  if (lugar === 'fimPagina') {
-    if (pPerto) pPerto.style.display = 'none';
-    if (pFim) pFim.style.display = 'block';
+function entrarPrivadoVoz() {
+  let s = document.getElementById("senha-privada")?.value || "";
+  if (s === senhaVozFe || s === currentPin) {
+    let tl = document.getElementById("tela-login"); if (tl) tl.style.display = "none";
+    let dp = document.getElementById("dentro-privado"); if (dp) dp.style.display = "block";
+    let er = document.getElementById("erro-senha"); if (er) er.style.display = "none";
+    let sp = document.getElementById("senha-privada"); if (sp) sp.value = "";
   } else {
-    if (pPerto) pPerto.style.display = 'block';
-    if (pFim) pFim.style.display = 'none';
+    let er = document.getElementById("erro-senha"); if (er) er.style.display = "block";
   }
 }
 
-/* ============ VOZ DA FÉ (LIGA / DESLIGA NO MEIO DO PÚBLICO) ============ */
-function entrarPrivadoVoz() {
-  let s = document.getElementById('senha-privada')?.value;
-  let senhaCorreta = currentPin || "1234";
-  if (s === senhaCorreta || s === "1234") {
-    document.getElementById('tela-login').style.display = 'none';
-    document.getElementById('dentro-privado').style.display = 'block';
-    document.getElementById('erro-senha').style.display = 'none';
+function mostrarVozFe() {
+  let p = document.getElementById("pasta-publica");
+  let f = document.getElementById("pasta-fechada-publico");
+  let e = document.getElementById("estado-dentro");
+  let m = document.getElementById("modo-escolhido");
+
+  if (!p || !f) return;
+
+  if (estadoVozFe === "ligado") {
+    p.style.display = "block";
+    f.style.display = "none";
+    if (e) e.innerText = "Estado: LIGADO ✅ (público vê!)";
   } else {
-    document.getElementById('erro-senha').style.display = 'block';
+    p.style.display = "none";
+    if (modoDesligadoVozFe === "cadeado") {
+      f.style.display = "block";
+      f.innerHTML = "<p style='font-size:50px; margin:0;'>🔒</p><p style='font-weight:bold; margin:0;'>Pasta VOZ DA FÉ fechada</p>";
+      if (m) m.innerText = "Modo agora: CADEADO 🔒";
+    } else if (modoDesligadoVozFe === "pasta") {
+      f.style.display = "block";
+      f.innerHTML = "<p style='font-size:50px; margin:0;'>📁🔒</p><p style='font-weight:bold; margin:0;'>VOZ DA FÉ - Fechada pelo dono</p>";
+      if (m) m.innerText = "Modo agora: PASTA FECHADA 📁";
+    } else {
+      f.style.display = "none";
+      if (m) m.innerText = "Modo agora: NADA 🚫";
+    }
+    if (e) {
+      if (estadoVozFe === "desligado") e.innerText = "Estado: DESLIGADO ❌";
+      if (estadoVozFe === "tudo-desligado") e.innerText = "Estado: TUDO DESLIGADO 🚫";
+      if (estadoVozFe === "eliminado") e.innerText = "Estado: ELIMINADO 🗑️";
+    }
   }
 }
 
 function ligarVozFe() {
-  localStorage.setItem('vozFeEstado', 'ligado');
+  estadoVozFe = "ligado";
+  localStorage.setItem("estadoVozFe", estadoVozFe);
   mostrarVozFe();
-  toast("✅ Pasta VOZ DA FÉ LIGADA no meio do Público");
 }
-
 function desligarVozFe() {
-  localStorage.setItem('vozFeEstado', 'desligado');
+  estadoVozFe = "desligado";
+  localStorage.setItem("estadoVozFe", estadoVozFe);
   mostrarVozFe();
-  toast("🛑 Pasta VOZ DA FÉ DESLIGADA no Público");
 }
-
 function desligarTudoVozFe() {
-  localStorage.setItem('vozFeEstado', 'desligado');
-  localStorage.setItem('vozFeModoOff', 'nada');
+  estadoVozFe = "tudo-desligado";
+  localStorage.setItem("estadoVozFe", estadoVozFe);
   mostrarVozFe();
-  toast("🚫 Tudo da VOZ DA FÉ desligado no Público");
 }
-
 function eliminarVozFe() {
-  localStorage.setItem('vozFeEstado', 'eliminado');
-  mostrarVozFe();
-  toast("🗑️ Pasta VOZ DA FÉ eliminada do Público");
+  if (confirm("Queres mesmo eliminar para o público?")) {
+    estadoVozFe = "eliminado";
+    localStorage.setItem("estadoVozFe", estadoVozFe);
+    mostrarVozFe();
+  }
 }
 
 function mostrarCadeado() {
-  localStorage.setItem('vozFeModoOff', 'cadeado');
+  modoDesligadoVozFe = "cadeado";
+  localStorage.setItem("modoDesligadoVozFe", modoDesligadoVozFe);
   mostrarVozFe();
 }
-
 function mostrarPastaFechada() {
-  localStorage.setItem('vozFeModoOff', 'fechada');
+  modoDesligadoVozFe = "pasta";
+  localStorage.setItem("modoDesligadoVozFe", modoDesligadoVozFe);
   mostrarVozFe();
 }
-
 function mostrarNada() {
-  localStorage.setItem('vozFeModoOff', 'nada');
+  modoDesligadoVozFe = "nada";
+  localStorage.setItem("modoDesligadoVozFe", modoDesligadoVozFe);
   mostrarVozFe();
 }
 
-function mostrarVozFe() {
-  let estado = localStorage.getItem('vozFeEstado') || 'desligado';
-  let modoOff = localStorage.getItem('vozFeModoOff') || 'nada';
-
-  let pubPasta = document.getElementById('pasta-publica');
-  let pubFechada = document.getElementById('pasta-fechada-publico');
-  let estadoDentro = document.getElementById('estado-dentro');
-  let modoEscolhido = document.getElementById('modo-escolhido');
-
-  if (pubPasta) pubPasta.style.display = 'none';
-  if (pubFechada) pubFechada.style.display = 'none';
-
-  if (estado === 'ligado') {
-    if (pubPasta) pubPasta.style.display = 'block';
-    if (estadoDentro) estadoDentro.innerText = 'Estado: LIGADO NO PÚBLICO ✅';
-  } else if (estado === 'eliminado') {
-    if (estadoDentro) estadoDentro.innerText = 'Estado: ELIMINADO 🗑️';
-  } else {
-    if (estadoDentro) estadoDentro.innerText = 'Estado: DESLIGADO 🛑';
-    if (modoOff === 'cadeado' || modoOff === 'fechada') {
-      if (pubFechada) pubFechada.style.display = 'block';
-    }
-  }
-
-  if (modoEscolhido) {
-    if (modoOff === 'cadeado') modoEscolhido.innerText = 'Modo agora: CADEADO 🔒';
-    else if (modoOff === 'fechada') modoEscolhido.innerText = 'Modo agora: PASTA FECHADA 📁';
-    else modoEscolhido.innerText = 'Modo agora: NADA 🚫';
-  }
-}
-
-/* ============ INICIALIZAÇÃO ============ */
 window.addEventListener('online', updateNetworkBadge);
 window.addEventListener('offline', updateNetworkBadge);
 
-window.addEventListener('DOMContentLoaded', () => {
+window.onload = () => {
   applyLanguageNow(activeLang);
   applyPublicModulesState();
   applyPublicDownloadPermission();
-  renderItems();
-  renderAudioList();
-  renderPublicBusiness();
   renderPublicAds();
+  renderPublicTudoOnlineSection();
+  renderPublicBusiness();
+  renderAffiliatePrivateList();
   updateToggleLabels();
   updateNetworkBadge();
+  updateAutoSystemStats();
   mostrarBib();
   mostrarTudoCanal();
   mostrarAutorPublico();
   mostrarVozFe();
-  switchBloggerTab('mensagens');
-  loadBloggerPostsLive(false);
-  if (autoSystemActive) runAutoSystemNow(false);
-});
+};
 </script>
 </body>
 </html>
