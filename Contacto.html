@@ -1,0 +1,16 @@
+<h2>Contacta-me</h2>
+<form id="form">
+Nome: <input name="nome"><br><br>
+Telefone: <input name="telefone"><br><br>
+Mensagem: <input name="mensagem"><br><br>
+<button>Enviar</button>
+</form>
+<p id="ok"></p>
+<script>
+document.getElementById('form').addEventListener('submit', async (e)=>{
+e.preventDefault();
+const dados = new FormData(e.target);
+await fetch("https://script.google.com/macros/s/AKfycbxAvS9G76JakNDSW9qpd8cKudPAbFXnR47pSkUuguwTOCeYhdNIuTv0XP9YDjhL9LgVuw/exec", {method:"POST", body: dados});
+document.getElementById('ok').innerText = "Enviado! Obrigado!";
+});
+</script>
