@@ -77,7 +77,7 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
 
   <main class="flex-1 max-w-6xl mx-auto w-full px-3 sm:px-4 py-5 space-y-6 safe-bottom-space">
 
-    <!-- ============ VOZ DA FÉ + CANAL MILAGRE E LOUVOR DA PAZ LADO A LADO (ENTRE CIMA E PASTAS DO MEIO) ============ -->- 
+    <!-- ============ VOZ DA FÉ + CANAL MILAGRE E LOUVOR DA PAZ LADO A LADO (ENTRE CIMA E PASTAS DO MEIO) ============ -->
     <div id="voz-e-canal-topo-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
       <!-- VOZ DA FÉ (PÚBLICO) -->
       <div id="voz-fe-meio-container" style="font-family:Arial;" class="flex flex-col">
@@ -1229,7 +1229,7 @@ function openCookingFullModal(folder = activeRecipeFolder, page = 1, searchQ = "
   const countEma = ALL_RECIPES_500.filter(r => r.folder === "emagrecer").length;
 
   openModal(`🍳 ${d.cozinhaBtn} — ${ALL_RECIPES_500.length} Receitas`, `
-    <div class="space-y-3"><a href="https://araplhn.org/4/21068bfdcd0d493c731d4fb188669f98" target="_blank" style="display:block;text-align:center;background:#4CAF50;color:white;padding:12px;border-radius:12px;margin:10px;font-weight:bold;text-decoration:none;">Ver Mais Receitas ❤️</a>
+    <div class="space-y-3">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <button onclick="openCookingFullModal('saudaveis', 1, '')" class="p-3 rounded-2xl text-left border-2 transition ${activeRecipeFolder === 'saudaveis' ? 'bg-emerald-600 text-white border-emerald-700 shadow' : 'bg-emerald-50 text-emerald-950 border-emerald-200'}">
           <b class="block text-xs">🥗 ${d.recHealthy}</b>
@@ -3774,9 +3774,6 @@ window.onload = () => {
   mostrarAutorPublico();
   mostrarVozFe();
 };
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./p...
 </script>
 </body>
 </html>
