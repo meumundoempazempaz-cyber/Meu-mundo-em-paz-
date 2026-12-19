@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.meumundoempazempaz_cyber.twa",
+        "sha256_cert_fingerprints": ["EF:39:F7:F7:1D:CF:65:E5:82:AB:D6:F0:90:C1:E2:D2:AA:42:B5:CF:94:E2:E3:C9:0B:84:C3:50:C8:E0:B4:E4"]
+      }
+    }]
