@@ -3798,5 +3798,18 @@ if ('serviceWorker' in navigator) {
   };
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/aa8468822cfb91e5685086c3e506b295"></script>
+<script>
+let v_atual="2.0";
+setInterval(async()=>{
+  try{
+    let r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});
+    let d=await r.json();
+    if(d.versao!==v_atual){
+      alert("🔥 NOVA ATUALIZAÇÃO! A atualizar...");
+      location.reload();
+    }
+  }catch(e){}
+},10000);
+</script>
 </body>
 </html>
