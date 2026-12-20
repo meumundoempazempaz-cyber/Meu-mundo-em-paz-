@@ -1,36 +1,23 @@
 {
-  "name": "meu Mundo em Paz",
-  "short_name": "meu mundo em Paz",
-  "description": "Paz, fé e esperança para o teu dia! pregação, Oração, alegria, familia unida, estudar, música e palavras que acalmam o coração, etc..",
-  "lang": "pt",
+  "name": "Meu Mundo em Paz",
+  "short_name": "Mundo em Paz",
+  "description": "Meu Mundo em Paz",
   "id": "/meu-mundo-em-paz-/",
   "start_url": "/meu-mundo-em-paz-/",
   "scope": "/meu-mundo-em-paz-/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0f3d2e",
-  "theme_color": "#0f3d2e",
-  "categories": ["lifestyle", "education", "entertainment"],
+  "background_color": "#ffffff",
+  "theme_color": "#0ea5a5",
   "icons": [
     {
       "src": "192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "form_factor": "wide"
+      "type": "image/png"
     }
   ]
 }
