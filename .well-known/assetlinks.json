@@ -4,6 +4,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.meumundoempazempaz_cyber.twa",
-        "sha256_cert_fingerprints": ["EF:39:F7:F7:1D:CF:65:E5:82:AB:D6:F0:90:C1:E2:D2:AA:42:B5:CF:94:E2:E3:C9:0B:84:C3:50:C8:E0:B4:E4"]
+        "sha256_cert_fingerprints": ["C9:CA:19:17:E0:81:AB:D6:44:84:EB:4F:2A:57:38:8D:C1:1B:D4:FC:D6:07:51:96:C2:48:CE:61:2B:B2:01:C8"]
       }
     }]
