@@ -1,10 +1,11 @@
+
 {
   "name": "Meu Mundo em Paz",
   "short_name": "Meu Mundo em Paz",
   "description": "Meu Mundo em Paz",
-  "id": "/meu-mundo-em-paz-/",
-  "start_url": "/meu-mundo-em-paz-/",
-  "scope": "/meu-mundo-em-paz-/",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0ea5a5",
