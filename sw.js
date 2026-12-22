@@ -1,9 +1,1 @@
-const CACHE = 'mmp-v1';
-http://self.addEventListener('install', e => {
-http://e.waitUntil(caches.open(CACHE).then(c => http://c.addAll(['/', '/index.html', '/manifest.json'])).catch(() => {}));
-http://self.skipWaiting();
-});
-http://self.addEventListener('activate', e => http://e.waitUntil(clients.claim()));
-http://self.addEventListener('fetch', e => {
-http://e.respondWith(fetch(e.request).catch(() => http://caches.match(e.request)));
-});
+const CACHE='mmp-v1'; self .addEventListener('install', e=>{self .skipWaiting();}); self .addEventListener('activate', e=>{e .waitUntil(clients .claim());}); self .addEventListener('fetch', e=>{e .respondWith(fetch(e .request));});
