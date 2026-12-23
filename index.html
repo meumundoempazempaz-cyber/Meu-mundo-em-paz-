@@ -27,7 +27,11 @@ html,body{font-family:'Inter',sans-serif;background:#f4f8fb;color:#1e293b;margin
 .scroll-pane{max-height:420px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 </style>
  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9829573902367314"
-     crossorigin="anonymous"></script>
+     cossorigin="anonymous"></script>
+<style>
+#private-view{display:none;}
+body.private-open #private-view{display:flex;flex-direction:column;}
+</style>
 </head>
 <body class="min-h-screen flex flex-col w-full">
 <div id="toast-box"></div>
@@ -3820,6 +3824,31 @@ let promptInstalar=null;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();promptInstalar=e;document.getElementById('instalar').style.display='block';});
 function instalarApp(){if(promptInstalar){promptInstalar.prompt();}}
 setTimeout(()=>{if(!promptInstalar){document.getElementById('instalar').style.display='block';}},3000);
-</script>
+ <script>
+function fecharPrivadoAoAbrir(){
+  var p = document.getElementById('private-view');
+  if(p){ p.style.display = 'none'; }
+  document.body.classList.remove('private-open');
+  sessionStorage.removeItem('privateOpen');
+}
+document.addEventListener('DOMContentLoaded', fecharPrivadoAoAbrir);
+window.addEventListener('pageshow', fecharPrivadoAoAbrir);
+window.addEventListener('offline', function(){
+  fecharPrivadoAoAbrir();
+  if(typeof exitPrivateStudio === 'function'){
+    try{ exitPrivateStudio(); }catch(e){}
+  }
+});
+<script>
+if (window.matchMedia('(display-mode: standalone)').matches) {
+  document.body.classList.add('is-standalone-app');
+}
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').then(function(reg) {
+    setInterval(function() { reg.update(); }, 60 * 60 * 1000);
+  }).catch(function(){});
+}
+</script> 
 </body>
 </html>
