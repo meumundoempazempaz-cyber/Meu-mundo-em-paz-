@@ -1,9 +1,10 @@
-
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.meumundoempazempaz_cyber.twa",
-        "sha256_cert_fingerprints": ["09:F2:12:E5:B5:FF:2E:B8:37:E0:F5:2D:3E:FF:76:45:DD:A1:40:A8:F0:CF:55:BF:80:82:EA:61:4B:83:7E:62"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.meumundoempazempaz_cyber.twa",
+      "sha256_cert_fingerprints": ["09:F2:12:E5:B5:FF:2E:B8:37:E0:F5:2D:3E:FF:76:45:DD:A1:40:A8:F0:CF:55:BF:80:82:EA:61:4B:83:7E:62"]
+    }
+  }
+]
