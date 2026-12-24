@@ -75,6 +75,16 @@ body.private-open #private-view{display:flex;flex-direction:column;}
       </div>
       <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 w-full"></div>
     </div>
+   <style>
+.btn-systeme-x{display:inline-block;position:relative;overflow:hidden;box-sizing:border-box;padding:20px 34px;background:linear-gradient(135deg,#ff0066,#ff7a00,#ffb300);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;text-decoration:none;text-align:center;border-radius:999px;box-shadow:0 10px 30px rgba(255,80,0,.55),0 0 35px rgba(255,0,110,.7);animation:pulsaBtn 1.3s ease-in-out infinite}
+.btn-systeme-x:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:passaBrilho 2.2s ease-in-out infinite}
+@keyframes pulsaBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes passaBrilho{0%{left:-80%}60%,100%{left:130%}}
+@media(max-width:480px){.btn-systeme-x{font-size:19px;padding:18px 22px;width:92%}}
+</style>
+<div style="text-align:center;margin:22px 0">
+<a class="btn-systeme-x" href="https://systeme.io/pt?sa=sa0289468248e6b2b09cb843b381783e919ce52cd1" target="_blank" rel="noopener sponsored">Quero Entrar Agora</a>
+</div>
   </header>
   <div id="public-welcome-auto-banner" class="max-w-6xl mx-auto w-full px-3 sm:px-4 pt-4 hidden"></div>
   <div id="public-blogger-gadgets-area" class="max-w-6xl mx-auto w-full px-3 sm:px-4 pt-3 space-y-2"></div>
