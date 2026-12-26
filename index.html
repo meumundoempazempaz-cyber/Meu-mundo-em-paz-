@@ -3940,6 +3940,31 @@ document.querySelectorAll('.mmLoja').forEach(function(a){
 </style>
 <script>
 document.body.prepend(document.getElementById('mmBox'));
+<style>
+#mmBox{position:fixed;top:8px;left:8px;right:8px;z-index:999999}
+#mmAbrir{box-shadow:0 0 24px #ff8a00,0 0 36px #f107a3;animation:mmBrilho 1.1s ease-in-out infinite}
+@keyframes mmBrilho{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#mmPainel{display:none}
+</style>
+<script>
+var mmBox2=document.getElementById('mmBox');
+document.body.appendChild(mmBox2);
+var mmAbrir2=document.getElementById('mmAbrir');
+var mmPainel2=document.getElementById('mmPainel');
+var mmQ2=document.getElementById('mmQ');
+mmAbrir2.onclick=function(){
+if(mmPainel2.style.display=='block'){mmPainel2.style.display='none';}
+else{mmPainel2.style.display='block';mmQ2.focus();}
+};
+document.querySelectorAll('.mmLoja').forEach(function(a){
+a.onclick=function(){
+var t=mmQ2.value.trim();
+if(!t){mmQ2.focus();return false;}
+var base=a.getAttribute('data-url')||a.href;
+window.open(base+encodeURIComponent(t+(a.getAttribute('data-suf')||'')),'_blank');
+return false;
+};
+});
 </script>
 </body>
 </html>
