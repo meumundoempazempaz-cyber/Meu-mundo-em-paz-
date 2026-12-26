@@ -3933,6 +3933,13 @@ document.querySelectorAll('.mmLoja').forEach(function(a){
     return false;
   };
 });
+<style>
+#mmBox{position:sticky;top:8px;z-index:99999}
+#mmAbrir{padding:20px;font-size:22px;box-shadow:0 0 24px #ff8a00,0 0 36px #f107a3;animation:mmBrilho 1.1s ease-in-out infinite}
+@keyframes mmBrilho{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+</style>
+<script>
+document.body.prepend(document.getElementById('mmBox'));
 </script>
 </body>
 </html>
