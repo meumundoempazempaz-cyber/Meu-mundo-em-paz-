@@ -3893,54 +3893,45 @@ if ('serviceWorker' in navigator) {
 /*<![CDATA[/* */
 (function(){var j=window,w="ddc392ba259862ac13d972dc82a048a3",d=[["siteId",812-662-811+5332562],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],z=["d3d3LmNkbjRhZHMuY29tL3B1Qi9ocml2ZXNjcmlwdC5taW4uanM=","ZDNnNW92Zm5nanc5YncuY2xvdWRmcm9udC5uZXQvd1ViYy91YW51L2ZudW1lcmFsLm1pbi5jc3M="],r=-1,i,v,u=function(){clearTimeout(v);r++;if(z[r]&&!(1824200974000<(new Date).getTime()&&1<r)){i=j.document.createElement("script");i.type="text/javascript";i.async=!0;var t=j.document.getElementsByTagName("script")[0];i.src="https://"+atob(z[r]);i.crossOrigin="anonymous";i.onerror=u;i.onload=function(){clearTimeout(v);j[w.slice(0,16)+w.slice(0,16)]||u()};v=setTimeout(u,5E3);t.parentNode.insertBefore(i,t)}};if(!j[w]){try{Object.freeze(j[w]=d)}catch(e){}u()}})();
 /*]]>/* */
-<script>
 <style>
 #mmBox{font-family:Arial,sans-serif;margin:14px 0}
-#mmAbrir{width:100%;padding:18px;border:0;border-radius:18px;color:#fff;font-size:20px;font-weight:bold;background:linear-gradient(135deg,#7b2ff7,#f107a3,#ff8a00);cursor:pointer}
-#mmPainel{background:#141424;border:2px solid #f107a3;border-radius:20px;padding:14px;margin-top:12px}
+#mmAbrir{width:100%;padding:18px;border:0;border-radius:18px;color:#fff;font-size:20px;font-weight:bold;background:#7b2ff7;cursor:pointer}
+#mmPainel{display:none;background:#141424;border-radius:20px;padding:14px;margin-top:12px}
 #mmQ{width:100%;box-sizing:border-box;padding:15px;border:0;border-radius:30px;font-size:17px;outline:none}
-#mmPainel p{color:#ccc;margin:12px 0 0}
-.mmGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.mmLoja{padding:15px 6px;border:0;border-radius:16px;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
-.mmFull{grid-column:1/-1}
-#mmVoltar{width:100%;padding:13px;margin-top:12px;border:0;border-radius:30px;font-size:16px;font-weight:bold;background:#fff;color:#7b2ff7;cursor:pointer}
+.mmLoja{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:bold;padding:14px;border-radius:14px;margin-top:10px}
 </style>
 
 <div id="mmBox">
 <button id="mmAbrir" type="button">🎧 ESCUTA E ASSISTE 🎬</button>
-<div id="mmPainel" hidden>
+<div id="mmPainel">
 <input id="mmQ" type="search" placeholder="Escreve nome da música ou cantor">
-<p>Toca numa loja:</p>
-<div class="mmGrid">
-<button type="button" class="mmLoja" style="background:#00a651" data-url="https://play.mdundo.com/search-results?term=">🎵 Mdundo</button>
-<button type="button" class="mmLoja" style="background:#ff7a00" data-url="https://audiomack.com/search?q=">🎧 Audiomack</button>
-<button type="button" class="mmLoja" style="background:#1db954" data-url="https://open.spotify.com/search/">🟢 Spotify</button>
-<button type="button" class="mmLoja" style="background:#222" data-url="https://music.apple.com/us/search?term=">🍎 Apple Music</button>
-<button type="button" class="mmLoja" style="background:#7b2ff7" data-url="https://www.deezer.com/search/">🎶 Deezer</button>
-<button type="button" class="mmLoja" style="background:#d93025" data-url="https://www.youtube.com/results?search_query=">▶️ YouTube Música</button>
-<button type="button" class="mmLoja mmFull" style="background:#b3140b" data-url="https://www.youtube.com/results?search_query=" data-suf=" clipe oficial">🎬 YouTube Vídeos</button>
-</div>
-<button id="mmVoltar" type="button">← Voltar</button>
+<a class="mmLoja" style="background:#00a651" target="_blank" rel="noopener" href="https://play.mdundo.com/search-results?term=" data-url="https://play.mdundo.com/search-results?term=">🎵 Mdundo</a>
+<a class="mmLoja" style="background:#ff7a00" target="_blank" rel="noopener" href="https://audiomack.com/search?q=" data-url="https://audiomack.com/search?q=">🎧 Audiomack</a>
+<a class="mmLoja" style="background:#1db954" target="_blank" rel="noopener" href="https://open.spotify.com/search/" data-url="https://open.spotify.com/search/">🟢 Spotify</a>
+<a class="mmLoja" style="background:#222" target="_blank" rel="noopener" href="https://music.apple.com/us/search?term=" data-url="https://music.apple.com/us/search?term=">🍎 Apple Music</a>
+<a class="mmLoja" style="background:#7b2ff7" target="_blank" rel="noopener" href="https://www.deezer.com/search/" data-url="https://www.deezer.com/search/">🎶 Deezer</a>
+<a class="mmLoja" style="background:#d93025" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=" data-url="https://www.youtube.com/results?search_query=">▶️ YouTube Música</a>
+<a class="mmLoja" style="background:#b3140b" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=" data-url="https://www.youtube.com/results?search_query=" data-suf=" clipe oficial">🎬 YouTube Vídeos</a>
 </div>
 </div>
 
 <script>
-(function(){
-var box=document.getElementById('mmBox');
-if(!box){return;}
-var abrir=box.querySelector('#mmAbrir'),painel=box.querySelector('#mmPainel'),q=box.querySelector('#mmQ');
-abrir.onclick=function(){painel.hidden=!painel.hidden;if(!painel.hidden){q.focus();}};
-box.querySelector('#mmVoltar').onclick=function(){painel.hidden=true;};
-box.querySelectorAll('.mmLoja').forEach(function(b){
-b.onclick=function(){
-var t=q.value.trim();
-if(!t){q.focus();return;}
-var termo=t+(b.getAttribute('data-suf')||'');
-window.open(b.getAttribute('data-url')+encodeURIComponent(termo),'_blank');
+var abrir=document.getElementById('mmAbrir');
+var painel=document.getElementById('mmPainel');
+var q=document.getElementById('mmQ');
+abrir.onclick=function(){
+  if(painel.style.display=='block'){painel.style.display='none';}
+  else{painel.style.display='block';q.focus();}
 };
+document.querySelectorAll('.mmLoja').forEach(function(a){
+  a.onclick=function(){
+    var t=q.value.trim();
+    if(!t){q.focus();return false;}
+    var termo=t+(a.getAttribute('data-suf')||'');
+    window.open(a.getAttribute('data-url')+encodeURIComponent(termo),'_blank');
+    return false;
+  };
 });
-q.addEventListener('keydown',function(e){if(e.key==='Enter'){box.querySelector('.mmLoja').click();}});
-})();
 </script>
 </body>
 </html>
