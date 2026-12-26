@@ -3966,5 +3966,38 @@ return false;
 };
 });
 </script>
+ <style>
+#mmBox{display:none!important}
+#zzBox{position:fixed;top:8px;left:8px;right:8px;z-index:2147483647;font-family:Arial,sans-serif}
+#zzAbrir{width:100%;padding:18px;border:0;border-radius:18px;color:#fff;font-size:21px;font-weight:bold;cursor:pointer;background:linear-gradient(135deg,#7b2ff7,#f107a3,#ff8a00,#7b2ff7);background-size:300% 300%;animation:zzBrilho 2s ease infinite;box-shadow:0 0 26px #f107a3,0 0 40px #ff8a00}
+@keyframes zzBrilho{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#zzPainel{display:none;background:#141424;border:2px solid #f107a3;border-radius:20px;padding:14px;margin-top:10px;max-height:72vh;overflow:auto}
+#zzQ{width:100%;box-sizing:border-box;padding:15px;border:0;border-radius:30px;font-size:17px;outline:none}
+#zzPainel p{color:#ccc;margin:12px 0 0}
+.zzGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.zzLoja{display:block;text-align:center;text-decoration:none;padding:15px 6px;border-radius:16px;color:#fff;font-size:15px;font-weight:bold}
+.zzFull{grid-column:1/-1}
+</style>
+<div id="zzBox">
+<button id="zzAbrir" type="button">🎧 ESCUTA E ASSISTE 🎬</button>
+<div id="zzPainel">
+<input id="zzQ" type="search" placeholder="Escreve nome da música ou cantor">
+<p>Toca numa loja:</p>
+<div class="zzGrid">
+<a class="zzLoja" style="background:#00a651" href="https://play.mdundo.com/search-results?term=" data-url="https://play.mdundo.com/search-results?term=" target="_blank" rel="noopener">🎵 Mdundo</a>
+<a class="zzLoja" style="background:#ff7a00" href="https://audiomack.com/search?q=" data-url="https://audiomack.com/search?q=" target="_blank" rel="noopener">🎧 Audiomack</a>
+<a class="zzLoja" style="background:#1db954" href="https://open.spotify.com/search/" data-url="https://open.spotify.com/search/" target="_blank" rel="noopener">🟢 Spotify</a>
+<a class="zzLoja" style="background:#222" href="https://music.apple.com/us/search?term=" data-url="https://music.apple.com/us/search?term=" target="_blank" rel="noopener">🍎 Apple Music</a>
+<a class="zzLoja" style="background:#7b2ff7" href="https://www.deezer.com/search/" data-url="https://www.deezer.com/search/" target="_blank" rel="noopener">🎶 Deezer</a>
+<a class="zzLoja" style="background:#d93025" href="https://www.youtube.com/results?search_query=" data-url="https://www.youtube.com/results?search_query=" target="_blank" rel="noopener">▶️ YouTube Música</a>
+<a class="zzLoja zzFull" style="background:#b3140b" href="https://www.youtube.com/results?search_query=" data-url="https://www.youtube.com/results?search_query=" data-suf=" clipe oficial" target="_blank" rel="noopener">🎬 YouTube Vídeos</a>
+</div>
+</div>
+</div>
+<script>
+var zzB=document.getElementById('zzAbrir'),zzP=document.getElementById('zzPainel'),zzQ=document.getElementById('zzQ');
+zzB.onclick=function(){var o=zzP.style.display=='block';zzP.style.display=o?'none':'block';if(!o)zzQ.focus();};
+document.querySelectorAll('.zzLoja').forEach(function(a){a.addEventListener('click',function(e){var t=zzQ.value.trim();if(!t){e.preventDefault();zzQ.focus();return;}e.preventDefault();window.open(a.getAttribute('data-url')+encodeURIComponent(t+(a.getAttribute('data-suf')||'')),'_blank');});});
+</script>    
 </body>
 </html>
